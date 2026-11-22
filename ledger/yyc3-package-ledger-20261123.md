@@ -1,4 +1,4 @@
-# YYC³ 自有资产包台账快照 20261122
+# YYC³ 自有资产包台账快照 2026-11-23
 
 > 维护方：YYC3-Package-Ops（包管理域）｜ 口径：见 README 第三节（重复全计、npm 实测、只增不改）  
 > 明细：[yyc3-package-ledger-20261122.csv](./yyc3-package-ledger-20261122.csv) ｜ 机读：ledger/data/snapshot-20261122.json
