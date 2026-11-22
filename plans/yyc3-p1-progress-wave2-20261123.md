@@ -1,0 +1,59 @@
+# YYC³ P1 批次进展 + 第二波结论 + 扣住 PR 修复路径
+
+> 日期：2026-11-23 ｜ 维护：YYC3-Package-Ops（包管理域）  
+> 前置：yyc3-p1-publish-readiness-audit-20261123.md ｜ 状态：**P1 首发完成**（shell@1.1.0 已上 npm）
+
+## 一、P1 首发确认门（已完成 ✅ 2026-11-23）
+
+| 项 | 结果 |
+|---|---|
+| @yyc3/shell@1.1.0 首发 | ✅ PR#3 基建合并 → 构建验证（ESM+DTS）→ dry-run 核对（8 文件/79.5kB）→ `npm publish` 成功 → npm 可查（1.1.0）→ 锚定 PR#2 合并首锚 stable |
+| @yyc3/core 核对 | ✅ npm latest 实测 **1.5.0**（2026-11-19 发布，本地真值源仓 1.4.0 落后）→ 锚定按 npm latest 铁律升至 1.5.0（域仓 PR#2）；**真值源同步评估列入待办**（本地仓落后 npm 一个 minor） |
+
+## 二、基建补齐队列（本轮完成 2 PR）
+
+| PR | 内容 | 状态 |
+|---|--|---|
+| [YYC3-Learning-Platform#51](https://github.com/YYC-Cube/YYC3-Learning-Platform/pull/51) | core-engine（dist 形态全套）+ widget-ui（exports/files/publishConfig）；five-dimensional/learning-system **未动**（bun 依赖 + TS5101/5011 预存债务，禁止发布半成品） | OPEN |
+| [YYC3-CloudPivot-Intelli-Matrix-Dev#5](https://github.com/YYC-Cube/YYC3-CloudPivot-Intelli-Matrix-Dev/pull/5) | plugin-ai-family 全套基建（tsup CJS+ESM+dts + files/exports/publishConfig + family-core peerDep 标 optional + lockfile 同步），本地构建验证通过 | OPEN |
+
+**剩余阻塞**（发布前须解）：widget-ui 的 file: 依赖（autonomous-engine/core-engine 未发布）；five-dimensional/learning-system 的 bun+tsconfig 债务。
+
+## 三、第二波结论（shell 解锁评估完成）
+
+**shell@1.1.0 解锁的 14 处引用全部位于 `projects/YYC3-Mobile-Intelligent-AI-System/docs/AI-Dev/`——未版本化仓 + docs 模板副本，无 PR 通道。**
+按标规（未版本化仓跳过 + docs 副本不登记），第二波 shell 解锁引用**暂缓**并记录于此；第二波真正执行依赖：① Mobile 项目 git init + 建远程；② plugin-ai-family / Learning-Platform 包发布。已完成可推进部分：AI-Family-Agents#34 冲突已解（数据文件取 main 侧，已推送等 CI）。
+
+## 四、6 个扣住 PR 修复路径（如何修复）
+
+> 共性方法：日志 API BlobNotFound 不可得时，**本地复现 CI 同款命令**取证。
+
+| PR | 红项 | 修复路径 |
+|---|---|---|
+| CloudPivot-apps#3 | CI 矩阵 12 项红，job 1-2s 即崩，日志 API 404 | 本地复现：`cd apps/yyc3-admin && pnpm install --frozen-lockfile && pnpm build`；本地过 → CI runner/workflow 问题（查 concurrency/缓存），修 workflow；本地红 → 真实依赖错误逐个修 |
+| Family-PAI-Cube#5 | Package Size Limit | `pnpm dlx size-limit` 本地跑，对照 size-limit 配置预算；超预算→瘦身或调预算（须域内确认） |
+| AI-Call#21 | build | lockfile 已修；本地 `pnpm build` 复现残余错误，逐条修 |
+| DataNexus#2 | chromatic + quality + test + build | chromatic 缺 `CHROMATIC_TOKEN`（基建类，repo secrets 补 token 或 workflow 加跳过条件）；其余本地复现 |
+| Hub-System#6 / Administration#63 | 各 1 红 | lockfile 已修已推；本地复现残余单红逐条修 |
+| AI-Agent-Archive#171 | Doctor 五检 | 本地跑 doctor 脚本（validate/dedup/score/registry/example）取证修复 |
+| Pai#2 | Python 3.12 + dashboard | dashboard lockfile 已修已推；Python 测试本地复现（`pytest`/`make test`）取证修复 |
+
+**执行约定**：每项修复独立分支+PR；修复涉及包元数据的经域内确认门；仅 workflow/secrets 类由仓维护者处理。
+
+## 五、NemoClaw#9 处置（已完成）
+
+PR#9 已关闭（附处置评论）。建议（待负责人裁决）：NemoClaw 为 NVIDIA 上游参考栈（public，archived=false），**建议 GitHub 归档 + 台账标记"参考栈·不适用包治理"**，从消费仓清单移除；其内部 @yyc3/i18n-core 副本能力由 npm 正式版替代。
+
+## 六、安全事项告知（Mimosa 预存发现，非本次引入）
+
+- **CloudPivot-Dev**：i18n/packages/memory-host-sdk 测试文件 12 处硬编码凭据（high）+ docs/family-core 测试 3 处命令注入（high）——建议凭据轮换 + 测试改 mock。
+- **AI-FAmily-Agent**：tests/uat/llm-live-uat.spec.ts 疑似跨文件污点（medium）。
+- 覆盖不完整，未发现更多问题 ≠ 安全。
+
+## 七、下一步
+
+1. 评审合并基建 PR（LP#51 / CloudPivot-Dev#5）→ 完成后 P1 批次四包进入发布确认门
+2. 6 个扣住 PR 按第四节路径专项修复（每仓独立 PR）
+3. core 真值源同步评估（本地 1.4.0 → npm 1.5.0 差异核对，Family-PAI-Cube 仓 PR）
+4. Mobile 项目 git init（底册既有待办）→ 第二波 14 处 shell 引用恢复执行
+5. plugin-ai-family / Learning-Platform 包发布后，第二波其余引用（47+ 处）逐批解锁
