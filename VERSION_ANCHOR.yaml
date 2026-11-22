@@ -1,0 +1,76 @@
+# YYC³ 版本锚定文件 (VERSION_ANCHOR.yaml)
+#
+# 全矩阵版本的唯一真值文件（大纲第 7.2 条）。
+# 所有应用、Starter 依赖版本从此文件同步，禁止绕过锚定文件直接升级依赖。
+#
+# 生成日期：2026-11-11
+# 数据来源：个人仓 package.json 扫描 + 功能融合决策（见 deep-analysis/yyc3-package-fusion-comparison.md）
+# 维护规则：版本变更必须先修改本文件，再执行发布与依赖更新；每次正式发布冻结对应版本的锚定快照。
+
+stable:
+  # ============================================================
+  # L0 基础工具层（零业务依赖，仅依赖第三方基础库）
+  # ============================================================
+  "@yyc3/core": "1.4.0"                 # 真值源：personal/YYC3-AI-Agent-Archive（融合 Family-PAI-Cube v1.4.0 功能后）
+  "@yyc3/i18n-core": "3.5.0"            # 真值源：personal/YYC3-i18n-Core（零依赖、插件系统、AI 翻译、MCP、OTA）
+
+  # ============================================================
+  # L1 通用能力层（仅依赖 L0）
+  # ============================================================
+  "@yyc3/ui": "2.1.0"                   # 真值源：personal/YYC3-Component-Library（融合 org business/themes 后可能 bump 至 2.2.0+）
+  "@yyc3/theme": "2.2.0"                # 真值源：personal/YYC3-Component-Library
+  "@yyc3/effects": "1.0.1"              # 真值源：personal/YYC3-Component-Library（核实 org v1.1.0 是否有独特功能后可能 bump）
+
+  # ============================================================
+  # L2 运行时框架层（依赖 L0/L1，不包含具体业务逻辑）
+  # ============================================================
+  "@yyc3/mcp-runtime": "1.5.2"          # 真值源：personal/YYC3-AI-Agent-Archive
+  "@yyc3/agent-runtime": "1.2.1"        # 真值源：personal/YYC3-AI-Agent-Archive
+  "@yyc3/skill-gateway": "1.4.2"        # 真值源：personal/YYC3-AI-Agent-Archive
+  "@yyc3/skill-registry": "1.3.2"       # 真值源：personal/YYC3-AI-Agent-Archive
+  "@yyc3/skill-sandbox": "1.1.0"        # 真值源：personal/YYC3-AI-Agent-Archive
+  "@yyc3/orchestrator": "1.0.1"         # 真值源：personal/YYC3-AI-Agent-Archive
+  "@yyc3/plugins": "1.4.2"              # 真值源：personal/YYC3-Family-PAI-Cube（插件框架唯一真值源）
+  "@yyc3/mcp-servers": "3.0.0"          # 真值源：personal/YYC3-Family-PAI-Cube
+
+  # ============================================================
+  # L4 工具运维层（仅构建期运行，不进入业务运行时依赖）
+  # ============================================================
+  "yyc3-cli": "1.2.0"                   # 真值源：personal/YYC3-CLI（org 仅为镜像）
+
+  # ============================================================
+  # 其他已收敛包（版本一致，无冲突）
+  # ============================================================
+  "@yyc3/conductor": "1.0.1"
+  "@yyc3/observability": "1.2.0"
+  "@yyc3/emotion": "1.0.0"
+  "@yyc3/motion": "1.0.0"
+  "@yyc3/ai-hub": "1.4.3"               # 最高版在 org（镜像），personal 同步后统一
+  "@yyc3/i18n-react": "0.2.0"           # 最高版在 personal/YYC3-i18n-Core
+  "@yyc3/ide": "1.0.0"
+  "@yyc3/qats": "2.3.1"                 # 真值源：personal/YYC3-Financial-Quantitative-Trading-System
+  "@yyc3/my-mgmt": "1.0.6"              # 真值源：personal/YYC3-Administration
+  "@yyc3/music-player": "2.0.1"         # 真值源：personal/YYC3-MusAI
+  "@yyc3/admin": "1.0.1"                # 真值源：personal/YYC3-Component-Library
+  "@yyc3/business": "1.0.1"             # 真值源：personal/YYC3-Component-Library
+  "@yyc3/education": "1.0.1"            # 真值源：personal/YYC3-Component-Library
+  "@yyc3/medical": "1.0.1"              # 真值源：personal/YYC3-Component-Library
+  "@yyc3/ai-assistant": "2.0.0"         # 真值源：personal/YYC3-Data-Dashboard-Design
+  "@yyc3/web-ui": "1.1.0"               # 真值源：personal/YYC3-Component-Library
+  "@yyc3/store": "1.0.0"
+  "@yyc3/skill-gateway": "1.4.2"
+  "@yyc3/skill-registry": "1.3.2"
+  "@yyc3/skill-sandbox": "1.1.0"
+
+canary:
+  # ============================================================
+  # 场景扩展包（分化命名后的新包，预览版）
+  # ============================================================
+  "@yyc3/ui-family": "3.0.0-alpha.4"    # 从 org 版业务组件分化，AI 家族专用 UI
+  "@yyc3/ui-animation": "0.4.2"         # 从 Animation-Robot 私有版分化，动画 UI
+
+  # ============================================================
+  # 待融合包的预览版（融合完成后移入 stable）
+  # ============================================================
+  # 示例：融合 org ui business/* 进 Component-Library 后：
+  # "@yyc3/ui": "2.2.0-canary.1"
