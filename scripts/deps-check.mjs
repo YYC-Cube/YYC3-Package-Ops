@@ -13,7 +13,7 @@ const DOMAIN = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const BASE = path.dirname(DOMAIN);
 const LEDGER = path.join(DOMAIN, 'ledger');
 const dateFlagIdx = process.argv.indexOf('--date');
-const DATE = dateFlagIdx > -1 && process.argv[dateFlagIdx + 1] ? process.argv[dateFlagIdx + 1] : new Date().toISOString().slice(0, 10).replace(/-/g, '');
+const DATE = dateFlagIdx > -1 && process.argv[dateFlagIdx + 1] ? process.argv[dateFlagIdx + 1] : new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10).replace(/-/g, '');
 
 const ROOTS = ['personal', 'org', 'projects', 'nas', 'YYC3-Component-Library', 'YYC3-Baby-MoChen', 'YYC3-MiniMax-H3', 'YYC3-Template-Electron', 'YYC3-Template-Package'];
 const SKIP_DIRS = new Set(['node_modules', '.git', '.next', '.tmp', '.upstream-cache', 'dist', 'build', '.vite', '.cache', 'coverage', '.worktrees']);
