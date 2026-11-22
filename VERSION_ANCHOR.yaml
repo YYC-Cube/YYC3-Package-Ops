@@ -17,7 +17,7 @@ stable:
   # ============================================================
   # L1 通用能力层（仅依赖 L0）
   # ============================================================
-  "@yyc3/ui": "2.1.0"                   # 真值源：personal/YYC3-Component-Library（融合 org business/themes 后可能 bump 至 2.2.0+）
+  "@yyc3/ui": "2.0.2"                   # 真值源：personal/YYC3-Component-Library；⚠️ npm 实际 latest=2.0.2（本地 2.1.0 未发布，P1 发布 2.1.0 后回调锚定）
   "@yyc3/theme": "2.2.0"                # 真值源：personal/YYC3-Component-Library
   "@yyc3/effects": "1.0.1"              # 真值源：personal/YYC3-Component-Library（核实 org v1.1.0 是否有独特功能后可能 bump）
 
