@@ -129,3 +129,24 @@ PR#9 已关闭（附处置评论）。建议（待负责人裁决）：NemoClaw 
 - **第二波 PR#1 已建**：docs/AI-Dev 14 处 `@yyc3/shell workspace:*` → `^1.1.0`（shell@1.1.0 发布解锁，PORT：未版本化 → 已版本化通道打通）
 - ⚠️ **Mobile 预存漏洞告知**：GitHub Dependabot 报 **178 漏洞（6 critical / 76 high / 81 moderate / 15 low）**——新版本化项目暴露的预存依赖债务，建议单独专项治理（`pnpm audit` 逐包升级）
 - AI-Call#21 深挖：本地 audit/prisma/type-check 全绿 + lockfile 一致，但 CI 报 lockfile/manifest 不匹配（52a72e1 run）——已空 commit 触发重跑验证，结果待通知
+
+---
+
+## 十二、Mobile 漏洞专项 + AI-Call 真相（2026-11-24 续二）
+
+### 12.1 Mobile 178 漏洞专项（已完成）
+
+**Dependabot 178 项 → 本地 pnpm audit 实证 61 advisories（无 critical，口径差异：Dependabot 按实例计数）**
+
+修复动作（patch 级无损升级）：
+- prod 6 包：js-yaml ^4.3.2 / react-router(-dom) ^7.18.2 / nanoid ^3.3.18 / postcss ^8.5.18 / vite ^6.4.4 / source-map-js（workspace overrides）
+- **pnpm 10+ 教训：overrides 必须写在 pnpm-workspace.yaml**（package.json 的 pnpm.overrides 已弃用——family-ui 子树未吃到 override 的根因）
+- **成果：prod audit 10 high + 7 moderate → 0（零漏洞）**；全量 61 → 39（dev-only 构建链路，保留）
+- family-ui build 失败经 main 对照验证为**预存**（dynasty-core dist 引 node:events）
+
+已合并：[Mobile#1](https://github.com/YYC-Cube/YYC3-Mobile-Intelligent-AI-System/pull/1)（第二波 shell ^1.1.0 ×14）+ [Mobile#2](https://github.com/YYC-Cube/YYC3-Mobile-Intelligent-AI-System/pull/2)（安全修复），并修正一次 .mimosa 误提交（gitignore 补齐）
+
+### 12.2 AI-Call#21 真相大白（红因非 lockfile 版本差异）
+
+**52a72e1 commit 遗漏了 package.json 修正**——早期 porcelain 解析 bug 把 manifest 修改留在工作区、只提交了 lockfile → CI checkout 得 manifest ^2.1.0 + lockfile ^2.0.2 → mismatch。已补提交（13cbeae），CI 重跑验证中。pnpm 版本漂移（本地 11 vs CI 10）曾列为嫌疑但实测排除。
+
