@@ -150,3 +150,27 @@ PR#9 已关闭（附处置评论）。建议（待负责人裁决）：NemoClaw 
 
 **52a72e1 commit 遗漏了 package.json 修正**——早期 porcelain 解析 bug 把 manifest 修改留在工作区、只提交了 lockfile → CI checkout 得 manifest ^2.1.0 + lockfile ^2.0.2 → mismatch。已补提交（13cbeae），CI 重跑验证中。pnpm 版本漂移（本地 11 vs CI 10）曾列为嫌疑但实测排除。
 
+
+---
+
+## 十三、AI-Call 闭环 + Hub/Admin 处置（2026-11-24 续三）
+
+### 13.1 AI-Call#21 ✅ 合并（CLEAN）
+
+补提交遗漏的 package.json（13cbeae）后 CI 全绿 → 合并。**审计门禁类首例闭环**；方法学确认：CI 红 → 本地复现 → diff CI checkout 内容（git show <sha>:file）vs 工作区 → 补提交遗漏。
+
+### 13.2 Hub#6：真·漏洞升级（next 已修，zod 冻结）
+
+- prod audit 仅 2 漏洞：**next 16.4.2→16.4.5 已升**（patch，7a633e2 推送）；**zod 3.25.76→4.x 跨主版本冻结**（3.x 线无修复版，加入跨主版本待评估队列）
+- CI audit 门禁仍会因 zod high 报红 → 若转绿则合并，仍红按"已定位预存（zod 跨主版本）"合并并注明
+
+### 13.3 Admin#63：CI 陈旧残留（Stall 实证）
+
+quality(24) 红为**陈旧结果**（近期 runs 全是 main 辅助 workflow；仓自带 CI Stall Alert workflow 佐证 CI 停滞问题）。本地 audit 零漏洞（lockfile 修复已生效）。空 commit（5480f90）触发重跑。
+
+### 13.4 Mimosa 预存安全发现累计（非本次引入，均告知）
+
+- Hub 仓：i18n SSRF×4、docs 模板路径穿越×3、tests/mock 硬编码凭据×2、app SSRF×1（high×9+medium×2）
+- Admin 仓：auth.test 硬编码凭据×8、scripts/docs 路径穿越×3（high×11）
+- CloudPivot-Dev：凭据×12+注入×3（前报）；AI-FAmily-Agent：污点×1（前报）
+- **建议**：凭据全部轮换 + SSRF 校验 + 测试改 mock；覆盖不完整≠安全
