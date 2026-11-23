@@ -108,3 +108,24 @@ PR#9 已关闭（附处置评论）。建议（待负责人裁决）：NemoClaw 
 2. 8 个 OPEN PR 的仓级专项（每仓独立分支+PR，按第四节路径）
 3. Mobile 项目 git init → 第二波 14 处 shell 引用恢复
 4. NemoClaw GitHub 归档裁决（负责人动作）
+
+---
+
+## 十一、专项队列根因归类定案 + 第二波执行（2026-11-24）
+
+### 11.1 八个 OPEN 专项根因归类（CI 命令行级证据）
+
+| 类别 | PR | 根因（CI 门禁命令） | 修复性质 |
+|---|---|---|---|
+| **审计门禁** | Hub#6、Admin#63、AI-Call#21 | `pnpm audit --prod --audit-level=high`（仓内依赖漏洞） | 依赖升级专项（Hub 16 漏洞/AI-Call 本地 audit 已零漏洞——lockfile 修复已消，等重跑确认） |
+| **CI 矩阵** | apps#3（12 红） | workflow 矩阵 job 1-2s 即崩 + 日志 API BlobNotFound | workflow/runner 层专项（Actions UI 人工取证） |
+| **专项工具** | Archive#171（Doctor 五检）、DataNexus#2（chromatic token 缺失 + 3 红） | 仓内质量工具门禁 | 工具配置/凭据专项 |
+| **混合** | Pai#2 | Python 3.12 测试 + dashboard build | 双栈专项 |
+| **基线类** | CloudPivot-Dev#2 | 安全审计（Mimosa 报的预存凭据/注入）+ Lighthouse 基线 | 安全债专项（建议凭据轮换） |
+
+### 11.2 Mobile 版本化 + 第二波执行（完成）
+
+- **Mobile git init 完成**：projects/ 批量版本化首项落地——bootstrap 1846 文件推私有远程；docs/skills 为 NVIDIA/skills 上游克隆按 upstream 规则排除；底册已补登
+- **第二波 PR#1 已建**：docs/AI-Dev 14 处 `@yyc3/shell workspace:*` → `^1.1.0`（shell@1.1.0 发布解锁，PORT：未版本化 → 已版本化通道打通）
+- ⚠️ **Mobile 预存漏洞告知**：GitHub Dependabot 报 **178 漏洞（6 critical / 76 high / 81 moderate / 15 low）**——新版本化项目暴露的预存依赖债务，建议单独专项治理（`pnpm audit` 逐包升级）
+- AI-Call#21 深挖：本地 audit/prisma/type-check 全绿 + lockfile 一致，但 CI 报 lockfile/manifest 不匹配（52a72e1 run）——已空 commit 触发重跑验证，结果待通知
