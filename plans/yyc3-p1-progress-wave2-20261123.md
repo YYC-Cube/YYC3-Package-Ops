@@ -88,3 +88,23 @@ PR#9 已关闭（附处置评论）。建议（待负责人裁决）：NemoClaw 
 | @yyc3/plugin-ai-family | ✅ #5 已合并 | 待确认门批准 → 发布 1.1.0 |
 | @yyc3/core-engine / widget-ui | #51 等 CI | 合并后进入确认门（widget-ui 仍受 file: 依赖阻塞） |
 | five-dimensional / learning-system | 阻塞（bun+tsconfig） | 需专项修复 bun 环境/tsconfig 后再议 |
+
+---
+
+## 九、第一波 13 PR 终局盘面（2026-11-23 定案）
+
+| 状态 | PR | 说明 |
+|---|---|---|
+| ✅ MERGED | Family-PAI-Cube#5（examples i18n-core file:→^3.5.0）、Dynasty-DD#7、AI-Family-Agents#34 | #5 的 size-limit 预存红由 #6 一行版本号改动同样触发而实锤 → 判预存红合并 |
+| ✅ MERGED（关联） | Family-PAI-Cube#6（core 版本对齐 1.5.0） | 真值源同步评估落地 |
+| ⛔ CLOSED | NemoClaw#9 | NVIDIA 上游参考栈，不适用包治理 |
+| ⏳ OPEN（8 个，转专项） | apps#3（CI 矩阵 12 红）、AI-Call#21、CloudPivot-Dev#2（安全审计+Lighthouse）、DataNexus#2（chromatic 等 4 红）、Hub#6、Archive#171（Doctor）、Admin#63、Pai#2（Python+dashboard） | 残余红均为**仓级预存质量债务**（size-limit/tsc/Doctor/Lighthouse/chromatic-token/Python），按第四节路径逐仓专项修复；依赖治理 scope 内的工作已全部落地 |
+
+**结论**：依赖治理 scope 内的第一波 PR 战役收口——4+1 合并、1 关闭、8 个转仓级专项队列（修复路径已给）。
+
+## 十、下一轮建议优先级
+
+1. **发布确认门**（需负责人批准）：@yyc3/plugin-ai-family@1.1.0 首发（基建已合并、构建已验证）
+2. 8 个 OPEN PR 的仓级专项（每仓独立分支+PR，按第四节路径）
+3. Mobile 项目 git init → 第二波 14 处 shell 引用恢复
+4. NemoClaw GitHub 归档裁决（负责人动作）
