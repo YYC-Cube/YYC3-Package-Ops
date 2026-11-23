@@ -198,3 +198,27 @@ next 16.4.5 升级推送后 CI 仍红于 Production dependency audit——根因
 
 - **锚定铁律的补充**：消费仓依赖升级须先查 npm 最新版本线（含 3.6.0 这类台账过时项），**禁止盲目"对齐台账值"**——台账值可能已过时，真值是 npm 实测
 - `--lockfile-only` 不刷新 node_modules——验证安装态必须完整 install
+
+---
+
+## 十五、Admin#63 合并——审计门禁类全清（2026-11-24 终）
+
+**Admin#63 ✅ 合并（CLEAN）**：i18n-core pin 3.0.2 修复推送后 CI 全绿。
+
+### 审计门禁类 3 仓战报（全部闭环）
+
+| PR | 红因 | 修复 | 结果 |
+|---|---|---|---|
+| AI-Call#21 | 遗漏提交 manifest（porcelain bug） | 补提交 13cbeae | ✅ CLEAN 合并 |
+| Hub#6 | zod 3→4 跨主版本（真漏洞） | next 已修；zod 冻结 | ✅ 预存红合并（注明） |
+| Admin#63 | i18n-core 浮动降级（3.6.0→3.5.0） | pin 3.0.2 (5f4149c) | ✅ CLEAN 合并 |
+
+### 第一波 13 PR 终局（更新）
+
+**合并 8**：Hermes#38、Dynasty#7、PAI#5/#6、AFA#34、AI-Call#21、Hub#6、Admin#63  
+**关闭 1**：NemoClaw#9（参考栈）  
+**转专项 4**：apps#3（CI 矩阵）、Archive#171（Doctor）、DataNexus#2（chromatic）、Pai#2（双栈）、CloudPivot-Dev#2（安全债）——5 个路径已给
+
+### 跨主版本冻结队列（累计）
+
+zod 3→4（Hub）、i18n-core 3.0→3.6（Admin 迁移）、原 8 条待评估项
