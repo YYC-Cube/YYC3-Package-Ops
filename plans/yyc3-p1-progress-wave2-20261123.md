@@ -248,3 +248,12 @@ zod 3→4（Hub）、i18n-core 3.0→3.6（Admin 迁移）、原 8 条待评估�
 
 1. **凭据轮换确认**：虽然未发现真实凭据，若历史提交中曾有真实 key，建议 `git log -p` 审计 + 相关服务轮换
 2. docs 模版副本：按 AGENTS 规约应清理仓内规范副本（SSOT 单源）——涉及删除，需裁决
+# 追加内容（由 scripts 写入前暂存，供 heredoc 拼接用）
+
+---
+
+## 十七、Admin#66 TS1128 插曲（2026-11-24 续六）
+
+- quality(22) Type check 红 → 本地复现被**管道 $? 骗过**（`pnpm type-check | grep error | head; echo $?` 的 `$?` 是 head 的）——fresh install 后必现，真凶：**多次 Edit 凭据消音时在 auth.test.ts 181 行后多插一个 `})`**（TS1128 双报=括号失衡）
+- 修复：删多余闭合（bc38119），typecheck 0 错误 + auth 20/20 过
+- **教训入册**：① 管道后 `$?` 不可靠，验证退出码须 `pipefail` 或直接看命令输出；② 批量 Edit 后必须跑 typecheck/test 双验证；③ 本地"通过"要区分旧 node_modules 态与 fresh 态
