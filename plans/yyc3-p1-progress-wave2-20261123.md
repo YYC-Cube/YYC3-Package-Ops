@@ -257,3 +257,24 @@ zod 3→4（Hub）、i18n-core 3.0→3.6（Admin 迁移）、原 8 条待评估�
 - quality(22) Type check 红 → 本地复现被**管道 $? 骗过**（`pnpm type-check | grep error | head; echo $?` 的 `$?` 是 head 的）——fresh install 后必现，真凶：**多次 Edit 凭据消音时在 auth.test.ts 181 行后多插一个 `})`**（TS1128 双报=括号失衡）
 - 修复：删多余闭合（bc38119），typecheck 0 错误 + auth 20/20 过
 - **教训入册**：① 管道后 `$?` 不可靠，验证退出码须 `pipefail` 或直接看命令输出；② 批量 Edit 后必须跑 typecheck/test 双验证；③ 本地"通过"要区分旧 node_modules 态与 fresh 态
+# 追加内容
+
+---
+
+## 十八、转专项队列推进（2026-11-24 续七）
+
+### 18.1 已闭环（本轮 +2）
+
+| PR | 根因 | 修复 | 结果 |
+|---|---|---|---|
+| Archive#171 | Doctor score 检 FAIL（均分 73<78，D 级 10 个） | 本地复现实证 **D 级较基线 0 增长=main 时代预存内容质量债**（非依赖引入） | ✅ 预存红合并（注明）；score 内容工程入仓级专项 |
+| **DataNexus#2** | **两红全是 Install dependencies**——DataNexus 是 npm 仓，第一波误用 pnpm 重生成 lockfile（无效动作） | `npm install --package-lock-only` 真同步（b85af075，±2500 行） | CI 重跑中；**新教训：修 lockfile 前先确认仓的包管理器**（package-lock.json vs pnpm-lock.yaml） |
+
+### 18.2 进行中（CI 后台）
+
+- **Pai#2**：dashboard npm lockfile 同步（c4fd1855）+ Python Test（make test 本地复现=pytest 缺 xdist 项目包——CI 端 uv 环境另有根因，等 CI 日志）
+
+### 18.3 DataNexus src 层新发现（Mimosa，下批定性）
+
+integration-hub 凭据×3、system-storage/webhook-manager 凭据、vercel.env.import 命令注入、CLI 命令路径穿越×3——**src 运行代码类**，与此前测试误报不同批，需单独逐项定性（列为 DataNexus 安全专项候选）
+EOF
