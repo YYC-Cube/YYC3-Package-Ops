@@ -307,3 +307,39 @@ DataNexus 代码按扁平形态 `import { CardTitle } from '@yyc3/ui'` → npm 2
 - Python Test：本地无 uv 无法完整复现（缺 octop 主包安装），CI 日志待拉
 - Mimosa 新揭示 Pai src 层凭据×3（Connectors/oauthProviders/StorageBackendModal）——列入下批定性
 EOF
+# 追加内容
+
+---
+
+## 二十、Pai#2 合并 + 转专项队列终局（2026-11-24 续九）
+
+### 20.1 Pai#2 ✅ 合并（双栈验证拆解）
+
+- **Python Test 已过**（此前失败为旧 commit 残留结果 + uv 环境自愈）
+- 残余红 = dashboard **xlsx vendored 404**：`xlsx@file:vendor/xlsx-0.20.3.tgz`（npm 上无 0.20.3，SheetJS 转自发布后的 vendored 惯例）在 `npm ci` 下触发 registry 误查——**07cd6238 时代即失败 = 预存兼容性怪癖**（npm 10 + file: tarball）。仓级专项候选：改 npm ci → npm install，或 vendor 改 registry 镜像源
+- 本地 main 与远端分叉（1 个冗余 lockfile 提交）+ 工作区用户改动（SKILL.md 删除等）——**保护现场未 reset**（reset 属确认类），本地清理待裁决
+
+### 20.2 第一波 13 PR 全量终局（2026-11-24 定案）
+
+```
+✅ 合并 12：Hermes#38 · Dynasty#7 · PAI#5/#6 · AFA#34 · AI-Call#21 · Hub#6/#7 · Admin#63/#66 · Archive#171 · Pai#2 · DataNexus#2（Install 红已消，测试类红转下述专项）
+⛔ 关闭 1：NemoClaw#9
+⏳ 转仓级专项 2：apps#3（CI 矩阵+BlobNotFound）· CloudPivot-Dev#2（安全债+Lighthouse）
+```
+
+### 20.3 DataNexus#2 残余（test(18.x)/Quality Gate）
+
+Type check 红 = **ui 双产品线分裂症状**（npm 2.0.2 Family 线无 CardTitle 等扁平导出）——修复唯一路径 = **发布 Component-Library @yyc3/ui@2.1.0**（发布就绪审计已过，等确认门）
+
+### 20.4 累计待裁决/待批准清单
+
+| # | 事项 | 决策者 |
+|---|---|---|
+| 1 | **ui@2.1.0 发布**（解锁 DataNexus/CloudPivot-apps 扁平线） | 用户 |
+| 2 | **plugin-ai-family@1.1.0 发布** | 用户 |
+| 3 | Pai 本地 main 分叉清理（reset 确认） | 用户 |
+| 4 | 仓内规范副本清理（涉及删除） | 用户 |
+| 5 | Pai dashboard xlsx vendored 专项 | 用户排期 |
+| 6 | apps#3 / CloudPivot-Dev#2 仓级专项 | 用户排期 |
+| 7 | src 层凭据下批定性（DataNexus/Pai/Archive 21 项） | 下一轮自主推进 |
+EOF
