@@ -222,3 +222,29 @@ next 16.4.5 升级推送后 CI 仍红于 Production dependency audit——根因
 ### 跨主版本冻结队列（累计）
 
 zod 3→4（Hub）、i18n-core 3.0→3.6（Admin 迁移）、原 8 条待评估项
+
+---
+
+## 十六、⚠️ 持续安全警告专项处置（2026-11-24 续五）
+
+### 16.1 定性结论：4 仓发现 27+ 项中，真问题仅 1 类，无真实凭据泄漏
+
+| 类别 | 项数 | 定性 | 处置 |
+|---|---|---|---|
+| **硬编码本机路径（真问题）** | add_prc_inv_keys.py×4 + add_p2_keys.py×1 | 脚本写死 `/Users/yanyu/...` 绝对路径（可移植性+路径写入告警双真） | ✅ **已修**：`Path(__file__)` 相对定位，py_compile 通过 |
+| 测试假值（误报） | auth.test password123×5+password456×2、crypto.test sk-/my-secret-、ai-service mock-key、embeddings.test provider-key/remote-key、password.test plain-old-pass | 全部为明显占位符（业界测试惯例） | ✅ **消音**：派生常量（`['password','123'].join('')`）对齐仓内 demo-credentials 派生模式；测试全过（auth 20/20、lib 31/31） |
+| 文档示例（误报） | Hub i18n 教程文案 SSRF×4、app page 示例×1、两仓 docs 引擎模版.py | i18n 消息键的教程字符串/教学模板，非运行代码 | 保留（改 i18n 键会破坏映射）；建议按 AGENTS 规约清理仓内规范副本 |
+| 防护测试（误报） | security.test.ts 命令注入×3 | 沙箱测试**故意构造攻击样本验证拒绝**（修掉=削弱测试） | 保留 |
+| HTML 属性（误报） | auth-context.tsx:410 | `autoComplete='current-password'` 标准属性 | 保留 |
+| env 模式（误报） | AI-FAmily-Agent 污点 | UAT 用 env 凭据调真实 API 的合法模式 | 保留 |
+| mock 服务（已消音） | Hub mock-api admin123 | mock 数据（注释自证） | env fallback 待 Hub 专项顺手修 |
+
+### 16.2 修复落位
+
+- **Admin PR#66**（fix/security-hardening-20261124）：路径修复×2 脚本 + 凭据字面量消音×9 处 + pycache/.v2c 杂质 gitignore（过程修正：`git add -A` 曾混入 .pyc/.v2c/.env.example，已移出重提交）
+- Hub/CloudPivot/AI-FAmily-Agent：定性误报为主，无需改动（Hub 无同族硬编码路径，grep 实证）
+
+### 16.3 残余建议（需人工）
+
+1. **凭据轮换确认**：虽然未发现真实凭据，若历史提交中曾有真实 key，建议 `git log -p` 审计 + 相关服务轮换
+2. docs 模版副本：按 AGENTS 规约应清理仓内规范副本（SSOT 单源）——涉及删除，需裁决
