@@ -278,3 +278,32 @@ zod 3→4（Hub）、i18n-core 3.0→3.6（Admin 迁移）、原 8 条待评估�
 
 integration-hub 凭据×3、system-storage/webhook-manager 凭据、vercel.env.import 命令注入、CLI 命令路径穿越×3——**src 运行代码类**，与此前测试误报不同批，需单独逐项定性（列为 DataNexus 安全专项候选）
 EOF
+# 追加内容
+
+---
+
+## 十九、DataNexus#2 诊断定案 + ui@2.1.0 发布就绪审计（2026-11-24 续八）
+
+### 19.1 DataNexus#2 残余红根因定案（系统性）
+
+**`@yyc3/ui` 存在两条不兼容产品线**：
+- npm 2.0.2 = Family-PAI-Cube 线（`./core ./components ./themes ./shadcn` 子路径导出）
+- Component-Library 2.1.0 = 扁平 shadcn 全家桶导出（CardTitle/Badge 等）——**从未发布**
+
+DataNexus 代码按扁平形态 `import { CardTitle } from '@yyc3/ui'` → npm 2.0.2 根入口无此导出 → TS2305。本地"通过"是假象（本地 node_modules 无 ui，skipLibCheck 掩盖）。
+
+**这正是大纲 4.1.2 ui 真值源收敛要解决的核心痛点**，修复路径唯一且明确：**发布 Component-Library @yyc3/ui@2.1.0**。
+
+### 19.2 ui@2.1.0 发布就绪审计 ✅（已完成）
+
+- Component-Library main 构建：全部包构建成功（含 storybook）
+- packages/ui dist 产物齐全（index.d.ts/d.mts）
+- **CardTitle 在导出面实证（index.d.ts 3 处）**
+- 结论：**发布就绪，等确认门批准** → 发布后 DataNexus#2 / CloudPivot-apps#3 等扁平线消费仓全部解锁
+
+### 19.3 Pai#2 双栈进展
+
+- dashboard npm lockfile 同步已推（c4fd1855），CI 重跑中
+- Python Test：本地无 uv 无法完整复现（缺 octop 主包安装），CI 日志待拉
+- Mimosa 新揭示 Pai src 层凭据×3（Connectors/oauthProviders/StorageBackendModal）——列入下批定性
+EOF
