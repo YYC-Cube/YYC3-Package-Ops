@@ -385,3 +385,32 @@ EOF
 - ✅ **合并**（3a539802）：解锁链全通——ui@2.1.1 → lockfile → TS2305 全消 → type-check 全绿
 - 残余 3 红（test 20.x Lint / Unit Tests / Build Backend）= **解锁后才暴露的下一层预存工具链债**（本地复现：`next lint` 自身报 Invalid project directory——Next 新版弃用 next lint 的兼容问题），转 DataNexus 仓级专项
 - **第一波 13 PR 终局（最终版）：合并 13 全量 / 关闭 1 / 0 遗留**——DataNexus#2 从"扣住"转"合并"后无遗留
+---
+
+## 二十三、src 层凭据定性专项（2026-11-26 终）
+
+### 23.1 定性结论（3 仓 30 项人工核验）
+
+**真问题 1 项（已修）+ 低优先归档 1 项，其余全部误报：**
+
+| 仓 | 项数 | 定性 |
+|---|---|---|
+| DataNexus | 12 | ✅ **真问题 1**：vercel.env.import.ts execSync 字符串插值（.env value 可逃逸 shell）→ **execFileSync 数组+stdin 修复，PR#3 合并**；🟡 package-cli add.ts 路径校验低优先归档（开发者 CLI，参数可控场景）；其余 10 项误报（`***hidden***` 打码占位/键名/固定路径数组） |
+| Pai | 3 | 全误报：`__configured__` 占位标记、配置/i18n 键名字符串 |
+| Archive | 12 | 全误报：Go `exec.Command` **数组形式不经 shell**（静态规则对变量参数泛化警告），flag 值开发者自传 |
+
+### 23.2 src 层专项总结
+
+累计安全发现处置（两批）：**真问题 2 项全修**（Admin python 路径×2 + DataNexus shell 注入×1），**误报 40+ 项证据归档**，**无真实凭据泄漏**。误报模式沉淀：打码占位符、键名字符串、防护测试、文档示例、Go 数组 exec、HTML 属性、env 模式——7 类静态扫描常见误报指纹。
+
+### 23.3 遗留队列（需排期/裁决）
+
+| 项 | 性质 |
+|---|---|
+| apps#3 CI 矩阵 | 仓级（含用户 monitor 工作区改动协调） |
+| CloudPivot-Dev#2 安全债+Lighthouse | 仓级 |
+| DataNexus next lint 弃用债 | 仓级工具链 |
+| package-cli add.ts 路径校验 | 低优先 |
+| theme 2.2.0 / effects·yyc3-cli 真值源同步 | P1 发布批次 |
+| 9 个未发布包发布流水线 | P1 批次 |
+PLANEOF
