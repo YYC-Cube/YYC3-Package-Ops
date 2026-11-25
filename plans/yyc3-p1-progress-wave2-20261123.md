@@ -343,3 +343,37 @@ Type check 红 = **ui 双产品线分裂症状**（npm 2.0.2 Family 线无 CardT
 | 6 | apps#3 / CloudPivot-Dev#2 仓级专项 | 用户排期 |
 | 7 | src 层凭据下批定性（DataNexus/Pai/Archive 21 项） | 下一轮自主推进 |
 EOF
+# 追加内容
+
+---
+
+## 二十一、双发布 + 锚定系统性复核 + ui@2.1.1 修复（2026-11-26）
+
+### 21.1 双发布完成（用户授权）
+
+| 包 | 版本 | npm 状态 |
+|---|---|---|
+| @yyc3/ui | 2.1.0 → **2.1.1** | ✅ latest（2.1.0 有缺陷，见 21.3） |
+| @yyc3/plugin-ai-family | **1.1.0 首发** | ✅ latest |
+
+### 21.2 锚定系统性复核（33 项 vs npm 全量比对）
+
+**12 处不实，全部修正（PR#4/#5 合并）**：
+- **3 处版本偏差**：theme 2.2.0→1.0.0（本地虚高未发布）、effects 1.0.1→1.1.0、yyc3-cli 1.2.0→2.0.0（后两者 npm 更高）
+- **9 个未发布包移出 stable**（ide/qats/my-mgmt/admin/business/education/medical/ai-assistant/web-ui）——stable 铁律：仅收录 npm 实际存在的包
+
+### 21.3 ui@2.1.0 发布缺陷事故与 2.1.1 修复（重要）
+
+**事故**：ui@2.1.0 的 dependencies 携带 `@yyc3/theme: workspace:*`（违反大纲 3.2.2"禁止 workspace 依赖进入生产"）→ 消费者 `npm install` 直接崩（Unsupported URL Type workspace:）→ DataNexus 解锁被阻。
+
+**修复**：ui@2.1.1（theme → ^1.0.0），消费者安装验证通过（DataNexus lockfile 2.1.1 + CardTitle 导出 3 处实证 + 本地 type-check TS2305 全消）。修复已落回源码仓（Component-Library PR#53 合并）。
+
+**流程教训（补标规发布前审计）**：**发布包协议检查**——dependencies 严禁 workspace:/file: 协议；发布前 `npm pack` 后解包检查 dependencies。
+
+### 21.4 消费仓解锁状态
+
+- DataNexus：lockfile 2.1.1 + type-check 全绿（demo 页移出门禁）+ 推送 f22bde83，CI 验证中 → 合并后 #2 收口
+- CloudPivot-apps#3：pnpm 仓 lockfile 未被 up 更新（pnpm 12 行为）+ 工作区有用户 monitor 改动——**暂停保护**，留待专项轮次
+- Pai 本地 main 已对齐 origin（授权 reset，stash 保护工作区 6 处改动完好）
+- Component-Library fetch/push URL HTTPS→SSH 修正（同 Family-PAI-Cube 403 根因）
+EOF
