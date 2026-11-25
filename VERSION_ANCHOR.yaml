@@ -17,10 +17,10 @@ stable:
   # ============================================================
   # L1 通用能力层（仅依赖 L0）
   # ============================================================
-  "@yyc3/ui": "2.1.0"                   # 真值源：personal/YYC3-Component-Library（2026-11-26 发布，扁平线解锁）
-  "@yyc3/theme": "2.2.0"                # 真值源：personal/YYC3-Component-Library
+  "@yyc3/ui": "2.1.1"                   # 真值源：personal/YYC3-Component-Library（2026-11-26 发布 2.1.0/2.1.1，扁平线解锁；2.1.1 修 workspace 依赖泄漏）
+  "@yyc3/theme": "1.0.0"                # npm latest 铁律修正（本地 2.2.0 未发布；发布 theme 2.2.0 后回调）
   "@yyc3/shell": "1.1.0"                # 真值源：personal/YYC3-CloudPivot-Intelli-Matrix-Dev（2026-11-23 首发，P1 批次首包）
-  "@yyc3/effects": "1.0.1"              # 真值源：personal/YYC3-Component-Library（核实 org v1.1.0 是否有独特功能后可能 bump）
+  "@yyc3/effects": "1.1.0"              # npm latest 铁律修正（npm 高于本地 1.0.1，真值源待同步评估）
 
   # ============================================================
   # L2 运行时框架层（依赖 L0/L1，不包含具体业务逻辑）
@@ -38,7 +38,7 @@ stable:
   # ============================================================
   # L4 工具运维层（仅构建期运行，不进入业务运行时依赖）
   # ============================================================
-  "yyc3-cli": "1.2.0"                   # 真值源：personal/YYC3-CLI（org 仅为镜像）
+  "yyc3-cli": "2.0.0"                   # npm latest 铁律修正（npm 高于本地 1.2.0，真值源待同步评估）
 
   # ============================================================
   # 其他已收敛包（版本一致，无冲突）
@@ -49,20 +49,15 @@ stable:
   "@yyc3/motion": "1.0.0"
   "@yyc3/ai-hub": "1.4.3"               # 最高版在 org（镜像），personal 同步后统一
   "@yyc3/i18n-react": "0.2.0"           # 最高版在 personal/YYC3-i18n-Core
-  "@yyc3/ide": "1.0.0"
-  "@yyc3/qats": "2.3.1"                 # 真值源：personal/YYC3-Financial-Quantitative-Trading-System
-  "@yyc3/my-mgmt": "1.0.6"              # 真值源：personal/YYC3-Administration
   "@yyc3/music-player": "2.0.1"         # 真值源：personal/YYC3-MusAI
-  "@yyc3/admin": "1.0.1"                # 真值源：personal/YYC3-Component-Library
-  "@yyc3/business": "1.0.1"             # 真值源：personal/YYC3-Component-Library
-  "@yyc3/education": "1.0.1"            # 真值源：personal/YYC3-Component-Library
-  "@yyc3/medical": "1.0.1"              # 真值源：personal/YYC3-Component-Library
-  "@yyc3/ai-assistant": "2.0.0"         # 真值源：personal/YYC3-Data-Dashboard-Design
-  "@yyc3/web-ui": "1.1.0"               # 真值源：personal/YYC3-Component-Library
   "@yyc3/store": "1.0.0"
-  "@yyc3/skill-gateway": "1.4.2"
-  "@yyc3/skill-registry": "1.3.2"
-  "@yyc3/skill-sandbox": "1.1.0"
+
+  # ============================================================
+  # ⚠️ 未发布包（2026-11-26 npm 复核移出 stable——stable 铁律：仅收录 npm 实际存在的包）
+  #    以下 9 个待其真值源仓走发布流水线后方可回归锚定：
+  #    ide 1.0.0 / qats 2.3.1 / my-mgmt 1.0.6 / admin 1.0.1 / business 1.0.1
+  #    education 1.0.1 / medical 1.0.1 / ai-assistant 2.0.0 / web-ui 1.1.0
+  # ============================================================
 
 canary:
   # ============================================================
