@@ -414,3 +414,31 @@ EOF
 | theme 2.2.0 / effects·yyc3-cli 真值源同步 | P1 发布批次 |
 | 9 个未发布包发布流水线 | P1 批次 |
 PLANEOF
+---
+
+## 二十四、P0 发布批次续——当日 4 包上线（2026-11-26 续二）
+
+### 24.1 发布战报
+
+| 包 | 版本 | 协议检查 | 结果 |
+|---|---|---|---|
+| @yyc3/theme | 2.2.0 | ✅（deps 仅 next-themes） | ✅ 上线+锚定回调（PR#6） |
+| @yyc3/core-engine | 1.0.0 | ✅（deps 仅 eventemitter3） | ✅ 上线（LP 链首包） |
+| @yyc3/ui | 2.1.1 | —（前轮） | ✅ 已上线 |
+| @yyc3/plugin-ai-family | 1.1.0 | —（前轮） | ✅ 已上线 |
+
+### 24.2 LP 链阻塞定性（本轮新发现）
+
+- **model-adapter：57 个 tsc 类型错误**（bun 系仓 build=bun build+tsc --emitDeclarationOnly，bun bundle 过但类型检查从未跑过）→ 发布暂缓（坏 d.ts 不能发）
+- 链式影响：autonomous-engine（file: 依赖 model-adapter）/ widget-ui（依赖前两者）——**类型工程专项后链式解锁**
+- bun 实际已安装（~/.bun）——此前"bun 不在环境"判断修正；真因是**包内依赖未装**（bun install 解决）+ 类型债
+
+### 24.3 effects 双线定性
+
+npm 1.1.0（2 文件）vs CL 本地 1.0.1（1 文件）——**0 hash 重合 = 完全不同构建**（org 演化线 vs CL 线，ui 双线分裂同款模式）。锚定 1.1.0 维持（npm 实测）；CL 本地 effects 融合评估列入待办。
+
+### 24.4 教训补充
+
+- bun 系仓（LP 五包）的 build=bun bundle+tsc emitDeclarationOnly 双段式——**bundle 成功≠类型安全**，发布前必须双段验证
+- `npm pack --dry-run` + manifest 协议审计已固化为发布 SOP（标规 §5.3）
+PLANEOF
