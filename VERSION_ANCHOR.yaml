@@ -17,7 +17,7 @@ stable:
   # ============================================================
   # L1 通用能力层（仅依赖 L0）
   # ============================================================
-  "@yyc3/ui": "2.0.2"                   # 真值源：personal/YYC3-Component-Library；⚠️ npm 实际 latest=2.0.2（本地 2.1.0 未发布，P1 发布 2.1.0 后回调锚定）
+  "@yyc3/ui": "2.1.0"                   # 真值源：personal/YYC3-Component-Library（2026-11-26 发布，扁平线解锁）
   "@yyc3/theme": "2.2.0"                # 真值源：personal/YYC3-Component-Library
   "@yyc3/shell": "1.1.0"                # 真值源：personal/YYC3-CloudPivot-Intelli-Matrix-Dev（2026-11-23 首发，P1 批次首包）
   "@yyc3/effects": "1.0.1"              # 真值源：personal/YYC3-Component-Library（核实 org v1.1.0 是否有独特功能后可能 bump）
@@ -31,6 +31,7 @@ stable:
   "@yyc3/skill-registry": "1.3.2"       # 真值源：personal/YYC3-AI-Agent-Archive
   "@yyc3/skill-sandbox": "1.1.0"        # 真值源：personal/YYC3-AI-Agent-Archive
   "@yyc3/orchestrator": "1.0.1"         # 真值源：personal/YYC3-AI-Agent-Archive
+  "@yyc3/plugin-ai-family": "1.1.0"       # 真值源：personal/YYC3-CloudPivot-Intelli-Matrix-Dev（2026-11-26 首发）
   "@yyc3/plugins": "1.4.2"              # 真值源：personal/YYC3-Family-PAI-Cube（插件框架唯一真值源）
   "@yyc3/mcp-servers": "3.0.0"          # 真值源：personal/YYC3-Family-PAI-Cube
 
