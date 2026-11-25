@@ -18,7 +18,7 @@ stable:
   # L1 通用能力层（仅依赖 L0）
   # ============================================================
   "@yyc3/ui": "2.1.1"                   # 真值源：personal/YYC3-Component-Library（2026-11-26 发布 2.1.0/2.1.1，扁平线解锁；2.1.1 修 workspace 依赖泄漏）
-  "@yyc3/theme": "1.0.0"                # npm latest 铁律修正（本地 2.2.0 未发布；发布 theme 2.2.0 后回调）
+  "@yyc3/theme": "2.2.0"                # 2026-11-26 发布回调（Claw 设计令牌双主题正式版）
   "@yyc3/shell": "1.1.0"                # 真值源：personal/YYC3-CloudPivot-Intelli-Matrix-Dev（2026-11-23 首发，P1 批次首包）
   "@yyc3/effects": "1.1.0"              # npm latest 铁律修正（npm 高于本地 1.0.1，真值源待同步评估）
 
