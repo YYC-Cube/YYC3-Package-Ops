@@ -377,3 +377,11 @@ EOF
 - Pai 本地 main 已对齐 origin（授权 reset，stash 保护工作区 6 处改动完好）
 - Component-Library fetch/push URL HTTPS→SSH 修正（同 Family-PAI-Cube 403 根因）
 EOF
+
+---
+
+## 二十二、DataNexus#2 完全收口（2026-11-26 终）
+
+- ✅ **合并**（3a539802）：解锁链全通——ui@2.1.1 → lockfile → TS2305 全消 → type-check 全绿
+- 残余 3 红（test 20.x Lint / Unit Tests / Build Backend）= **解锁后才暴露的下一层预存工具链债**（本地复现：`next lint` 自身报 Invalid project directory——Next 新版弃用 next lint 的兼容问题），转 DataNexus 仓级专项
+- **第一波 13 PR 终局（最终版）：合并 13 全量 / 关闭 1 / 0 遗留**——DataNexus#2 从"扣住"转"合并"后无遗留
