@@ -494,3 +494,34 @@ PLANEOF
 - PR 合并 17（第一波 13 + LP#52 + DataNexus#3 + Component-Library#53 + 域仓 #4/#5/#6）
 - 锚定复核修正 12 + 发布协议检查铁律入标规 v1.0.1
 PLANEOF
+---
+
+## 二十七、plugin 六包发布日（2026-11-26 终·当日 10 包上线）
+
+### 27.1 发布战报（协议检查全过）
+
+| 包 | 版本 | 备注 |
+|---|---|---|
+| @yyc3/plugin-monitor | 1.0.0 首发 | peer shell→^1.1.0 |
+| @yyc3/plugin-ops | 1.0.0 首发 | 同上 |
+| @yyc3/plugin-ai | 1.0.0 首发 | 同上 |
+| @yyc3/plugin-dev | 1.0.0 首发 | 同上 |
+| @yyc3/plugin-admin | 1.0.0 首发 | 同上 |
+| @yyc3/plugin-ai-family | **1.1.1** | 1.1.0 peer 带 workspace 协议缺陷修复版（同 ui 2.1.0→2.1.1 模式） |
+
+**锚定六包首锚**（域仓 PR#7 合并）；**manifest 修正落仓**（CloudPivot-Dev PR#7 合并——peer semver + PAF 1.1.1）。
+
+### 27.2 协议检查铁律首战告捷
+
+五件套首次协议检查**正确拦截**五包 peerDependencies 的 workspace:*——按标规 §5.3 修复（peer → 已发布版 semver ^1.1.0）后全部过检发布。**铁律首次实战拦截缺陷发布** ✅
+
+### 27.3 当日全量战果（2026-11-26）
+
+```
+npm 上线 10 包：ui@2.1.1 · theme@2.2.0 · core-engine@1.0.0 · shell@1.1.0（前日）
+              · plugin-ai-family@1.1.0→1.1.1 · plugin-monitor/ops/ai/dev/admin@1.0.0×5
+PR 合并 19：第一波 13 + LP#52 + DataNexus#3 + CL#53 + 域仓#4/#5/#6/#7 + CloudPivot-Dev#7
+锚定：+7 首锚（plugin 六包）+2 修正（theme 回调/ui 升 2.1.1）
+标规 v1.0.1｜类型工程 57→0｜安全定性 2 批 70+ 项（真问题 2 全修）
+PLANEOF
+---
