@@ -657,3 +657,28 @@ coverage：All files **69.95%L / 74.94%F**（↑），ModelAdapter 主模块 56.
 | **wave-5（GoogleProvider+ESP）** | **74.17%** |
 
 距 85% 差 10.8——wave-6 目标：ESP 深处（52→85）、Google 剩余（54→85）、ModelAdapter 主模块 transform 变体（56→85）、ModelCache 1227-1361。
+
+## 三十四、双 Agent 报告归档 + wave-6 final（2026-11-26 终篇）
+
+### 34.1 Agent 并发分析报告 ✅（两份归档 plans/）
+
+1. **effects 融合对比**（effects-fusion-analysis-agent-20261126.md）：**CL 本地 1.0.1 = 空壳占位桶**（仅 EFFECTS_PLACEHOLDER=true），npm 1.1.0 = 成品（33 组件+webgl）——**选项 A 收编（9/10）**：CL 降级对齐 npm，零破坏零冗余。附带缺陷：CL types 悬空/three 死重依赖；npm CHANGELOG 缺 1.1.0 条目。
+2. **跨主版本冻结评估**（cross-major-freeze-evaluation-agent-20261126.md）：
+   - **zod 3→4（Hub）：P1 建议近期解冻**（0.5-1 人日低风险——使用面 1 文件/硬移除 API 零命中/zod-v3 桥兜底/Admin 已有 ^4.6.7 先例）
+   - **i18n-core 3.0.2→3.6.0（Admin）：P2 维持冻结先归因**（37 失败根因未文档化——0.5 人日复现归因前置；上游 3.1-3.6 全 additive、6.0 打包契约 require(esm) 变更最可疑）
+   - **原 8 条：P3 批量 triage**（无明细状态不可评估——需登记表落地）
+
+### 34.2 wave-6 final ✅ 合并（LP PR#60，9a3b64d——重建版）
+
+ESP 实现体 10 用例全绿（双路径/错误 rejects+retry 双语义/prefetch finally/cancel/dedupe/compress/metrics）。**All files 78.36%L/72.51%F**。
+
+### 34.3 当日 git 事故全史（三起，均已恢复）
+
+1. porcelain 解析吞字（commit 遗漏 manifest）→ git show 对比补提交
+2. 同名分支残留 + 中途 reset --hard 吞工作区 Edit → 两轮重做
+3. wave-6 文件在分支切换序列中丢失（机制未明）→ 重建版落仓
+**共性教训**：commit 后立即 push；reset --hard 前必查工作区；单命令块一气呵成；全新分支名。
+
+### 34.4 覆盖率冲刺进度（2026-11-26 终值）
+
+All files **78.36%L / 72.51%F**（起点 54.18）——85% 差 6.6。wave-6 ESP 完成（10 用例）。**wave-5 队列**：ModelAdapter transform 变体（fetch mock adapter 级）+ ESP 剩余 + OpenAIProvider 400 细节。
