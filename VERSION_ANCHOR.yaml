@@ -12,7 +12,7 @@ stable:
   # L0 基础工具层（零业务依赖，仅依赖第三方基础库）
   # ============================================================
   "@yyc3/core": "2.0.0"                # 真值源：Family-PAI-Cube（2026-11-27 发布 2.0.0：zod ^4.6.7 breaking major——npm 1.5.0 的 v4 迁移源码首次回写真值源仓+同步债清偿；PR#7，224 用例全绿）
-  "@yyc3/i18n-core": "3.6.0"  # 真值源：personal/YYC3-i18n-Core（npm latest 3.6.0，2026-11-15 发布）——Admin pin 3.0.2 归因完成（plans/i18n-core-attribution-20261127.md：v3.1.0 C7 构造期异步加载 TOCTOU 覆盖 App 词条；升级路径=上游 setLocale 竞态闭合发 3.6.1 后 Admin 零改动直升；⚠️ pin 3.0.2 不护生产 zh 路径，待核实）
+  "@yyc3/i18n-core": "3.6.0"  # 真值源：personal/YYC3-i18n-Core（**我们即发布者**，无上游）；TOCTOU 修复自研进行中（plans/i18n-core-attribution-20261127.md：setLocale 竞态闭合 → 3.6.1）→ Admin 零改动直升 + Auraflow 同窗
 
   # ============================================================
   # L1 通用能力层（仅依赖 L0）
@@ -65,8 +65,9 @@ stable:
   #    my-mgmt 85×4 冲刺达标（Administration PR#67：门禁口径 S92.6/B85.87→阈值84/F90.6/L94.3，145 用例 CI 全绿；COV_ALL 全口径 37.8%L 公示不阻断）；
   #    库化评估=非低风险（private+无出口字段，PWA/worker 耦合）——建议路线：新建子包 @yyc3/admin-shared（T0 可独立面 44 文件 5.7k 行 tsup 可打包），不改当前包出口
   #    流水线批次：0=@yyc3/lib 硬阻塞（npm 404，CL 5 包共同前置）→ 1 速赢（web-ui/education）→ 2 中型（admin/medical/my-mgmt）
-  #                → 3 ide 裁决分析完成（plans/ide-dual-source-verdict-analysis-20261127.md：B=IDE-Matrix 系 A 血统后继且已部署 ide.yyc3.top，
-  #                   全盘 6 处同名、唯一真实消费=DeepStack 独立血统；建议选项三=内容归 B+分化 ide-app/ide-core 两步走——**命名与 A 归档待用户拍板**）；
+  #                → 3 ide 裁决**已拍板（2026-11-27 用户定案）：@yyc3/ide 名字归 DeepStack 独立血统**（唯一真实消费方，30 子路径
+  #                   exports 被 shell/ops/app-desktop 消费）；A（PAI-Cube）归档；B（IDE-Matrix）保持私有应用（ide.yyc3.top）
+  #                   未来发布需换名（ide-app 等）；分化 ide-app/ide-core 选项随拍板调整；分析详见 plans/ide-dual-source-verdict-analysis-20261127.md；
   #    放弃/降级：business（空壳）/ ai-assistant（降项目内模块）/ qats（应用不库化）
   #    ide 1.0.0 / qats 2.3.1 / my-mgmt 1.0.7 / admin 1.0.1 / business 1.0.1
   #    education 1.0.1 / medical 1.0.1 / ai-assistant 2.0.0 / web-ui 1.1.0
