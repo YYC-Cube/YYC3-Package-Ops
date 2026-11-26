@@ -682,3 +682,19 @@ ESP 实现体 10 用例全绿（双路径/错误 rejects+retry 双语义/prefetc
 ### 34.4 覆盖率冲刺进度（2026-11-26 终值）
 
 All files **78.36%L / 72.51%F**（起点 54.18）——85% 差 6.6。wave-6 ESP 完成（10 用例）。**wave-5 队列**：ModelAdapter transform 变体（fetch mock adapter 级）+ ESP 剩余 + OpenAIProvider 400 细节。
+---
+
+## 三十五、wave-7 transform 变体群 + 空 choices 防御（2026-11-27）
+
+### 35.1 战果（LP PR#61 合并，9ec7f99）
+
+- **产品修复**：processRequest 空 choices 防御（原静默产出空内容响应 → 现抛 "OpenAI response has no choices"）
+- **transform 变体群 7 用例全绿**：tool_calls×2 映射 / usage 兜底（无 cost 字段） / usage 缺失 || 0 / finish_reason=content_filter / 空 choices 防御 / fetch 网络 reject / cache-key 差异
+- coverage：All files **78.50%L / 72.62%F**
+
+### 35.2 断言根因教训
+
+- usage 字段名误用（promptTokens ← 实际 inputTokens）——**断言前必须看产品实际构造的字段名**（debug 打印 res.usage 取证一击即中）
+- 空 choices 静默容错（`choice?.message?.content || ''`）掩盖 API 异常——防御前移到响应校验
+PLANEOF
+sed -i '' '1,2d' /tmp/plan-append19.md 2>/dev/null; cat /tmp/plan-append19.md >> /Users/yanyu/YYC-Cube/YYC3-Package-Ops/plans/yyc3-p1-progress-wave2-20261123.md 2>/dev/null; echo "直接Edit方式追加";
