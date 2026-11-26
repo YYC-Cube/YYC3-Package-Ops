@@ -637,3 +637,23 @@ coverage：All files **69.95%L / 74.94%F**（↑），ModelAdapter 主模块 56.
 - ESP 流处理器实现体（21%）
 - 错误分支细节（400 变体/网络错误/JSON 解析错误）
 - ModelAdapter 剩余：1227-1361 SDK 接口群细节 / 1377-1440 transform 变体
+
+## 三十三、wave-5 GoogleProvider + ESP 提升（2026-11-26 续十）
+
+### 33.1 战果（LP PR#59 合并，f652312）
+
+- **GoogleProvider fetch-mock 全链**（generativelanguage candidates 格式，5 用例全绿）——新维度 **54.55%L/69.50%F**
+- **ESP 21→52.38%F/56.58%L**（流式驱动带动实现体）
+- All files：67.75%F / **74.17%L**（ICL 92.76 ✅ / RM 92.86 ✅ / logger 70.21%F）
+
+### 33.2 覆盖率铁律冲刺进度
+
+| 波次 | All files Lines |
+|---|---|
+| 起点 | 54.18% |
+| wave-1（20 用例） | 66.01% |
+| wave-2b（ModelCache/流双形态） | 67.32% |
+| wave-3（OpenAIProvider fetch mock） | 67.08%（新增维度 73.03） |
+| **wave-5（GoogleProvider+ESP）** | **74.17%** |
+
+距 85% 差 10.8——wave-6 目标：ESP 深处（52→85）、Google 剩余（54→85）、ModelAdapter 主模块 transform 变体（56→85）、ModelCache 1227-1361。
