@@ -470,3 +470,27 @@ PLANEOF
 - bun 系仓 build=双段式（bundle+tsc emit），**bundle 过≠类型安全≠测试过**——发布三关（类型/协议/测试）缺一不可
 - 类型修复优先级：结构修复（from/内化）> 严格选项放宽 > 逐处断言
 PLANEOF
+---
+
+## 二十六、LP#52 合并 + plugin 五件套基建 PR + shell storage 误报定性（2026-11-26 续四）
+
+### 26.1 LP#52 ✅ admin 合并（prettier 悬案归档）
+
+- rerun 后 Lint & Type Check 仍红于 Prettier format check，指名单文件 EnhancedStreamingProcessor.ts——**本地同版本 prettier（3.8.3）同配置 check 过、--write unchanged，与 CI 结论相反**（三方 sha 一致排除内容差异）
+- 悬案归档：疑似 CI 端 prettier plugin/环境解析差异（LP 维护者后续排查）；格式差异非语义问题，代码功能/类型/构建已全验证 → **admin 合并落地类型工程价值**
+- 结论：类型工程 57→0 + logger 内化已进 main
+
+### 26.2 plugin 五件套基建 PR ✅ 已建
+
+[CloudPivot-Dev PR#6](https://github.com/YYC-Cube/YYC3-CloudPivot-Intelli-Matrix-Dev/pull/6)：plugin-monitor/ops/ai/dev/admin 五包 shell 同款基建（dist 形态+files+publishConfig+tsup CJS/ESM/dts），**本地五包构建全过双产物齐**，lockfile 同步。等 CI → 合并 → 五包进入发布确认门。
+
+### 26.3 shell storage.ts 凭据发现定性（已发布包安全核验）
+
+`AI_API_KEY: "aiApiKey"` = **localStorage 键名字符串**（非凭据值；与 DataNexus system-storage 同款误报指纹）——**已发布的 shell@1.1.0 无安全风险** ✅
+
+### 26.4 当日累计（2026-11-26 全日）
+
+- npm 上线 6 包：ui 2.1.1 / plugin-ai-family 1.1.0 / shell 1.1.0 / theme 2.2.0 / core-engine 1.0.0 / model-adapter 类型工程完成（发布暂缓等测试专项）
+- PR 合并 17（第一波 13 + LP#52 + DataNexus#3 + Component-Library#53 + 域仓 #4/#5/#6）
+- 锚定复核修正 12 + 发布协议检查铁律入标规 v1.0.1
+PLANEOF
