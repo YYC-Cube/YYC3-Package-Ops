@@ -525,3 +525,29 @@ PR 合并 19：第一波 13 + LP#52 + DataNexus#3 + CL#53 + 域仓#4/#5/#6/#7 + 
 标规 v1.0.1｜类型工程 57→0｜安全定性 2 批 70+ 项（真问题 2 全修）
 PLANEOF
 ---
+---
+
+## 二十八、LP 测试工程 phase-1——44→7（2026-11-26 续五）
+
+### 28.1 战果：44 → 7（-84%）✅ 合并入 main（LP PR#53）
+
+三类根因修复（每类带根因分析）：
+
+| 根因 | 数量 | 修复 |
+|---|---|---|
+| **断言语义**（jest 误用） | -31 | `.resolves.not.toThrow()` ×9——bun 将 resolve(undefined) 视为 thrown → `resolves.toBeUndefined()`（最小重现脚本验证假设后批量修） |
+| **WebCrypto 算法名** | -2 | 'SHA256' 不被识别（WebCrypto 标准名带连字符）→ WEB_CRYPTO_DIGEST 映射表 |
+| **框架混用** | -4 | vi.fn() ×6（import 的是 @jest/globals 却用 vitest 的 vi）→ jest.fn() |
+
+### 28.2 phase-2 队列（剩余 7 个深层逻辑债）
+
+1. ICL 统计 NaN ×2——getStats 快照错位（hits/misses 全 0）
+2. RM alerts ×2——阈值模拟与 timers
+3. RM recommendations / trend / cleanup ×3
+4. no-models 错误文案不匹配 ×1
+
+### 28.3 教训
+
+- **最小重现脚本先行**（repro-init.ts 验证 initialize 实际成功 → 焦点从产品代码转向测试断言）——避免盲目修产品码
+- **框架语义表**：jest 的 `.resolves.not.toThrow()` 模式在 bun test 下不兼容（bun 对 resolved undefined 的 toThrow 语义不同）——bun 迁移仓的测试断言审计项
+PLANEOF
