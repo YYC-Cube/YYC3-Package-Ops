@@ -62,7 +62,9 @@ stable:
   # ⚠️ 未发布包（2026-11-26 npm 复核移出 stable；2026-11-27 盘点校准——plans/9-unpublished-packages-inventory-20261127.md）
   #    版本校准：my-mgmt 本地实测 1.0.7（原锚 1.0.6 漂移）；education 本地唯一真值 1.0.1（1.1.0 全盘不存在）
   #    流水线批次：0=@yyc3/lib 硬阻塞（npm 404，CL 5 包共同前置）→ 1 速赢（web-ui/education）→ 2 中型（admin/medical/my-mgmt）
-  #                → 3 先裁决（ide 双真值源）；放弃/降级：business（空壳）/ ai-assistant（降项目内模块）/ qats（应用不库化）
+  #                → 3 ide 裁决分析完成（plans/ide-dual-source-verdict-analysis-20261127.md：B=IDE-Matrix 系 A 血统后继且已部署 ide.yyc3.top，
+  #                   全盘 6 处同名、唯一真实消费=DeepStack 独立血统；建议选项三=内容归 B+分化 ide-app/ide-core 两步走——**命名与 A 归档待用户拍板**）；
+  #    放弃/降级：business（空壳）/ ai-assistant（降项目内模块）/ qats（应用不库化）
   #    ide 1.0.0 / qats 2.3.1 / my-mgmt 1.0.7 / admin 1.0.1 / business 1.0.1
   #    education 1.0.1 / medical 1.0.1 / ai-assistant 2.0.0 / web-ui 1.1.0
   # ============================================================
