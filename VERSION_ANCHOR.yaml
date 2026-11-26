@@ -59,9 +59,11 @@ stable:
   "@yyc3/store": "1.0.0"
 
   # ============================================================
-  # ⚠️ 未发布包（2026-11-26 npm 复核移出 stable——stable 铁律：仅收录 npm 实际存在的包）
-  #    以下 9 个待其真值源仓走发布流水线后方可回归锚定：
-  #    ide 1.0.0 / qats 2.3.1 / my-mgmt 1.0.6 / admin 1.0.1 / business 1.0.1
+  # ⚠️ 未发布包（2026-11-26 npm 复核移出 stable；2026-11-27 盘点校准——plans/9-unpublished-packages-inventory-20261127.md）
+  #    版本校准：my-mgmt 本地实测 1.0.7（原锚 1.0.6 漂移）；education 本地唯一真值 1.0.1（1.1.0 全盘不存在）
+  #    流水线批次：0=@yyc3/lib 硬阻塞（npm 404，CL 5 包共同前置）→ 1 速赢（web-ui/education）→ 2 中型（admin/medical/my-mgmt）
+  #                → 3 先裁决（ide 双真值源）；放弃/降级：business（空壳）/ ai-assistant（降项目内模块）/ qats（应用不库化）
+  #    ide 1.0.0 / qats 2.3.1 / my-mgmt 1.0.7 / admin 1.0.1 / business 1.0.1
   #    education 1.0.1 / medical 1.0.1 / ai-assistant 2.0.0 / web-ui 1.1.0
   # ============================================================
 
