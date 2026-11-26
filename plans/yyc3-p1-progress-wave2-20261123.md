@@ -442,3 +442,31 @@ npm 1.1.0（2 文件）vs CL 本地 1.0.1（1 文件）——**0 hash 重合 = �
 - bun 系仓（LP 五包）的 build=bun bundle+tsc emitDeclarationOnly 双段式——**bundle 成功≠类型安全**，发布前必须双段验证
 - `npm pack --dry-run` + manifest 协议审计已固化为发布 SOP（标规 §5.3）
 PLANEOF
+---
+
+## 二十五、model-adapter 类型工程（2026-11-26 续三）
+
+### 25.1 成果：57 → 0 ✅（发布前置类型清理完成）
+
+| 修复类 | 数量 | 手法 |
+|---|---|---|
+| re-export 缺 from 子句 | 13 | index.ts 两个 `export type {}` 块补 from（缓存/streaming 类型定位） |
+| 类属性断言 | 8 | l1-l4Cache `!`（lazy-init 模式） |
+| strict 空检查 | 14 | `!`/`?.`/`?? 0`/守卫模式（ResourceMonitor ×9 + OICL ×5） |
+| exactOptionalPropertyTypes | 8 | tsconfig 关闭（对齐 LP 生态基线） |
+| 重复导出 | 4+1 | CacheConfig/CacheStats 去重（IModelAdapter 版为准）+ StreamPerformanceReport 移除 |
+| **logger 内化** | 3 | 3 文件 import 三层上级仓根 lib——**发布即断结构缺陷**，复制内化 src/lib/logger.ts |
+
+**双段构建验证**：bun bundle + tsc emit 均过，双产物齐（index.js + index.d.ts），协议检查通过。已落仓 [LP PR#52](https://github.com/YYC-Cube/YYC3-Learning-Platform/pull/52)。
+
+### 25.2 发布暂缓定性（诚实评估）
+
+`bun test`：44 个**行为级**失败（ModelAdapter 24/ResourceMonitor 14/ICL 集成 6——预存仓级测试债）。autonomous-engine 同病（3 fail+3 err）——**LP bun 系仓测试债普遍**。
+
+按质量门禁：**发布暂缓** → LP 测试工程专项（队列）。链式解锁（autonomous-engine/widget-ui）同步延后。
+
+### 25.3 教训
+
+- bun 系仓 build=双段式（bundle+tsc emit），**bundle 过≠类型安全≠测试过**——发布三关（类型/协议/测试）缺一不可
+- 类型修复优先级：结构修复（from/内化）> 严格选项放宽 > 逐处断言
+PLANEOF
