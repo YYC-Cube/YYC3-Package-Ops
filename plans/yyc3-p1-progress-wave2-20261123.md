@@ -576,3 +576,30 @@ PLANEOF
 
 model-adapter 三关：类型 ✅ / 协议 ✅ / 测试 ✅（94+20=110 全绿）/ **覆盖率 ❌（66.01%，差 19 点）→ 发布继续暂缓**。wave-2（实现体级驱动）后复审。
 PLANEOF
+---
+
+## 三十、wave-2b 落仓 + checkout/reset 事故教训（2026-11-26 续七）
+
+### 30.1 wave-2b ✅ 合并（LP PR#56，471f6a5）
+
+- ModelCache 死代码类**导出启用**（无损增量）→ 直测生命周期 + TTL 失效
+- generateStream 双形态实现体驱动（onChunk 全路径 + async-iterator 双缓冲 640-700）
+- coverage：All files 66.01→**67.32%L**，主模块 50.40→**56.92%L**
+
+### 30.2 事故与教训（如实记录）
+
+**checkout/reset 事故**：混乱的分支序列中 ① 同名分支残留导致 checkout -b 失败、commit 落错位置 ② 中途 `reset --hard origin/main` **吞掉了未提交的 export Edit**（两轮重做）。③ 前轮失败序列的 .mimosa add 提示也曾中断 commit（porcelain 解析）。
+
+**教训**：长序列 git 操作必须单命令块一气呵成或用全新分支名；reset --hard 前必须确认工作区无未提交改动；commit 后立即 push（防本地态被后续操作污染）。
+
+### 30.3 当前覆盖率态（bun --coverage）
+
+| 文件 | Lines | 达标（>85%） |
+|---|---|---|
+| All files | 67.32% | ❌ 差 17.7 |
+| ModelAdapter.ts（主） | 56.92% | ❌ 差 28（剩：OpenAI transform 1373-1573 fetch mock 可覆盖 / provider 接口群 1227-1337 / 错误包装 984-991） |
+| ICL / RM | 92.76 / 93.29 | ✅ |
+| ESP / logger | 未列 / 34% | ❌（wave-3） |
+
+**wave-3 高价值目标**：fetch mock 覆盖 OpenAI transform（1373-1573，约 200 行一波拿下）。
+PLANEOF
