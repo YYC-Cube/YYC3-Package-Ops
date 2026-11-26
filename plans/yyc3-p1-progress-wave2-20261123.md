@@ -850,3 +850,37 @@ sed -i '' '1,2d' /tmp/plan-append22.md 2>/dev/null; cat /tmp/plan-append22.md >>
 - model-adapter wave-14：Branches 71.86→85%（provider 错误分支群/ModelAdapter 1281+ 流分支）→ 下次版本再闭环
 - theme 补测速赢（1 测试文件）· ui 54 组件渲染测试（大工程）· plugin 五件套零测试追溯 · shell coverage 工具链
 - @yyc3/core 升级解 zod 单实例化 · effects npm CHANGELOG 1.1.0 条目 · i18n-core（Admin）归因专项 · 9 未发布包流水线 · 仓级专项（apps#3/CloudPivot-Dev#2/DataNexus/package-cli）
+## 四十一、智能体协同推进日——7 任务全收官（2026-11-27 终）
+
+### 41.1 调度结构
+
+第一批 5 并行（wave-14 / theme 速赢 / core-zod / i18n-core 归因 / 9 包盘点）→ 仓释放后第二批 2 并行（ui 54 组件 batch1 / plugin 五件套）→ 主会话审 PR/发布/锚定/归档。同仓冲突通过"仓释放再派"序列化解决。
+
+### 41.2 战果总表
+
+| 任务 | 仓 | 结果 | PR 链 |
+|---|---|---|---|
+| wave-14 分支覆盖 | LP | **B 71.86→89.5%** 四项全过门（93.6S/89.5B/92.96F/93.91L），47 用例零产品码改动 | LP#71 |
+| theme 补测速赢 | CL | **三项 100% 满格**（2→31 用例，零新依赖） | CL#55 |
+| core zod 升级 | PAI-Cube | **core@2.0.0 发布**（zod ^4.6.7；npm 1.5.0 v4 迁移源码首次回写——同步债清偿；224 用例绿） | PAI-Cube#7 + 锚定 PR#13 |
+| zod 单实例 | Hub | **lock 全库唯一 zod 4.6.7**（core ^1.4.0→^2.0.0） | Hub#8（前）+#9 |
+| i18n-core 归因 | Administration | **TOCTOU 根因定案**：v3.1.0 C7 构造期异步 setLocale 整体替换 App 词条（37=34A+3B）；升级路径=上游竞态闭合 3.6.1；⚠️ pin 3.0.2 不护生产 zh 路径 | 归档 PR#14 |
+| 9 包盘点 | 全盘只读 | 2/9 可入流水线、4/9 中大工程、3/9 放弃降级；**@yyc3/lib npm 404 = CL 5 包批次 0 硬阻塞**；锚定校准 my-mgmt 1.0.7/education 1.0.1 | PR#12 |
+| plugin 五件套 | CloudPivot-Dev | **六包全达标**（五件套 100/100/100 + PAF 100/94.1/100，istanbul 85×4 门禁+循环门禁脚本）；**真值源纠错**（PAI-Cube→CloudPivot-Dev，dist sha256 6/6 实证） | CloudPivot-Dev#8 + PR#15 |
+| ui 54 组件 batch1 | CL | **0% 文件清零**（28 文件/880 用例）；L 86.78/F 86.1 越线、B 71.38（src 域 84.09）；**产品 bug ×2**：zod4×resolvers3 不兼容 + loading.tsx 恒 null | CL#56 |
+
+### 41.3 教训与方法学沉淀
+
+1. **任务书仓定位错误被智能体自主纠正**（plugin 真值源）——锚定注释的错误信息会传染任务书；**dist sha256 与 npm tarball 比对是源仓定位的终极手段**（npm metadata 缺 repository 字段是根因，六包下次发版必补）
+2. **覆盖率 provider 版本必须与 vitest lockstep**（CL 根 vitest ^4.1.11 → istanbul 4.1.11；5.1.0 会 major 崩）——各仓 vitest 版本不一，派发任务书须注明"按仓内版本 lockstep"
+3. **锚定注释≠真值**：锚定文件里"PAI-Cube 插件框架唯一真值源"是错的——锚定注释也要实证校准
+4. zod 单实例方法论：真值源仓 major 升级发版 → 消费仓升 range → lockfile 实例核对（`zod@[0-9.]+` 全量 grep）
+5. i18n TOCTOU 归因法：复现实验+探针（裸引擎对比 3.0.2/3.6.0 键树）+"additive 对导出面成立对运行时行为不成立"的矛盾解释框架
+
+### 41.4 剩余队列（更新）
+
+- **CL 仓产品 bug 专项**：zod4×resolvers 升 ^5.x（全量回归轮）+ loading.tsx 修复 + @yyc3/lib 发布（批次 0，解 5 包）→ web-ui/education 入流水线
+- ui batch2：B 71.38→85%（弱分支清单已列：field/input-group/empty/cva/claw 域）
+- shell coverage 工具链统一 · ide 双真值源裁决 · admin/medical/my-mgmt 中型工程
+- Hub 预存安全标记批（i18n 文案 SSRF 误报 ×4/docs python 路径穿越 ×3/测试凭据/medium 污点 ×3）——仓级专项定性
+- PAI-Cube core 测试假值凭据消音 ×9 + auto-detector SSRF 误报定性入档（env 配置端点非攻击者可控）
