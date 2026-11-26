@@ -12,7 +12,7 @@ stable:
   # L0 基础工具层（零业务依赖，仅依赖第三方基础库）
   # ============================================================
   "@yyc3/core": "2.0.0"                # 真值源：Family-PAI-Cube（2026-11-27 发布 2.0.0：zod ^4.6.7 breaking major——npm 1.5.0 的 v4 迁移源码首次回写真值源仓+同步债清偿；PR#7，224 用例全绿）
-  "@yyc3/i18n-core": "3.6.0"  # 真值源：personal/YYC3-i18n-Core（npm latest 3.6.0，2026-11-15 发布）            # 真值源：personal/YYC3-i18n-Core（零依赖、插件系统、AI 翻译、MCP、OTA）
+  "@yyc3/i18n-core": "3.6.0"  # 真值源：personal/YYC3-i18n-Core（npm latest 3.6.0，2026-11-15 发布）——Admin pin 3.0.2 归因完成（plans/i18n-core-attribution-20261127.md：v3.1.0 C7 构造期异步加载 TOCTOU 覆盖 App 词条；升级路径=上游 setLocale 竞态闭合发 3.6.1 后 Admin 零改动直升；⚠️ pin 3.0.2 不护生产 zh 路径，待核实）
 
   # ============================================================
   # L1 通用能力层（仅依赖 L0）
