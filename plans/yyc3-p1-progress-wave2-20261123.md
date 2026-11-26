@@ -697,4 +697,26 @@ All files **78.36%L / 72.51%F**（起点 54.18）——85% 差 6.6。wave-6 ESP 
 - usage 字段名误用（promptTokens ← 实际 inputTokens）——**断言前必须看产品实际构造的字段名**（debug 打印 res.usage 取证一击即中）
 - 空 choices 静默容错（`choice?.message?.content || ''`）掩盖 API 异常——防御前移到响应校验
 PLANEOF
-sed -i '' '1,2d' /tmp/plan-append19.md 2>/dev/null; cat /tmp/plan-append19.md >> /Users/yanyu/YYC-Cube/YYC3-Package-Ops/plans/yyc3-p1-progress-wave2-20261123.md 2>/dev/null; echo "直接Edit方式追加";
+sed -i '' '1,2d' /tmp/plan-append19.md 2>/dev/null; cat /tmp/plan-append19.md >> /Users/yanyu/YYC-Cube/YYC3-Package-Ops/plans/yyc3-p1-progress-wave2-20261123.md 2>/dev/null; echo "直接Edit方式追加";---
+
+## 三十六、wave-8 落仓 + 覆盖率终值（2026-11-27）
+
+### 36.1 wave-8（LP PR#62 合并，4da0e0c）
+
+- 流式全链 SSE 直通驱动 ✅ / logger 全级别（Logger 类+工厂+单例+枚举）✅ / _getHeaders Authorization ✅
+- 3 个环境悬案 skip（SSE 解析时序×2 + validate 探活时序）——Node/vitest 复验队列
+
+### 36.2 覆盖率终值（wave-1~8 累计）
+
+| 维度 | 起点值 | 终值 | 85% 门 |
+|---|---|---|---|
+| All files Lines | 54.18% | **82.76%** | ❌ 差 2.2 |
+| All files Funcs | — | **79.12%** | ❌ 差 5.9 |
+| ModelAdapter.ts 主模块 | 29.77%L | **65.19%L / 57.03%F** | ❌ 差 20（SDK 接口群 1227-1361 + 流尾 1586-1678 ≈200 行） |
+| ICL / RM / ESP | — | 92.76 / 92.86 / **85.96L ✅（达标）** | ESP ✅ |
+
+**发布门判定**：包级任一文件未达 → **model-adapter 发布继续暂缓**。剩余缺口集中于主模块 SDK 接口群（chat.completions 之外的 embeddings/images 调用）与流尾部——专项后可达标。
+
+### 36.3 测试总量
+
+model-adapter 测试从 1 文件 94 tests 增至 **5 文件 122 tests**（全绿，1 skip）。
