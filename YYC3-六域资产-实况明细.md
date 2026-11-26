@@ -57,12 +57,23 @@ status: 已交付
 
 ### 🟡 未整理项（后续队列）
 
-- ✅ 9 个未发布包盘点完成（域仓 PR#12：2/9 可入流水线、4/9 中大工程、3/9 放弃降级；@yyc3/lib=批次 0 硬阻塞 8 包依赖）· ide 裁决分析完成（PR#17：B=血统后继已部署，选项三 ide-app/ide-core 两步走建议——**待用户拍板**）
-- ✅ effects 双线融合定案收编（CL#54：空壳退役对齐 npm 1.1.0）· theme 2.2.0 已发布锚定 · yyc3-cli 真值源同步待办
+- ✅ 9 个未发布包盘点完成（域仓 PR#12：2/9 可入流水线、4/9 中大工程、3/9 放弃降级）· **ide 裁决已拍板执行完毕（2026-11-27）**：@yyc3/ide 名字归 **DeepStack 独立血统**；A（PAI-Cube）归档完成（PR#8：DEPRECATED.md+横幅+注记+导航注释化）；B（IDE-Matrix）保持私有应用未来换名；分析见 plans/ide-dual-source-verdict-analysis-20261127.md
+- ✅ effects 双线融合定案收编（CL#54：空壳退役对齐 npm 1.1.0）· theme 2.2.0 已发布锚定 · ⏳ yyc3-cli 真值源同步待办
 - ⏳ 仓级专项：apps#3 CI 矩阵 / CloudPivot-Dev#2 安全债（Hub 预存标记批已定性 5/5 误报 Hub#10）/ DataNexus next-lint / package-cli 路径校验
-- ✅ LP 测试工程收官——model-adapter 14 波冲刺→**istanbul 全口径四项全过门（93.6S/89.5B/92.96F/93.91L）**，@yyc3/model-adapter@**1.1.0** 已发布；✅ 铁律追溯达成：theme 三项满格（CL#55）· plugin 六包全达标（CloudPivot#8+metadata 版 1.0.1/1.1.2 上线）· shell 四项过门（CloudPivot#9）· **ui 四项过门（B 94.06，CL#59）→ @yyc3/ui@2.1.2 已发布（CL#60：resolvers ^5.9.2 zod4 兼容 + theme ^2.2.0 配套——令牌 re-export 面 2.1.x 首次真实可用）**；✅ my-mgmt 门禁口径 85×4 冲线（Administration#67，145 用例 CI 全绿；库化=非低风险，建议 @yyc3/admin-shared 子包路线）；⏳ @yyc3/lib batch1 已合并（CL#58：L 79.97/B 68.29）· batch2+（visualization 等弱区）→ 0.4.0 首发解锁批次 0（8 包）
-- ✅ 跨主版本：zod 单实例达成（core@2.0.0 PAI-Cube#7 + Hub#9）· i18n-core 归因定案（PR#14：TOCTOU 根因+生产潜伏警告，升级=上游 3.6.1 后 Admin 零改动）；⏳ 原 8 条 triage
+- ✅ LP 测试工程收官——model-adapter 14 波冲刺→**istanbul 全口径四项全过门（93.6S/89.5B/92.96F/93.91L）**，@yyc3/model-adapter@**1.1.0** 已发布；✅ 铁律追溯达成：theme 三项满格（CL#55）· plugin 六包全达标（CloudPivot#8+metadata 版 1.0.1/1.1.2 上线）· shell 四项过门（CloudPivot#9）· **ui 四项过门（B 94.06，CL#59）→ @yyc3/ui@2.1.2 已发布（CL#60：resolvers ^5.9.2 zod4 兼容 + theme ^2.2.0 配套——令牌 re-export 面 2.1.x 首次真实可用）**；✅ my-mgmt 门禁口径 85×4 冲线（Administration#67，145 用例 CI 全绿；库化=非低风险，建议 @yyc3/admin-shared 子包路线）；✅ **@yyc3/lib 已首发 0.4.0**（CL#63：batch1+batch2 共 359 用例，**istanbul 96.63L/87.52B 双过铁律门**；files 收敛 dist 8 文件 250.8kB）→ **批次 0 解锁：8 包 workspace:* 21 处协议清零**（CL#64：lib ^0.4.0/theme ^2.2.0/ui ^2.1.2，1260 tests 回归绿）——web-ui/education 具备批次 1 流水线资格
+- ✅ 跨主版本：zod 单实例达成（core@2.0.0 PAI-Cube#7 + Hub#9）· **i18n-core 3.6.1 自研闭环**（**我们即发布者无上游**——TOCTOU 修复 setLocale 懒加载消费者优先 + vi.hoisted deferred 精确竞态窗口复现，847/847 回归；npm+tag+锚定）→ **Admin 解 pin 3.0.2→3.6.1（PR#68：948 用例全绿零代码改动——挂 24h 供应链冷却 minimum-release-age=1440，2026-11-28 06:03 后重跑 CI 合并）** + **Auraflow ^3.6.1（PR#6 已合并：zh 冒烟 3 场景 PASS + 3.6.0 对照实验实锤修复对症）**；✅ 原 8 条 triage 完成（**解冻 5 已执行**：AI-Call 双条#26+三仓零 import bump#13/#5/#71 全 MERGED / 维持 1：Auraflow 已随窗升级 / 放弃 2：peer 重写作废；域仓 PR#19）
+- ✅ **DeepStack scope 拍板执行完毕**：**@yyc3-deepstack/***（用户定案；核实 deepstack 裸名被占/@deepstack org 高占用风险）；**批次 A 改写完成**（DeepStack PR#9 合并：956 文件/2294 处 + lockfile 重链——实况 16 消费方 940 ts 引用远超盘点 102；活代码零残留；type-check 7 项目+pnpm -r test exit 0 全过）；**家族双 scope 谱系定案：@yyc3/*=Family 血统｜@yyc3-deepstack/*=DeepStack 血统**；⏳ 发布前置：npm org "yyc3-deepstack" 网页创建（用户操作）→ 三包过四关（batch B 构建/C 测试/D 协议）→0.1.0 首发→ide 四关→ide 首发
+- ✅ ui 产品缺陷 5 项修复（CL#61：5/5 真缺陷——carousel 纵向完全不可用/form 守卫恒死比报告更严重；1146 绿；随下批 ui 版本发布）；✅ lib 3 瑕疵修复（CL#62：regenerateResponse 独立路径/toolCalls 回写/speech 三态）；⏳ useDataset cache-first 死循环隐患（batch2 新揭，专项）
 - ⏳ 仓内规范副本清理（涉及删除，需逐仓裁决）
+
+### 📊 2026-11-27 治理日总账（五轮智能体协同 · 19 任务）
+
+- **npm 上线 23 包次**：model-adapter 1.0.0→1.1.0 / core 2.0.0（zod v4 同步债清偿）/ ui 2.1.2 / i18n-core 3.6.1（TOCTOU 自研修复）/ lib 0.4.0 首发即批次 0 解锁 / plugin 五件套 1.0.1 + PAF 1.1.2 / （+ 此前 ui 2.1.1·theme 2.2.0·shell·core-engine·PAF·plugin 五件套·model-adapter 1.0.0）
+- **PR 合并 43 个**：LP×6 / CL×10 / PAI-Cube×2 / Hub×3 / CloudPivot-Dev×3 / AI-Call·Agent-Builder·AI-Aisistant·Brain-Compute·Auraflow·Administration·i18n-Core·DeepStack / 域仓×16
+- **铁律终态**：model-adapter（89.5B）/ shell（87.36B）/ theme（100 满格）/ plugin 六包（满格+94.1）/ ui（94.06B）/ **lib（87.52B）六线四项全过门**；ui 2.1.2 曾被铁律正确卡住（样板案例）
+- **五轮协同**：第一批 5（Mimosa 重跑 0 findings/ui-theme 实测/zod 解冻/effects 收编/口径修正）→ 第二批 2（ui 54 组件/plugin 五件套）→ 第三批 4（CL bug/shell 门禁/Hub 定性/9 包盘点）→ 第四批 4（lib batch1/plugin metadata/my-mgmt/8 条 triage）→ 第五批 3（ui 缺陷/i18n 3.6.1/A 归档+DeepStack 盘点）+ 解冻执行/lib batch2/DeepStack 改写
+- **裁决级产出**：i18n TOCTOU 归因（生产潜伏警告+自研修复闭环）/ ide 双真值源分析（拍板执行）/ 8 条冻结 triage / DeepStack 撞名暗礁揭示（拍板 @yyc3-deepstack）
+- 挂起：Admin#68 冷却到期合并 · DeepStack 三包四关（待 org）· admin-medical 补测 · ui 2.1.3 随批发版 · useDataset 专项 · yyc3-cli 真值源
 
 ---
 
