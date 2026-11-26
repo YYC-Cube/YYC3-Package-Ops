@@ -551,3 +551,28 @@ PLANEOF
 - **最小重现脚本先行**（repro-init.ts 验证 initialize 实际成功 → 焦点从产品代码转向测试断言）——避免盲目修产品码
 - **框架语义表**：jest 的 `.resolves.not.toThrow()` 模式在 bun test 下不兼容（bun 对 resolved undefined 的 toThrow 语义不同）——bun 迁移仓的测试断言审计项
 PLANEOF
+---
+
+## 二十九、覆盖率冲刺 wave-1 + phase-2 全绿（2026-11-26 续六）
+
+### 29.1 测试工程全量战果（model-adapter）
+
+| 阶段 | 失败数 | 覆盖率 |
+|---|---|---|
+| 起点 | 44 fail | 54.18%L |
+| phase-1（断言语义/WebCrypto/框架混用） | 7 | — |
+| phase-2（ICL 统计计数器实现/evictLRU 兜底/trend 守卫/协议迁移 bun:test） | **0** | — |
+| coverage 冲刺 wave-1（20 新用例，LP PR#55 合并） | 0 | **66.01%L**（主模块 50.41） |
+
+### 29.2 剩余 19 点缺口（wave-2 深水区）
+
+- generateStream 四个重载的**实现体驱动**（异步流 mock 深水区——1373-1438）
+- IntelligentResponseCache 类直测（需导出内部类或深化白盒——1442-1573）
+- batch 群（1544-1573）
+- ESP 流处理器实现体（21%）
+- 测试框架迁移完成（bun:test ×3 文件）
+
+### 29.3 发布门槛状态（标规 v1.0.2 §6.3）
+
+model-adapter 三关：类型 ✅ / 协议 ✅ / 测试 ✅（94+20=110 全绿）/ **覆盖率 ❌（66.01%，差 19 点）→ 发布继续暂缓**。wave-2（实现体级驱动）后复审。
+PLANEOF
