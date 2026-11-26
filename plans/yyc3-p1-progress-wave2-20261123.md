@@ -720,3 +720,14 @@ sed -i '' '1,2d' /tmp/plan-append19.md 2>/dev/null; cat /tmp/plan-append19.md >>
 ### 36.3 测试总量
 
 model-adapter 测试从 1 文件 94 tests 增至 **5 文件 122 tests**（全绿，1 skip）。
+
+## 三十七、wave-9 请求构造分支（2026-11-27）
+
+### 37.1 战果（LP PR#63 合并，3a7e3ba）
+
+- 7 用例：tools 映射 / toolChoice / systemPrompt 注入 / messages 多角色 / 采样参数 / 无 tools 否路径 / fetch 请求体捕获断言
+- **All files 83.71%L / 80.57%F**——距 85% 仅 1.3！
+
+### 37.2 发现记录
+
+- OpenAIProvider.processRequest 为**简版构造**（model/messages/temperature/max_tokens/top_p/stream）——penalties/stop/tools 构造段属另一方法（1227-1250 区，后续专项对齐）
