@@ -58,6 +58,7 @@ stable:
   "@yyc3/i18n-react": "0.2.0"           # 最高版在 personal/YYC3-i18n-Core
   "@yyc3/music-player": "2.0.1"         # 真值源：personal/YYC3-MusAI
   "@yyc3/store": "1.0.0"
+  "@yyc3/lib": "0.4.0"                  # 真值源：personal/YYC3-Component-Library（2026-11-27 首发 0.4.0：services 真身批次，istanbul 96.63L/87.52B 双过铁律门，359 用例；批次 0 解锁——8 包 workspace:* 21 处协议清零 CL PR#62/#63/#64）
 
   # ============================================================
   # ⚠️ 未发布包（2026-11-26 npm 复核移出 stable；2026-11-27 盘点校准——plans/9-unpublished-packages-inventory-20261127.md）
