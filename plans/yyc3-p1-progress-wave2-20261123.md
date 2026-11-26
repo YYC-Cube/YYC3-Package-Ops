@@ -618,3 +618,22 @@ PLANEOF
 - fetch mock 必须**按 URL 分流**（探活/业务端点结构不同——统一 completions 响应会让探活挂死）
 - jest.spyOn(globalThis, 'fetch') + restoreAllMocks 比裸赋值更可控
 - provider 方法名以实现为准（listModels 猜测失误——healthCheck 直调）
+
+## 三十二、wave-4 SDK fetch 委托 + adapter 集成（2026-11-26 续九）
+
+### 32.1 产品改进（可测性关键修复）
+
+**OpenAI SDK client 注入 fetch 委托**：`fetch: (...args) => globalThis.fetch(...args)`（call-time 查找）——SDK 此前绕过测试 spy 直打真网络（Request timed out 根因）。行为无损（正常环境 globalThis.fetch 即原生）。
+
+### 32.2 测试战果（LP PR#58 合并，25238a2）
+
+adapter 级集成 5 用例全绿：transform 链+事件+缓存回写 / 错误包装 500 / generateText+generate / healthCheck 全模型 / getCacheStats+clearCache。
+
+coverage：All files **69.95%L / 74.94%F**（↑），ModelAdapter 主模块 56.25%L / 64.23%F。
+
+### 32.3 wave-5 队列（85% 冲刺续）
+
+- 更多 provider 群（Anthropic/Google/Azure/Local——createProvider 各分支）
+- ESP 流处理器实现体（21%）
+- 错误分支细节（400 变体/网络错误/JSON 解析错误）
+- ModelAdapter 剩余：1227-1361 SDK 接口群细节 / 1377-1440 transform 变体
