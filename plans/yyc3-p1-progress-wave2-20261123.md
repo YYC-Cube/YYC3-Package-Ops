@@ -759,3 +759,24 @@ model-adapter 测试从 1 文件 94 tests 增至 **5 文件 122 tests**（全绿
 - 预计 +1.5~3 点 → **跨 85% → model-adapter 四关发布链启动**（协议检查 → npm publish 1.0.0 → 锚定首锚 → STATUS/台账）
 PLANEOF
 sed -i '' '1,2d' /tmp/plan-append22.md 2>/dev/null; cat /tmp/plan-append22.md >> /Users/yanyu/YYC-Cube/YYC3-Package-Ops/plans/yyc3-p1-progress-wave2-20261123.md && cd /Users/yanyu/YYC-Cube/YYC3-Package-Ops && git add plans/ && git commit -m "plan: wave-10 merged — 83.68%L (1.3 to gate) + wave-11 cross-gate checklist" 2>&1 | tail -1 && git push 2>&1 | tail -1
+## 三十九、wave-11 跨门冲刺——Funcs 过门（2026-11-27 续）
+
+### 39.1 战果（LP PR#65 合并，cfc29af）
+
+- ICL 多层提升（L3/L4 hit 回写 L1/L2 白盒验证——level 断言修正）
+- RM checkThresholds 白盒直调（network warning/critical 分支 330-341）
+- logger DEBUG 全开全输出（含 setLevel 抑制/setContext/[w11] 前缀断言）
+- **空壳 Provider 方法群遍历**（anthropic/azure/local/google/openai 五 provider 接口面+Unsupported default 分支）
+- **产品修复**：ModelCache 死代码类导出
+
+### 39.2 覆盖率门状态（三项铁律首项过门）
+
+| 维度 | 值 | 门（85%） |
+|---|---|---|
+| **Funcs** | **85.07%** | ✅ **过门** |
+| Lines | 84.11% | ❌ 差 0.9（wave-12：ESP 尾 359-369 cleanup interval + Google 流式细节一波补齐） |
+
+### 39.3 教训
+
+- **分支/变量作用域**：追加 describe 必须自带 import 与 fixture（TEST_KEY/adapter 均曾断链——共 4 次 ReferenceError 修复）
+- **level 断言慎写**：`(result as any).level` 依赖 wrapResult 形态——白盒断言直测内部层缓存更稳
