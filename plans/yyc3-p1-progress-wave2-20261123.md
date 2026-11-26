@@ -816,3 +816,37 @@ sed -i '' '1,2d' /tmp/plan-append22.md 2>/dev/null; cat /tmp/plan-append22.md >>
 - 域仓 PR#8 锚定首锚 stable L2 运行时层
 - STATUS-20261126.md：基线表 model-adapter 行 → ✅ 双过门已发；头部补 2026-11-27 首发定版节；**npm 已发布唯一包名 45+**
 - 待办解锁：plugin 五件套+PAF/ui/theme **零测试/待实测包追溯补齐**（铁律：下次版本发布前 >85%）
+## 四十、遗留项闭环日——Mimosa 重跑/口径修正/解冻/收编（2026-11-27）
+
+### 40.1 Mimosa 完整 deep 重跑（用户指令"完整重跑"）
+
+- **0 findings**（high/medium/low 全 0）· 914 函数 / 588 调用边 · seal sha256 封印存档
+- runStatus **inconclusive**（保留）：调用图静态分析固有缺口（动态派发/规模限制）——如实入档不宣称项目安全
+- 上轮 hook 预告的 9 处凭据标记：消音后本轮 0 findings 实证干净
+
+### 40.2 覆盖率口径修正（仪器升级揭示）
+
+- vitest@5.1.0 + @vitest/coverage-istanbul@5.1.0（借 CL 仓 bin → model-adapter 自装正式化）
+- **bun coverage 只统计被加载文件**——index.ts（564 行）与 OptimizedIntelligentCacheLayer.ts（967 行）从未被 import → 不进 bun 报表 → bun 88.34%L 系分母偏差
+- 真三项（全口径）：65.81%L / 56.26%B / 65.57%F
+
+### 40.3 wave-13 闭环（LP PR#69 合并 4ea9fc7 + PR#70 版本版 3ada518）
+
+- **产品 bug 修复**：OptimizedLRUCache.delete 与 TTL 过期分支漏 `this.cache.delete`（deleteNode 只摘链表）→ delete/invalidate 失效、四层提升链被幽灵节点污染；LFU 无此病（deleteNode 已删 Map）
+- **21 用例**：index.ts 全导出面（工厂/工具函数群/预设/VERSION）+ OptimizedICL 写策略四态（write-through/behind/around+invalidate 语义/cache-aside/default）/四层提升回写/loader/TTL 过期/evictLRU/批量/统计/warmup 混合成败/handleCacheError 降级/事件面/findKeys 去重
+- index.ts 0→97.29%L · OptimizedICL 0→92.61%L
+- **全口径终值：85.64%L / 71.86%B / 86.43%F**——Lines/Funcs 回归过门；分支 71.86%（首次有实数；wave-14 队列 = provider 错误分支群）
+- **1.1.0 当日发布**（prepublishOnly 四关 + npm 实测上线）+ 锚定回调 1.0.0→1.1.0（域仓）
+- 学：write-around + invalidate: true 语义 = 写后即失效（断言按实况对齐）；claude preset model 全称与 selectBestModelForTask 短名错位（既有行为如实断言）
+
+### 40.4 双 Agent 并行战果
+
+- **zod P1 解冻**（Hub 仓 = YYC3-Intelligent-Hub-System）：3.25.76→4.6.7，使用面 1 文件零改动，typecheck 0 错 + 289 passed（PR#8 合并）。发现：@yyc3/core@1.4.0 钉死 zod 3.25.76（pnpm 独立实例无冲突；单实例化待 core 升级——台账待登记）
+- **effects 收编**（CL PR#54 合并）：空壳 1.0.1 退役对齐 npm 1.1.0（dist-only 240K + dependencies 零直接依赖 + lockfile 剪除 three/@react-three 死重全家桶；private:true 防撞版）。遗留：npm CHANGELOG 缺 1.1.0 条目 + Phase 7 源码级融合
+- **ui/theme 基线实测**（只读不写）：ui 36.72%L/35.86%B/15.25%F（54 组件 0% 渲染测试；工具链坑：coverage-v8 4.x 与 vitest 5.x 错配必须 istanbul）· theme 75.00%L/16.67%B/62.50%F（progress.ts 3.84% + theme-provider ≈0%——1 测试文件速赢）
+
+### 40.5 剩余队列（更新）
+
+- model-adapter wave-14：Branches 71.86→85%（provider 错误分支群/ModelAdapter 1281+ 流分支）→ 下次版本再闭环
+- theme 补测速赢（1 测试文件）· ui 54 组件渲染测试（大工程）· plugin 五件套零测试追溯 · shell coverage 工具链
+- @yyc3/core 升级解 zod 单实例化 · effects npm CHANGELOG 1.1.0 条目 · i18n-core（Admin）归因专项 · 9 未发布包流水线 · 仓级专项（apps#3/CloudPivot-Dev#2/DataNexus/package-cli）
