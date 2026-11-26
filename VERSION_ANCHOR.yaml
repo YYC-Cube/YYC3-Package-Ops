@@ -12,7 +12,7 @@ stable:
   # L0 基础工具层（零业务依赖，仅依赖第三方基础库）
   # ============================================================
   "@yyc3/core": "2.0.0"                # 真值源：Family-PAI-Cube（2026-11-27 发布 2.0.0：zod ^4.6.7 breaking major——npm 1.5.0 的 v4 迁移源码首次回写真值源仓+同步债清偿；PR#7，224 用例全绿）
-  "@yyc3/i18n-core": "3.6.0"  # 真值源：personal/YYC3-i18n-Core（**我们即发布者**，无上游）；TOCTOU 修复自研进行中（plans/i18n-core-attribution-20261127.md：setLocale 竞态闭合 → 3.6.1）→ Admin 零改动直升 + Auraflow 同窗
+  "@yyc3/i18n-core": "3.6.1"  # 真值源：personal/YYC3-i18n-Core（**我们即发布者**）；2026-11-27 发布 3.6.1：setLocale 懒加载 TOCTOU 修复（消费者已注册 locale 跳过内置包整体替换——消费者优先；847/847 回归 + vi.hoisted deferred 精确竞态窗口复现测试）；Admin 3.0.2 解 pin + Auraflow ^2.4.0 同窗升级执行中（PR#8 修复）
 
   # ============================================================
   # L1 通用能力层（仅依赖 L0）
@@ -66,8 +66,11 @@ stable:
   #    库化评估=非低风险（private+无出口字段，PWA/worker 耦合）——建议路线：新建子包 @yyc3/admin-shared（T0 可独立面 44 文件 5.7k 行 tsup 可打包），不改当前包出口
   #    流水线批次：0=@yyc3/lib 硬阻塞（npm 404，CL 5 包共同前置）→ 1 速赢（web-ui/education）→ 2 中型（admin/medical/my-mgmt）
   #                → 3 ide 裁决**已拍板（2026-11-27 用户定案）：@yyc3/ide 名字归 DeepStack 独立血统**（唯一真实消费方，30 子路径
-  #                   exports 被 shell/ops/app-desktop 消费）；A（PAI-Cube）归档；B（IDE-Matrix）保持私有应用（ide.yyc3.top）
-  #                   未来发布需换名（ide-app 等）；分化 ide-app/ide-core 选项随拍板调整；分析详见 plans/ide-dual-source-verdict-analysis-20261127.md；
+  #                   exports 被 shell/ops/app-desktop 消费）；A（PAI-Cube）归档完成（PR#8：DEPRECATED.md+横幅+package.json 注记+docs-site 导航注释化）；
+  #                   B（IDE-Matrix）保持私有应用（ide.yyc3.top）未来发布需换名（ide-app 等）；
+  #                   **DeepStack ide 就绪度 1/4 关**（40 文件 11.3k 行 38 exports 102 处消费；零测试/无构建/exports 直指 .tsx/private+3×workspace:*）——
+  #                   **批次 A 硬阻塞=撞名裁决**：npm @yyc3/core@2.0.0（Family 血统）≠ DeepStack 本地 core/store/ui 0.1.0 同名不同码，
+  #                   发布须先裁决三依赖改名（@deepstack/*）或内联，否则消费者拉到 Family 版运行时破裂；
   #    放弃/降级：business（空壳）/ ai-assistant（降项目内模块）/ qats（应用不库化）
   #    ide 1.0.0 / qats 2.3.1 / my-mgmt 1.0.7 / admin 1.0.1 / business 1.0.1
   #    education 1.0.1 / medical 1.0.1 / ai-assistant 2.0.0 / web-ui 1.1.0
