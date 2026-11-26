@@ -884,3 +884,27 @@ sed -i '' '1,2d' /tmp/plan-append22.md 2>/dev/null; cat /tmp/plan-append22.md >>
 - shell coverage 工具链统一 · ide 双真值源裁决 · admin/medical/my-mgmt 中型工程
 - Hub 预存安全标记批（i18n 文案 SSRF 误报 ×4/docs python 路径穿越 ×3/测试凭据/medium 污点 ×3）——仓级专项定性
 - PAI-Cube core 测试假值凭据消音 ×9 + auto-detector SSRF 误报定性入档（env 配置端点非攻击者可控）
+## 四十二、第三批协同——bug 修复/门禁/定性/裁决（2026-11-27 终二）
+
+### 42.1 战果
+
+| 任务 | 仓 | 结果 | PR |
+|---|---|---|---|
+| CL 产品 bug 专项 | CL | **resolvers ^5.9.2**（zod4 兼容，import 路径不变消费方零改动，3 包升级）+ **loading.tsx 渲染修复**（13 项目多数派规范件 + active prop）；883 用例回归绿；ui 43 类型错误=main 预存（stash 对照实证） | CL#57 |
+| shell 门禁 | CloudPivot-Dev | 基线 54-58% → **四项全过门**（92.96L/87.36B/89.14F，73→110 用例）；istanbul 85×4 + vitest.shell.config.ts（复用 plugin 模式）；**vitest vi.mock 并发重入动态 import 只有首个命中**的坑位沉淀 | CloudPivot-Dev#9 |
+| Hub 安全批定性 | Hub | **5/5 全误报、真问题 0**（en-audit.py 路径硬编码无穿越面/i18n 文案/docs 模板/测试假值消音/错误链 React 转义安全）；1 项派生常量消音 4 行 | Hub#10 |
+| ide 双真值源裁决分析 | 只读 | **B(IDE-Matrix)=A(PAI-Cube) 血统后继**（起仓自证回迁）且已部署 ide.yyc3.top；1148 tests 0 fail vs 535+3 类型错；`@yyc3/ide` 全盘 6 处同名、唯一真实消费=DeepStack 独立血统；**选项三建议（内容归 B+分化 ide-app/ide-core 两步走）——命名/A 归档/DeepStack 接管名 待用户拍板，物理动作未执行** | 域仓 PR#17 |
+| @yyc3/lib 四关评估 | CL | 三关 PASS（类型/构建/协议带卫生项）+ 测试 FAIL（49%L/41%B，缺口 3000-4000 行≈3-5 batch）；实际 8 包依赖；发布建议 0.4.0 首发（changeset 在册；CHANGELOG 0.2.0→manifest 0.3.0 脱节待补） | 评估入档（无码改） |
+
+### 42.2 铁律执行亮色
+
+- **ui 2.1.2 被铁律正确卡住**：resolvers+loading 修复已合并、changeset 在册，但 B 71.38% 未达 85% → 不发版，等 batch2 达标随批发布（"不达标不可发布"零破例执行）
+- STATUS 基线表终态：**model-adapter/shell/theme/plugin 六包 四项全过门或满格**，ui 唯一待 batch2
+
+### 42.3 剩余队列（最终版）
+
+1. **@yyc3/lib 测试补齐**（3-5 batch）→ 首发 0.4.0 → **批次 0 解锁**（8 包协议改写）→ web-ui/education 入流水线
+2. **ui batch2**（B 71.38→85%）→ ui 2.1.2 随批发布
+3. **ide 裁决执行**（待用户拍板命名/A 归档/DeepStack 接管名）
+4. admin/medical/my-mgmt 中型补测工程
+5. plugin 六包下次发版补 npm metadata（repository/author/license）

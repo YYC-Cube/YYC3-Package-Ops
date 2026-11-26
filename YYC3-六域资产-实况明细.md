@@ -57,11 +57,11 @@ status: 已交付
 
 ### 🟡 未整理项（后续队列）
 
-- ⏳ 9 个未发布包发布流水线（ide/qats/my-mgmt/admin/business/education/medical/ai-assistant/web-ui）
-- ⏳ effects 双线融合（org 1.1.0 vs CL 1.0.1）· theme/effects/yyc3-cli 真值源同步
-- ⏳ 仓级专项：apps#3 CI 矩阵 / CloudPivot-Dev#2 安全债 / DataNexus next-lint / package-cli 路径校验
-- ✅ LP 测试工程收官——model-adapter 覆盖率 13 波冲刺 66.01%→**istanbul 全口径 85.64%L/86.43%F 过门**（口径修正：bun 分母偏差已揭示修正），@yyc3/model-adapter@**1.1.0** 已发布（2026-11-27）；⏳ Branches 71.86%（wave-14）· plugin 系零测试追溯补齐（铁律：下次版本发布前 >85%）
-- ⏳ 跨主版本冻结队列（zod 3→4 / i18n-core 3.0→3.6 迁移 / 原 8 条）
+- ✅ 9 个未发布包盘点完成（域仓 PR#12：2/9 可入流水线、4/9 中大工程、3/9 放弃降级；@yyc3/lib=批次 0 硬阻塞 8 包依赖）· ide 裁决分析完成（PR#17：B=血统后继已部署，选项三 ide-app/ide-core 两步走建议——**待用户拍板**）
+- ✅ effects 双线融合定案收编（CL#54：空壳退役对齐 npm 1.1.0）· theme 2.2.0 已发布锚定 · yyc3-cli 真值源同步待办
+- ⏳ 仓级专项：apps#3 CI 矩阵 / CloudPivot-Dev#2 安全债（Hub 预存标记批已定性 5/5 误报 Hub#10）/ DataNexus next-lint / package-cli 路径校验
+- ✅ LP 测试工程收官——model-adapter 14 波冲刺→**istanbul 全口径四项全过门（93.6S/89.5B/92.96F/93.91L）**，@yyc3/model-adapter@**1.1.0** 已发布；✅ 铁律追溯达成：theme 三项满格（CL#55）· plugin 六包全达标（CloudPivot#8，真值源纠错）· shell 四项过门（CloudPivot#9）· ui L/F 越线 B 71.38（0% 清零 883 用例，CL#56+resolvers zod4 修复#57——**2.1.2 被铁律卡住等 batch2**）；⏳ @yyc3/lib 测试补齐（3-5 batch）→ 首发 0.4.0 解锁批次 0
+- ✅ 跨主版本：zod 单实例达成（core@2.0.0 PAI-Cube#7 + Hub#9）· i18n-core 归因定案（PR#14：TOCTOU 根因+生产潜伏警告，升级=上游 3.6.1 后 Admin 零改动）；⏳ 原 8 条 triage
 - ⏳ 仓内规范副本清理（涉及删除，需逐仓裁决）
 
 ---
