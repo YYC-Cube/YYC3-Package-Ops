@@ -908,3 +908,37 @@ sed -i '' '1,2d' /tmp/plan-append22.md 2>/dev/null; cat /tmp/plan-append22.md >>
 3. **ide 裁决执行**（待用户拍板命名/A 归档/DeepStack 接管名）
 4. admin/medical/my-mgmt 中型补测工程
 5. plugin 六包下次发版补 npm metadata（repository/author/license）
+## 四十三、第五批收官——ide 拍板执行/i18n 3.6.1 自研闭环/批次 0 解锁（2026-11-27 终四）
+
+### 43.1 用户拍板与身份修正
+
+- **ide 裁决拍板**：@yyc3/ide 名字归 **DeepStack 独立血统**（唯一真实消费方）；A 归档；B 保持私有应用未来换名；分化选项随拍板调整（锚定 PR#22）
+- **i18n-core 发布者身份修正**：**我们即发布者无上游**——"等上游 3.6.1"表述全作废，闸门自开
+
+### 43.2 战果
+
+| 任务 | 结果 | PR |
+|---|---|---|
+| i18n-core TOCTOU→3.6.1 自研闭环 | setLocale 懒加载消费者优先（跳过内置包整体替换）；**vi.hoisted deferred 精确竞态窗口复现**避开 vi.waitFor 假绿；847/847 回归；npm 上线 + tag v3.6.1 + 锚定 | i18n-Core#8 + 域仓 PR#23 |
+| Admin 3.0.2 解 pin→3.6.1 | **948 用例全绿零代码改动**（my-mgmt gate85 后基线）——**挂 24h 供应链冷却**（仓纪律 minimum-release-age=1440，CI 冷却期 FAILURE 预判准确；2026-11-28 06:03 后重跑即绿） | Admin#68（OPEN 挂起） |
+| Auraflow ^2.4.0→^3.6.1 | tsc+build 过 + **zh 冒烟 3 场景 PASS + 3.6.0 对照实验实锤**（同脚本 3.6.0 zh 词条被内置包覆盖） | Auraflow#6 **已合并** |
+| ui 5 缺陷修复 | 5/5 真缺陷（2 项比报告更严重：carousel 纵向完全不可用/form 守卫恒死）；改写 5 处锁定旧行为用例+新增 4；1146 绿 | CL#61 合并 |
+| A 归档标记 | DEPRECATED.md+README 横幅+package.json 注记+docs-site 导航注释化 | PAI-Cube#8 合并 |
+| DeepStack ide 盘点 | **就绪度 1/4 关**（40 文件 11.3k 行 38 exports 102 消费；零测试/无构建/exports 直指 .tsx/private+3×workspace:*）；**批次 A 硬阻塞=撞名裁决**（npm @yyc3/core 2.0.0 Family 血统 ≠ DeepStack 本地 core/store/ui 同名不同码） | 只读报告 |
+| lib batch2+3 瑕疵 | 3 缺陷修复（regenerateResponse 独立路径/toolCalls 回写/speech 三态）+112 用例；**L 96.63/B 87.52 双过铁律门**；新揭 useDataset cache-first 死循环隐患（专项建议） | CL#62 合并 |
+| **lib 0.4.0 首发** | dry-run 8 文件 250.8kB（files 收敛 dist）；metadata 补齐；npm 上线 | CL#63 + 锚定 PR#24 |
+| **批次 0 解锁** | 8 包 workspace:* **21 处协议清零**（lib ^0.4.0/theme ^2.2.0/ui ^2.1.2）；1260 tests 回归绿 | CL#64 合并 |
+
+### 43.3 方法学沉淀
+
+- **vi.waitFor 竞态测试假绿陷阱**：断言前覆盖已发生 → vi.mock+vi.hoisted deferred 精确控制窗口开闭
+- **供应链冷却期纪律**：minimum-release-age=1440 的仓，当日发版当日消费必挂 CI——本地紧急预案与 CI 挂起分级处理，不放宽政策
+- **对照实验定案法**：Auraflow 3.6.0 vs 3.6.1 同脚本对照——修复有效性的终极证据形态
+- **单一包精准发版**：多 changeset 在册仓禁全量 changeset version（会连带 bump 未达标包）——手动 bump+消费等价删除+CHANGELOG 补录
+
+### 43.4 剩余队列
+
+1. **Admin#68**：2026-11-28 06:03（本地）冷却到期 → 重跑 CI → 合并
+2. **DeepStack 批次 A 裁决**（用户拍板）：三依赖 @deepstack/* 改名 or 内联 → 批次 B/C/D（构建/测试/协议）
+3. admin/medical 中型补测 → 批次 1 流水线（web-ui/education 先行）
+4. ui 缺陷修复随下批 ui 版本发布（2.1.3）· useDataset 死循环专项 · lib 零散缺口
