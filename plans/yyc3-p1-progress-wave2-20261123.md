@@ -731,3 +731,31 @@ model-adapter 测试从 1 文件 94 tests 增至 **5 文件 122 tests**（全绿
 ### 37.2 发现记录
 
 - OpenAIProvider.processRequest 为**简版构造**（model/messages/temperature/max_tokens/top_p/stream）——penalties/stop/tools 构造段属另一方法（1227-1250 区，后续专项对齐）
+---
+
+## 三十八、wave-10 落仓——83.68%L 距门 1.3（2026-11-27）
+
+### 38.1 wave-10（LP PR#64 合并，f58d3aa）
+
+- ESP 统计聚合（多流 p50/p95/errorRate/deduplicationRate/resetMetrics 全清）
+- Google 流式 SSE + HTTP 500 错误
+- logger 级别分支（console spy 断言：INFO 抑 debug / ERROR 抑 warn / error 含 Error 名）
+- ModelAdapter usage 缺失 || 0 兜底
+- 8 pass 2 skip（metrics 字段名 + SDK 无 usage 兼容——悬案队列）
+
+### 38.2 冲刺进度
+
+| 波次 | All files Lines |
+|---|---|
+| 起点 | 54.18 |
+| wave-1~7 | 78.50 |
+| **wave-10** | **83.68（距 85% 仅 1.3）** |
+
+### 38.3 wave-11 跨门清单（最后一波）
+
+- ICL 211-216/221-227（TTL 过期清理分支）/ 457-466（元数据防御）
+- RM 332-339（错误率计算网络段）/ 554-561
+- ESP 359-369（cleanup task interval）
+- 预计 +1.5~3 点 → **跨 85% → model-adapter 四关发布链启动**（协议检查 → npm publish 1.0.0 → 锚定首锚 → STATUS/台账）
+PLANEOF
+sed -i '' '1,2d' /tmp/plan-append22.md 2>/dev/null; cat /tmp/plan-append22.md >> /Users/yanyu/YYC-Cube/YYC3-Package-Ops/plans/yyc3-p1-progress-wave2-20261123.md && cd /Users/yanyu/YYC-Cube/YYC3-Package-Ops && git add plans/ && git commit -m "plan: wave-10 merged — 83.68%L (1.3 to gate) + wave-11 cross-gate checklist" 2>&1 | tail -1 && git push 2>&1 | tail -1
