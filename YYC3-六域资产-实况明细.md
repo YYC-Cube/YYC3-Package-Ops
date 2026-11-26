@@ -60,7 +60,7 @@ status: 已交付
 - ✅ 9 个未发布包盘点完成（域仓 PR#12：2/9 可入流水线、4/9 中大工程、3/9 放弃降级；@yyc3/lib=批次 0 硬阻塞 8 包依赖）· ide 裁决分析完成（PR#17：B=血统后继已部署，选项三 ide-app/ide-core 两步走建议——**待用户拍板**）
 - ✅ effects 双线融合定案收编（CL#54：空壳退役对齐 npm 1.1.0）· theme 2.2.0 已发布锚定 · yyc3-cli 真值源同步待办
 - ⏳ 仓级专项：apps#3 CI 矩阵 / CloudPivot-Dev#2 安全债（Hub 预存标记批已定性 5/5 误报 Hub#10）/ DataNexus next-lint / package-cli 路径校验
-- ✅ LP 测试工程收官——model-adapter 14 波冲刺→**istanbul 全口径四项全过门（93.6S/89.5B/92.96F/93.91L）**，@yyc3/model-adapter@**1.1.0** 已发布；✅ 铁律追溯达成：theme 三项满格（CL#55）· plugin 六包全达标（CloudPivot#8，真值源纠错）· shell 四项过门（CloudPivot#9）· ui L/F 越线 B 71.38（0% 清零 883 用例，CL#56+resolvers zod4 修复#57——**2.1.2 被铁律卡住等 batch2**）；⏳ @yyc3/lib 测试补齐（3-5 batch）→ 首发 0.4.0 解锁批次 0
+- ✅ LP 测试工程收官——model-adapter 14 波冲刺→**istanbul 全口径四项全过门（93.6S/89.5B/92.96F/93.91L）**，@yyc3/model-adapter@**1.1.0** 已发布；✅ 铁律追溯达成：theme 三项满格（CL#55）· plugin 六包全达标（CloudPivot#8+metadata 版 1.0.1/1.1.2 上线）· shell 四项过门（CloudPivot#9）· **ui 四项过门（B 94.06，CL#59）→ @yyc3/ui@2.1.2 已发布（CL#60：resolvers ^5.9.2 zod4 兼容 + theme ^2.2.0 配套——令牌 re-export 面 2.1.x 首次真实可用）**；✅ my-mgmt 门禁口径 85×4 冲线（Administration#67，145 用例 CI 全绿；库化=非低风险，建议 @yyc3/admin-shared 子包路线）；⏳ @yyc3/lib batch1 已合并（CL#58：L 79.97/B 68.29）· batch2+（visualization 等弱区）→ 0.4.0 首发解锁批次 0（8 包）
 - ✅ 跨主版本：zod 单实例达成（core@2.0.0 PAI-Cube#7 + Hub#9）· i18n-core 归因定案（PR#14：TOCTOU 根因+生产潜伏警告，升级=上游 3.6.1 后 Admin 零改动）；⏳ 原 8 条 triage
 - ⏳ 仓内规范副本清理（涉及删除，需逐仓裁决）
 

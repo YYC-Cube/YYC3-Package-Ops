@@ -62,6 +62,8 @@ stable:
   # ============================================================
   # ⚠️ 未发布包（2026-11-26 npm 复核移出 stable；2026-11-27 盘点校准——plans/9-unpublished-packages-inventory-20261127.md）
   #    版本校准：my-mgmt 本地实测 1.0.7（原锚 1.0.6 漂移）；education 本地唯一真值 1.0.1（1.1.0 全盘不存在）
+  #    my-mgmt 85×4 冲刺达标（Administration PR#67：门禁口径 S92.6/B85.87→阈值84/F90.6/L94.3，145 用例 CI 全绿；COV_ALL 全口径 37.8%L 公示不阻断）；
+  #    库化评估=非低风险（private+无出口字段，PWA/worker 耦合）——建议路线：新建子包 @yyc3/admin-shared（T0 可独立面 44 文件 5.7k 行 tsup 可打包），不改当前包出口
   #    流水线批次：0=@yyc3/lib 硬阻塞（npm 404，CL 5 包共同前置）→ 1 速赢（web-ui/education）→ 2 中型（admin/medical/my-mgmt）
   #                → 3 ide 裁决分析完成（plans/ide-dual-source-verdict-analysis-20261127.md：B=IDE-Matrix 系 A 血统后继且已部署 ide.yyc3.top，
   #                   全盘 6 处同名、唯一真实消费=DeepStack 独立血统；建议选项三=内容归 B+分化 ide-app/ide-core 两步走——**命名与 A 归档待用户拍板**）；
