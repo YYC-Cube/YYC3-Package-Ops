@@ -603,3 +603,18 @@ PLANEOF
 
 **wave-3 高价值目标**：fetch mock 覆盖 OpenAI transform（1373-1573，约 200 行一波拿下）。
 PLANEOF
+---
+
+## 三十一、wave-3 OpenAIProvider fetch-mock 全链（2026-11-26 续八）
+
+### 31.1 战果（LP PR#57 合并，2839fe0）
+
+- **globalThis.fetch spy 按 URL 分流**（/models 探活 200 + chat/completions 用例指定 respondWith）——解决 initialize→healthCheck 真探活挂死 5s 问题
+- 7 用例全绿：processRequest transform 全链 / tool_calls 映射 / finish_reason 变体 / HTTP 400 / healthCheck 探活（223 行）/ 流式驱动
+- **新增维度：OpenAIProvider.ts 73.03%L / 56.52%F**
+
+### 31.2 教训
+
+- fetch mock 必须**按 URL 分流**（探活/业务端点结构不同——统一 completions 响应会让探活挂死）
+- jest.spyOn(globalThis, 'fetch') + restoreAllMocks 比裸赋值更可控
+- provider 方法名以实现为准（listModels 猜测失误——healthCheck 直调）
