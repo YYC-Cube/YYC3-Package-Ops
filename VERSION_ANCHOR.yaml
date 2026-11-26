@@ -72,6 +72,8 @@ stable:
   #                   **DeepStack ide 就绪度 1/4 关**（40 文件 11.3k 行 38 exports 102 处消费；零测试/无构建/exports 直指 .tsx/private+3×workspace:*）——
   #                   **批次 A 硬阻塞=撞名裁决**：npm @yyc3/core@2.0.0（Family 血统）≠ DeepStack 本地 core/store/ui 0.1.0 同名不同码，
   #                   发布须先裁决三依赖改名（@deepstack/*）或内联，否则消费者拉到 Family 版运行时破裂；
+  #                   **撞名裁决已拍板（2026-11-27 用户定案）：@yyc3-deepstack/* scope**（npm org "yyc3-deepstack" 用户网页创建中）——
+  #                   三包改 @yyc3-deepstack/core|store|ui，仓内 102 处 import 批量改写执行中；后续批次：三包过四关→0.1.0 发布→ide 批次 B/C/D；
   #    放弃/降级：business（空壳）/ ai-assistant（降项目内模块）/ qats（应用不库化）
   #    ide 1.0.0 / qats 2.3.1 / my-mgmt 1.0.7 / admin 1.0.1 / business 1.0.1
   #    education 1.0.1 / medical 1.0.1 / ai-assistant 2.0.0 / web-ui 1.1.0
