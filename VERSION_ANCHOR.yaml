@@ -45,7 +45,7 @@ stable:
   # ============================================================
   # L4 工具运维层（仅构建期运行，不进入业务运行时依赖）
   # ============================================================
-  "yyc3-cli": "2.0.0"                   # 真值源同步评估完成（2026-11-27）：**版本号无债**——npm 史上唯一版本即 2.0.0（2026-09-16 首发，1.2.0 从未存在，原注"npm 高于本地 1.2.0"系误记），真值源 personal/YYC3-CLI 自 init（2026-07-12）即 2.0.0 且与 origin/main 一致（8eecbfd）；**血统冲突升级用户裁决**：npm 2.0.0 tarball 实证构建自 YYC3-AI-Agent-Archive/packages/yyc3-cli 血统（bin + 全部 7 个 lib 文件与 Archive 2026-08-18→09-03 提交态逐字节一致，package.json 仅 scripts 块微差；其 skills-aync-index/skills-naming 两文件在 YYC3-CLI 仓 git 全历史从未存在，YYC3-CLI 的 i18n/sync-core 特征 tarball 亦无）——同 effects 先例判定"另一血统"（非 core 1.5.0 未回写先例），两仓同名同版不同码（Archive 副本已标 private+弃用），任一方重发同版本号将互覆 npm 内容，**禁自动同步/回写**
+  "yyc3-cli": "2.1.0"                   # 真值源：personal/YYC3-CLI（2026-11-27 发布 2.1.0 **血统归一版**：考古实证 npm 2.0.0=Archive 副本血统误发且与真值源同名同版不同码（互覆风险冻结重发）→ 用户裁决 YYC3-CLI 真值血统 2.1.0 重发夺回 + Archive skills-aync-index/naming 全量回迁（ROOT 补导出一行浅断裂）+ i18n file: 协议雷 vendor 消偿 + **2.0.0 已 deprecate 引导升级**；YYC3-CLI PR#10，八关全过 lint/test40/smoke/dry-run 血统特征全在列）
 
   # ============================================================
   # 其他已收敛包（版本一致，无冲突）
