@@ -17,7 +17,7 @@ stable:
   # ============================================================
   # L1 通用能力层（仅依赖 L0）
   # ============================================================
-  "@yyc3/ui": "2.1.2"                   # 真值源：personal/YYC3-Component-Library（2026-11-27 发布 2.1.2：resolvers ^5.9.2 zod4 兼容 + loading 渲染修复 + theme ^2.2.0 配套——设计令牌 re-export 面 2.1.x 首次真实可用；istanbul 94.06B 四项过门解卡发版；CL PR#57/#59/#60）
+  "@yyc3/ui": "2.1.3"                   # 真值源：personal/YYC3-Component-Library（2026-11-28 发布 2.1.3：**5 项产品缺陷修复版**——inputRef 挂载/chart payload TypeError/3d-button asChild 双子/form 死守卫/carousel 纵向不可用（CL PR#61）；istanbul 97.47S/94.30B/97.12F/98.07L 四项全升不回退；CL PR#74）
   "@yyc3/theme": "2.2.0"                # 2026-11-26 发布回调（Claw 设计令牌双主题正式版）
   "@yyc3/shell": "1.1.1"                # 真值源：personal/YYC3-CloudPivot-Intelli-Matrix-Dev（2026-11-27 发布 1.1.1 **peer 泄漏清偿版**：Make 线消费侧实测 P0——peer @yyc3/plugin-llm workspace:* 致干净目录安装失败 → peer 移除（llm-bridge 动态 import 容错已测试锁定）+ devDeps workspace 测试链接；1.1.0 已 deprecate；**peerDependenciesMeta optional 不豁免 URL 解析**实锤入标规 v1.0.3 §5.3）
   "@yyc3/effects": "1.1.0"              # npm latest 铁律修正（npm 高于本地 1.0.1，真值源待同步评估）
@@ -58,7 +58,7 @@ stable:
   "@yyc3/i18n-react": "0.2.0"           # 最高版在 personal/YYC3-i18n-Core
   "@yyc3/music-player": "2.0.1"         # 真值源：personal/YYC3-MusAI
   "@yyc3/store": "1.0.0"
-  "@yyc3/lib": "0.4.0"                  # 真值源：personal/YYC3-Component-Library（2026-11-27 首发 0.4.0：services 真身批次，istanbul 96.63L/87.52B 双过铁律门，359 用例；批次 0 解锁——8 包 workspace:* 21 处协议清零 CL PR#62/#63/#64）
+  "@yyc3/lib": "0.4.1"                  # 真值源：personal/YYC3-Component-Library（2026-11-28 发布 0.4.1：**useDataset 死循环修复版**——effect 自触发链+cache-first 紧密同步循环双层守卫（SIGABRT 爆栈复现实证），loadMore/refresh 首次真实可达；istanbul 96.60S/87.59B/96.62F/97.01L 四项全升；CL PR#75）
 
   # ============================================================
   # ⚠️ 未发布包（2026-11-26 npm 复核移出 stable；2026-11-27 盘点校准——plans/9-unpublished-packages-inventory-20261127.md）
