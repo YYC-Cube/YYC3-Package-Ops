@@ -75,10 +75,10 @@ stable:
   #                   **撞名裁决已拍板（2026-11-27 用户定案）：@yyc3-deepstack/* scope**（npm org "yyc3-deepstack" 用户网页创建中）——
   #                   **批次 A 改写完成（DeepStack PR#9 合并）：956 文件 2294 处 + lockfile 重链（实况 16 消费方 940 ts 引用，远超盘点 102）；
   #                   活代码零残留；pnpm -r type-check 7 项目 + CI=1 pnpm -r test exit 0 全过**；
-  #                   后续批次：**三包四关工程完成（DeepStack PR#10 合并：batch B tsup 逐条映射 231 exports + batch C 379 用例 + batch D 去 private+metadata）**——
-  #                   行/语句/函数三项全达标（core 90.84L / store 86.62L / ui 86.38L）；**分支维度未达 85**（78.86/59.59/66.04——缺口多为 radix/zustand/
-  #                   sonner/DayPicker 第三方内部分支与平台不可达路径，清单入 PR 描述）→ 0.1.0 首发决策（初版容忍 or 补分支）待用户 + org 创建；
-  #                   dry-run 三包通过（core 1.9MB / store 3.2MB / ui 2.0MB）；附带发现 QueryCache.get delete 参数错位怪癖（测试注释标记）；
+  #                   后续批次：**三包四关工程完成（DeepStack PR#10 合并）**——行/语句/函数三项全达标（core 90.84L / store 86.62L / ui 86.38L）；
+  #                   **ide 四关工程完成（PR#11/12/13 三批：tsup 38 子路径映射+6 消费方零回归+342 用例）——四项 thresholds 全过 85% 铁律门**
+  #                   （90.83S / 86.82B / 89.32F / 91.47L；2 低风险 bug 修复+5 登记）；dry-run 三包+ide 全通过 →
+  #                   **0.1.0 首发四件套全就绪，仅待 npm org "yyc3-deepstack" 创建（用户网页操作）**；
   #    放弃/降级：business（空壳）/ ai-assistant（降项目内模块）/ qats（应用不库化）
   #    ide 1.0.0 / qats 2.3.1 / my-mgmt 1.0.7 / admin 1.0.1 / business 1.0.1
   #    education 1.0.1 / medical 1.0.1 / ai-assistant 2.0.0 / web-ui 1.1.0
