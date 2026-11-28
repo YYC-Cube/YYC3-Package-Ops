@@ -78,7 +78,9 @@ stable:
   #                   后续批次：**三包四关工程完成（DeepStack PR#10 合并）**——行/语句/函数三项全达标（core 90.84L / store 86.62L / ui 86.38L）；
   #                   **ide 四关工程完成（PR#11/12/13 三批：tsup 38 子路径映射+6 消费方零回归+342 用例）——四项 thresholds 全过 85% 铁律门**
   #                   （90.83S / 86.82B / 89.32F / 91.47L；2 低风险 bug 修复+5 登记）；dry-run 三包+ide 全通过 →
-  #                   **0.1.0 首发四件套全就绪，仅待 npm org "yyc3-deepstack" 创建（用户网页操作）**；
+  #                   **0.1.0 首发四件套完成（2026-11-28）：@yyc3-deepstack/core|store|ui|ide 全部上线**（用户创建 org 后发布；
+  #                   ide 曾因 batch B/D 遗漏 name 字段误发 @yyc3/ide——registry 未传播实锤后改 scope 重发，无需 deprecate；
+  #                   fullscreen 守卫产品修复随 PR#14）；
   #    放弃/降级：business（空壳）/ ai-assistant（降项目内模块）/ qats（应用不库化）
   #    ide 1.0.0 / qats 2.3.1 / my-mgmt 1.0.7 / admin 1.0.1 / business 1.0.1
   #    education 1.0.1 / medical 1.0.1 / ai-assistant 2.0.0 / web-ui 1.1.0
