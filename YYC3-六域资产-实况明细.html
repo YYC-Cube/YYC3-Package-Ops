@@ -3030,12 +3030,12 @@
             </div>
             <h1 class="dash-title" data-i18n="dashTitle">YYC³ 六域资产实况台账（PKG / APP / SKL / HUB / MCP / PLG）</h1>
             <div style="margin:10px 0 18px;padding:16px 20px;background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--accent-e);border-radius:var(--radius);font-size:var(--fs-sm);color:var(--text2);line-height:1.8">
-              <div style="font-weight:700;color:var(--text);margin-bottom:8px">📌 2026-11-27 治理进度标注（最新总账——文字版详见同目录 .md「2026-11-27 治理日总账」节）</div>
-              ✅ <b style="color:var(--text)">npm 上线 23 包次</b>：model-adapter 1.0.0→1.1.0 · core 2.0.0（zod v4 同步债清偿）· <b>ui 2.1.2</b>（resolvers ^5.9.2 zod4 兼容 + theme ^2.2.0 配套）· <b>i18n-core 3.6.1</b>（TOCTOU 自研修复——我们即发布者）· <b>lib 0.4.0 首发即批次 0 解锁</b> · plugin 五件套 1.0.1 + PAF 1.1.2（metadata 版）　✅ PR 合并 43 个<br>
-              ✅ <b style="color:var(--text)">覆盖率铁律终态：六线四项全过门</b>——model-adapter 89.5%B / shell 87.36%B / theme 100 满格 / plugin 六包 满格+94.1 / ui 94.06%B / lib 87.52%B（istanbul 全口径；ui 2.1.2 曾被铁律正确卡住是执行样板）<br>
-              ✅ <b style="color:var(--text)">批次 0 解锁</b>：8 包 workspace:* 21 处协议清零（lib ^0.4.0 / theme ^2.2.0 / ui ^2.1.2）→ web-ui/education 具备批次 1 流水线资格　✅ zod 单实例达成（Hub lock 全库唯一 4.6.7）　✅ 8 条冻结 triage（解冻 5 已执行/维持 1/放弃 2）<br>
-              ✅ <b style="color:var(--text)">ide 裁决拍板执行</b>：@yyc3/ide 名归 DeepStack 独立血统；A（PAI-Cube）归档完成；scope 定案 <b>@yyc3-deepstack/*</b>——批次 A 改写完成（956 文件/2294 处，实况 16 消费方 940 引用，活代码零残留，回归全绿）。家族双 scope 谱系：@yyc3/*=Family 血统｜@yyc3-deepstack/*=DeepStack 血统<br>
-              ⏳ 挂起/待办：npm org "yyc3-deepstack" 创建（用户操作，发布前置）· Admin#68 挂 24h 供应链冷却（11-28 晨重跑 CI 合并）· admin-medical 补测→批次 1 · ui 2.1.3 缺陷修复随批发版 · useDataset 死循环专项 · yyc3-cli 真值源同步 · 仓内规范副本清理
+              <div style="font-weight:700;color:var(--text);margin-bottom:8px">📌 治理战役总账（2026-11-26～28 · 八轮智能体协同——文字版详见同目录 .md「治理战役总账」节）</div>
+              ✅ <b style="color:var(--text)">npm 上线累计 30 包次</b>：@yyc3 家族（model-adapter 1.1.0 · core 2.0.0 zod v4 · <b>ui 2.1.3 五缺陷修复版</b> · <b>i18n-core 3.6.1 TOCTOU 自研</b> · <b>lib 0.4.1 useDataset 修复</b> · shell 1.1.1 peer 清偿 · PAF 1.1.3 · plugin 1.0.1×5 · theme 2.2.0）+ <b style="color:var(--accent-e)">@yyc3-deepstack 四件套 0.1.0 首发</b>（core|store|ui|ide）+ <b>yyc3-cli 2.1.0 血统归一</b>（2.0.0=Archive 误发血统已 deprecate）　✅ PR 合并 100+<br>
+              ✅ <b style="color:var(--text)">覆盖率铁律终态：八线达标</b>——model-adapter 89.5%B / shell 87.36%B / theme 100 满格 / plugin 六包 满格 / web-ui 96.71B·100L / ui 94.30B / lib 87.59B / <b>ide 四项全过门 90.83S·86.82B·89.32F·91.47L</b>（istanbul 全口径）；medical 四批棘轮 71/61/64/72 锁定（85 未达如实不硬造，batch5 队列）<br>
+              ✅ <b style="color:var(--text)">裁决全部执行</b>：ide 名归 DeepStack（A 归档）· scope=@yyc3-deepstack/*（批次 A 改写 956 文件）· i18n TOCTOU→3.6.1 自研闭环→Admin+Auraflow 落地 · yyc3-cli 血统归一 · zod 单实例 · 批次 0 解锁（8 包 21 处协议清零）· 8 条冻结 triage（解冻 5/维持 1/放弃 2）<br>
+              ✅ <b style="color:var(--text)">基建恒久化</b>：yyc3-22 self-hosted runner（计费拦截永久绕行，五层根因链修清）· SSOT git 化（YYC3-Team-Standards）· 标规 v1.0.3（协议三面覆盖+消费侧复验强制）· 安全 4 批定性（真问题 2 类全修：CLI 路径穿越/zod GHSA；~140 处误报假值归档消音）· 破损旧版 deprecate ×4<br>
+              ⏳ 剩余队列：medical batch5（长尾+豁免评审）· admin batch2 · education batch3 · DeepStack 三包分支缺口（78.86/59.59/66.04）· Dependabot 恒久减负（各仓 yml 分组策略）· CL#49 breaking 更名评审 · 仓内规范副本清理（需逐仓裁决）
             </div>
             <p class="dash-desc" data-i18n="dashDesc">
               覆盖 /Users/yanyu/YYC-Cube 本地 131 仓的六域资产实况：npm 组件包、应用、技能包、枢纽页面、MCP 服务、插件生态 —— 完整文件树、版本与 npm 发布状态逐包登记（2026-11-26 实测）。

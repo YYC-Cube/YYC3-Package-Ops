@@ -63,17 +63,22 @@ status: 已交付
 - ✅ LP 测试工程收官——model-adapter 14 波冲刺→**istanbul 全口径四项全过门（93.6S/89.5B/92.96F/93.91L）**，@yyc3/model-adapter@**1.1.0** 已发布；✅ 铁律追溯达成：theme 三项满格（CL#55）· plugin 六包全达标（CloudPivot#8+metadata 版 1.0.1/1.1.2 上线）· shell 四项过门（CloudPivot#9）· **ui 四项过门（B 94.06，CL#59）→ @yyc3/ui@2.1.2 已发布（CL#60：resolvers ^5.9.2 zod4 兼容 + theme ^2.2.0 配套——令牌 re-export 面 2.1.x 首次真实可用）**；✅ my-mgmt 门禁口径 85×4 冲线（Administration#67，145 用例 CI 全绿；库化=非低风险，建议 @yyc3/admin-shared 子包路线）；✅ **@yyc3/lib 已首发 0.4.0**（CL#63：batch1+batch2 共 359 用例，**istanbul 96.63L/87.52B 双过铁律门**；files 收敛 dist 8 文件 250.8kB）→ **批次 0 解锁：8 包 workspace:* 21 处协议清零**（CL#64：lib ^0.4.0/theme ^2.2.0/ui ^2.1.2，1260 tests 回归绿）——web-ui/education 具备批次 1 流水线资格
 - ✅ 跨主版本：zod 单实例达成（core@2.0.0 PAI-Cube#7 + Hub#9）· **i18n-core 3.6.1 自研闭环**（**我们即发布者无上游**——TOCTOU 修复 setLocale 懒加载消费者优先 + vi.hoisted deferred 精确竞态窗口复现，847/847 回归；npm+tag+锚定）→ **Admin 解 pin 3.0.2→3.6.1（PR#68：948 用例全绿零代码改动——挂 24h 供应链冷却 minimum-release-age=1440，2026-11-28 06:03 后重跑 CI 合并）** + **Auraflow ^3.6.1（PR#6 已合并：zh 冒烟 3 场景 PASS + 3.6.0 对照实验实锤修复对症）**；✅ 原 8 条 triage 完成（**解冻 5 已执行**：AI-Call 双条#26+三仓零 import bump#13/#5/#71 全 MERGED / 维持 1：Auraflow 已随窗升级 / 放弃 2：peer 重写作废；域仓 PR#19）
 - ✅ **DeepStack scope 拍板执行完毕**：**@yyc3-deepstack/***（用户定案；核实 deepstack 裸名被占/@deepstack org 高占用风险）；**批次 A 改写完成**（DeepStack PR#9 合并：956 文件/2294 处 + lockfile 重链——实况 16 消费方 940 ts 引用远超盘点 102；活代码零残留；type-check 7 项目+pnpm -r test exit 0 全过）；**家族双 scope 谱系定案：@yyc3/*=Family 血统｜@yyc3-deepstack/*=DeepStack 血统**；⏳ 发布前置：npm org "yyc3-deepstack" 网页创建（用户操作）→ 三包过四关（batch B 构建/C 测试/D 协议）→0.1.0 首发→ide 四关→ide 首发
-- ✅ ui 产品缺陷 5 项修复（CL#61：5/5 真缺陷——carousel 纵向完全不可用/form 守卫恒死比报告更严重；1146 绿；随下批 ui 版本发布）；✅ lib 3 瑕疵修复（CL#62：regenerateResponse 独立路径/toolCalls 回写/speech 三态）；⏳ useDataset cache-first 死循环隐患（batch2 新揭，专项）
-- ⏳ 仓内规范副本清理（涉及删除，需逐仓裁决）
+- ✅ ui 产品缺陷 5 项修复（CL#61）→ **@yyc3/ui@2.1.3 已发布（2026-11-28，CL#74：istanbul 97.47S/94.30B/97.12F/98.07L 四项全升）**；✅ lib 3 瑕疵修复 + **useDataset 死循环根治**（SIGABRT 爆栈复现实证→双层守卫，loadMore/refresh 首次可达）→ **@yyc3/lib@0.4.1 已发布（CL#75：96.60S/87.59B/96.62F/97.01L 四项全升）**；✅ Dependabot high=zod GHSA CVSS 7.5 真漏洞→overrides 归 4.6.6 audit 清零（CL#76）
+- ✅ **@yyc3-deepstack 四件套 0.1.0 首发（2026-11-28，域仓 PR#36）**：用户创建 org → **core|store|ui|ide 四包 npm 上线**（ide name 字段拍板遗漏补正——误发 @yyc3/ide registry 未传播实锤后改 scope 重发；fullscreen 守卫产品修复 PR#14）；**ide 四关工程三批完成**（PR#11/12/13：tsup 38 子路径映射 117/117+6 消费方零回归+342 用例→**istanbul 90.83S/86.82B/89.32F/91.47L 四项 thresholds 全过 85%**）
+- ✅ **admin/medical 补测工程推进**：admin batch1（CL#69：204 用例 0.2%→52.09S/51.12B/43.71L，5 产品观察含 19 文件短别名自引用打包隐患）；**medical 四批**（CL#70/71/72/73：**493 用例棘轮 71/61/64/72 exit 0 锁定**——multipart 上传破坏真 bug 修复/3 缺陷处置/85 未达**如实不硬造**缺口精算，batch5 长尾+豁免评审队列）；✅ web-ui 过门（CL#65：96.71B/100L）+ education 双批（CL#66/#67：**内嵌 model-adapter 副本治理执行**——删 8 文件改 npm 正式版）
+- ✅ **yyc3-cli@2.1.0 血统归一定版**（PR#10+域仓 PR#31：考古实证 npm 2.0.0=Archive 副本血统误发→真值血统重发+skills 全量回迁+2.0.0 deprecate）；✅ **shell@1.1.1 + PAF@1.1.3 peer 清偿**（Make 线消费侧实测 P0——扫描扩面揭 PAF 同款；devDeps workspace 测试链接方法学；旧版 deprecate+干净目录复验通过）；✅ **标规 v1.0.3**（§5.3 三面覆盖+optional peer 不豁免 URL 解析实锤+消费侧复验强制条款）
+- ✅ **基建恒久化**：yyc3-22 self-hosted runner（LaunchAgent 常驻，计费拦截永久绕行；HTTPS→SSH insteadOf；timeout 20；夜间断连=家庭网络间歇日间跑为主）；**SSOT git 化**（YYC3-Team-Standards 私有仓 62 文件）；Admin#68 合并（i18n 3.6.1 落地）；历史遗留 apps#3/CloudPivot-Dev#2 关闭归档；安全定性 4 批（Hub 5/5 误报/CloudPivot 60 处消音/CLI 11 处归档+knowledge-base.py 不可编译顺手修/PAI-Cube 10 处消音）
+- ⏳ 仓内规范副本清理（涉及删除，需逐仓裁决）· ⏳ Dependabot 恒久减负（各仓 yml 分组自动合并策略）· ⏳ CL#49 breaking 更名评审
 
-### 📊 2026-11-27 治理日总账（五轮智能体协同 · 19 任务）
+### 📊 治理战役总账（2026-11-26～28 · 八轮智能体协同 · 30+ 任务）
 
-- **npm 上线 23 包次**：model-adapter 1.0.0→1.1.0 / core 2.0.0（zod v4 同步债清偿）/ ui 2.1.2 / i18n-core 3.6.1（TOCTOU 自研修复）/ lib 0.4.0 首发即批次 0 解锁 / plugin 五件套 1.0.1 + PAF 1.1.2 / （+ 此前 ui 2.1.1·theme 2.2.0·shell·core-engine·PAF·plugin 五件套·model-adapter 1.0.0）
-- **PR 合并 43 个**：LP×6 / CL×10 / PAI-Cube×2 / Hub×3 / CloudPivot-Dev×3 / AI-Call·Agent-Builder·AI-Aisistant·Brain-Compute·Auraflow·Administration·i18n-Core·DeepStack / 域仓×16
-- **铁律终态**：model-adapter（89.5B）/ shell（87.36B）/ theme（100 满格）/ plugin 六包（满格+94.1）/ ui（94.06B）/ **lib（87.52B）六线四项全过门**；ui 2.1.2 曾被铁律正确卡住（样板案例）
-- **五轮协同**：第一批 5（Mimosa 重跑 0 findings/ui-theme 实测/zod 解冻/effects 收编/口径修正）→ 第二批 2（ui 54 组件/plugin 五件套）→ 第三批 4（CL bug/shell 门禁/Hub 定性/9 包盘点）→ 第四批 4（lib batch1/plugin metadata/my-mgmt/8 条 triage）→ 第五批 3（ui 缺陷/i18n 3.6.1/A 归档+DeepStack 盘点）+ 解冻执行/lib batch2/DeepStack 改写
-- **裁决级产出**：i18n TOCTOU 归因（生产潜伏警告+自研修复闭环）/ ide 双真值源分析（拍板执行）/ 8 条冻结 triage / DeepStack 撞名暗礁揭示（拍板 @yyc3-deepstack）
-- 挂起：Admin#68 冷却到期合并 · DeepStack 三包四关（待 org）· admin-medical 补测 · ui 2.1.3 随批发版 · useDataset 专项 · yyc3-cli 真值源
+- **npm 上线累计 30 包次**：@yyc3 家族（model-adapter 1.1.0 / core 2.0.0 zod v4 / ui 2.1.3 五缺陷修复版 / i18n-core 3.6.1 TOCTOU 自研 / lib 0.4.1 useDataset 修复 / shell 1.1.1 peer 清偿 / PAF 1.1.3 / plugin 1.0.1×5 / theme 2.2.0 / core-engine / web-ui 达标待发）+ **@yyc3-deepstack 四件套 0.1.0 首发**（core|store|ui|ide）+ **yyc3-cli 2.1.0 血统归一**（2.0.0=Archive 误发血统已 deprecate）
+- **PR 合并 100+**（LP×8 / CL×20 / DeepStack×15 / CloudPivot-Dev×5 / Hub×3 / PAI-Cube×3 / Administration×2 / AI-Call·Agent-Builder·AI-Aisistant·Brain-Compute·Auraflow·i18n-Core·CLI / 域仓×36）
+- **铁律终态：八线达标**——model-adapter（89.5B）/ shell（87.36B）/ theme（100 满格）/ plugin 六包（满格+94.1）/ web-ui（96.71B·100L）/ ui（94.30B）/ lib（87.59B）/ **ide 四项全过门（90.83S/86.82B/89.32F/91.47L）**；**medical 四批棘轮 71/61/64/72**（85 未达如实不硬造——batch5 队列）
+- **裁决级产出**：ide 双真值源分析→拍板执行（名归 DeepStack/A 归档/四件套首发）· i18n TOCTOU 归因→3.6.1 自研闭环→Admin+Auraflow 落地 · DeepStack 撞名暗礁→@yyc3-deepstack scope 拍板 · yyc3-cli 异血统→2.1.0 重发夺回 · 8 条冻结 triage（解冻 5/维持 1/放弃 2）
+- **基建恒久化**：yyc3-22 self-hosted runner（计费拦截永久绕行+五层根因链修清：HTTPS→SSH/timeout 20/concurrency 清场/日间跑为主）· SSOT git 化（YYC3-Team-Standards）· 标规 v1.0.3（消费侧复验强制）· 家族双 scope 谱系（@yyc3/*=Family｜@yyc3-deepstack/*=DeepStack）
+- **安全**：4 批定性（真问题仅 2 类全修：CLI 路径穿越×2 实修 + zod GHSA 清零；误报/假值消音 ~140 处归档）· 破损旧版 deprecate ×4（ui 2.1.0/shell 1.1.0/PAF 1.1.2/yyc3-cli 2.0.0）
+- **剩余队列**（详见下方任务规划）：medical batch5 / admin batch2 / education batch3 / DeepStack 三包分支缺口 / Dependabot 恒久减负 / CL#49 更名评审 / 规范副本清理
 
 ---
 
