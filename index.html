@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YYC³ Package-Ops · 包管理域治理台账</title>
+<meta name="description" content="YYC³ 包管理域治理台账——版本锚定、发布流水线、覆盖率铁律、家族双 scope 谱系（package.yyc3.vip）">
+<link rel="icon" href="public/yyc3-icons/macos/icon.png">
+<script>
+  /* 主题预置（YYC³ 设计规范 §2.3）：首帧前恢复主题，防止闪烁（FOUC） */
+  try {
+    var __yyc3Theme = localStorage.getItem('yyc3:theme') || localStorage.getItem('theme');
+    if (__yyc3Theme === 'light') document.documentElement.classList.add('light');
+  } catch (e) { /* 静默降级到默认暗色令牌 */ }
+</script>
+<style>
+  /* ═══ YYC³ HTML 设计系统 v2.1 · CSS 变量规范 ═══ */
+  :root {
+    --bg: #0a0a0f; --bg2: #12121a; --bg3: #1a1a2e;
+    --surface: rgba(255,255,255,0.03); --surface-hover: rgba(255,255,255,0.06);
+    --border: rgba(255,255,255,0.08); --border-hover: rgba(255,255,255,0.15);
+    --text: #f1f1f6; --text2: rgba(255,255,255,0.65); --text3: rgba(255,255,255,0.35);
+    --accent-v: #8b5cf6; --accent-c: #06b6d4; --accent-e: #22c55e;
+    --accent-o: #f59e0b; --accent-r: #ef4444; --accent-p: #ec4899;
+    --radius: 14px; --radius-sm: 8px;
+    --font: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    --font-mono: 'SF Mono', 'Fira Code', 'Cascadia Code', monospace;
+  }
+  html.light {
+    --bg: #f8f8fc; --bg2: #ffffff; --bg3: #f0f0f8;
+    --surface: rgba(10,10,15,0.03); --surface-hover: rgba(10,10,15,0.06);
+    --border: rgba(10,10,15,0.10); --border-hover: rgba(10,10,15,0.20);
+    --text: #1a1a2e; --text2: rgba(10,10,15,0.65); --text3: rgba(10,10,15,0.40);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: var(--bg); color: var(--text); font-family: var(--font); line-height: 1.6; min-height: 100vh; }
+  .hero {
+    text-align: center; padding: 48px 20px 28px;
+    background: linear-gradient(180deg, var(--bg3), var(--bg));
+  }
+  .hero img { width: min(680px, 92%); border-radius: var(--radius); margin-bottom: 18px; border: 1px solid var(--border); }
+  .dash-title { font-size: 30px; font-weight: 700; letter-spacing: 1px; }
+  .dash-title span { background: linear-gradient(90deg, var(--accent-v), var(--accent-c)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .dash-desc { color: var(--text2); margin-top: 8px; font-size: 15px; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px 60px; }
+  .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 20px; transition: all .25s ease; cursor: default;
+  }
+  .card:hover { background: var(--surface-hover); border-color: var(--border-hover); transform: translateY(-3px); }
+  .card h3 { font-size: 15px; color: var(--text); margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+  .card .big { font-size: 32px; font-weight: 700; font-family: var(--font-mono); }
+  .card p { font-size: 13px; color: var(--text2); }
+  .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+  .section { margin-top: 40px; }
+  .section h2 { font-size: 20px; margin-bottom: 16px; padding-left: 12px; border-left: 3px solid var(--accent-v); }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--border); }
+  th { color: var(--text3); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; }
+  td { color: var(--text2); }
+  td b { color: var(--text); font-family: var(--font-mono); }
+  .tag { display: inline-block; padding: 3px 10px; border-radius: var(--radius-sm); font-size: 12px; margin: 2px; border: 1px solid var(--border); background: var(--surface); }
+  .tag.v { color: var(--accent-v); border-color: color-mix(in srgb, var(--accent-v) 40%, transparent); }
+  .tag.c { color: var(--accent-c); border-color: color-mix(in srgb, var(--accent-c) 40%, transparent); }
+  .pill { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); font-size: 13px; font-family: var(--font-mono); color: var(--text2); }
+  .pill:hover { border-color: var(--border-hover); color: var(--text); }
+  .icons { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); }
+  .icon-card { text-align: center; padding: 18px 10px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); transition: all .25s; }
+  .icon-card:hover { transform: translateY(-3px); border-color: var(--accent-v); }
+  .icon-card .em { font-size: 30px; }
+  .icon-card .nm { margin-top: 8px; font-size: 13px; color: var(--text2); }
+  .footer { text-align: center; padding: 40px 20px; color: var(--text3); font-size: 13px; border-top: 1px solid var(--border); margin-top: 48px; }
+  .footer b { color: var(--text2); }
+  a { color: var(--accent-c); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .topbar { display: flex; justify-content: space-between; align-items: center; padding: 14px 24px; background: var(--bg2); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 10; }
+  .topbar .brand { font-weight: 700; font-size: 15px; }
+  .theme-btn { background: var(--surface); border: 1px solid var(--border); color: var(--text2); border-radius: var(--radius-sm); padding: 6px 14px; cursor: pointer; font-size: 13px; }
+  .theme-btn:hover { color: var(--text); border-color: var(--border-hover); }
+  @media (max-width: 768px) { .grid { grid-template-columns: 1fr; } .dash-title { font-size: 24px; } }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="brand">YYC³ Package-Ops · 包管理域</div>
+  <button class="theme-btn" onclick="toggleTheme()">☀️/🌙 主题</button>
+</div>
+
+<div class="hero">
+  <img src="public/yyc3-family.png" alt="YYC³ Family">
+  <div class="dash-title">YYC³ <span>Package-Ops</span> 治理台账</div>
+  <div class="dash-desc">全矩阵自有包的唯一台账 · 版本锚定与发布治理域 · 家族双 scope 谱系（@yyc3/* Family ｜ @yyc3-deepstack/* DeepStack）</div>
+</div>
+
+<div class="wrap">
+
+  <div class="grid">
+    <div class="card"><h3><span class="dot" style="background:var(--accent-v)"></span>npm 上线包次</h3><div class="big" style="color:var(--accent-v)">30+</div><p>@yyc3 家族 + @yyc3-deepstack 四件套 + yyc3-cli</p></div>
+    <div class="card"><h3><span class="dot" style="background:var(--accent-e)"></span>覆盖率铁律</h3><div class="big" style="color:var(--accent-e)">八线达标</div><p>行/分支/函数三项 ≥85%（istanbul 全口径）</p></div>
+    <div class="card"><h3><span class="dot" style="background:var(--accent-c)"></span>PR 合并</h3><div class="big" style="color:var(--accent-c)">100+</div><p>八轮智能体协同 · 30+ 任务</p></div>
+    <div class="card"><h3><span class="dot" style="background:var(--accent-o)"></span>版本锚定</h3><div class="big" style="color:var(--accent-o)">YAML</div><p>stable / canary / 双 scope 三通道唯一真值</p></div>
+  </div>
+
+  <div class="section">
+    <h2>覆盖率铁律 · 八线达标</h2>
+    <div class="grid">
+      <div class="card"><h3>model-adapter</h3><div class="big" style="color:var(--accent-e)">89.5%B</div><p>14 波冲刺 · LP 仓</p></div>
+      <div class="card"><h3>shell</h3><div class="big" style="color:var(--accent-e)">87.36%B</div><p>peer 清偿版 1.1.1</p></div>
+      <div class="card"><h3>theme</h3><div class="big" style="color:var(--accent-e)">100 满格</div><p>三项 100%</p></div>
+      <div class="card"><h3>plugin 六包</h3><div class="big" style="color:var(--accent-e)">满格</div><p>+PAF 94.1</p></div>
+      <div class="card"><h3>web-ui</h3><div class="big" style="color:var(--accent-e)">96.71B</div><p>Lines 100%</p></div>
+      <div class="card"><h3>ui</h3><div class="big" style="color:var(--accent-e)">94.30B</div><p>2.1.3 五缺陷修复版</p></div>
+      <div class="card"><h3>lib</h3><div class="big" style="color:var(--accent-e)">87.59B</div><p>useDataset 死循环修复</p></div>
+      <div class="card"><h3>ide</h3><div class="big" style="color:var(--accent-e)">86.82B</div><p>四项 91.47L · DeepStack 首发线</p></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>发布流水线 · 家族双 scope 谱系</h2>
+    <table>
+      <tr><th>Scope</th><th>血统</th><th>代表包</th><th>状态</th></tr>
+      <tr><td><b>@yyc3/*</b></td><td>Family</td><td>ui 2.1.3 · lib 0.4.1 · core 2.0.0 · i18n-core 3.6.1 · shell 1.1.1 · plugin 1.0.1×5</td><td>🟢 运行</td></tr>
+      <tr><td><b>@yyc3-deepstack/*</b></td><td>DeepStack</td><td>core/store/ui/ide 0.1.0→0.2.0/0.2.1</td><td>🟢 首发完成</td></tr>
+      <tr><td><b>yyc3-cli</b></td><td>CLI</td><td>2.1.0 血统归一（2.0.0 已 deprecate）</td><td>🟢 运行</td></tr>
+    </table>
+    <p style="margin-top:10px"><span class="tag v">@yyc3/ui 2.1.3</span><span class="tag c">@yyc3/lib 0.4.1</span><span class="tag v">@yyc3-deepstack/ide 0.2.1</span><span class="tag c">i18n-core 3.6.1</span><span class="tag v">core 2.0.0</span><span class="tag c">yyc3-cli 2.1.0</span></p>
+  </div>
+
+  <div class="section">
+    <h2>yyc3-icons · 平台图标矩阵</h2>
+    <div class="icons" id="icons"></div>
+  </div>
+
+  <div class="section">
+    <h2>治理基建 · 恒久化</h2>
+    <div style="display:flex;flex-wrap:wrap;gap:12px">
+      <span class="pill">🤖 self-hosted runner · yyc3-22 M4 Max</span>
+      <span class="pill">⚓ VERSION_ANCHOR.yaml 三通道</span>
+      <span class="pill">📏 标规 v1.0.3 · 消费侧复验强制</span>
+      <span class="pill">🏛 SSOT git 化 · YYC3-Team-Standards</span>
+      <span class="pill">🔀 HTTPS→SSH insteadOf</span>
+      <span class="pill">📦 破损旧版 deprecate ×4</span>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>关联入口</h2>
+    <div style="display:flex;flex-wrap:wrap;gap:12px">
+      <a class="pill" href="docs/STATUS-20261126.md">📊 治理现状 STATUS</a>
+      <a class="pill" href="docs/YYC3-六域资产-实况明细.md">📚 六域资产明细</a>
+      <a class="pill" href="https://github.com/YYC-Cube/YYC3-Package-Ops">GitHub 仓</a>
+      <a class="pill" href="https://www.npmjs.com/org/yyc3">npm @yyc3</a>
+      <a class="pill" href="https://www.npmjs.com/org/yyc3-deepstack">npm @yyc3-deepstack</a>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  <b>_YYC³_</b>（YanYuCloudCube™ · 注册商标）｜ 言启象限 | 语枢未来<br>
+  <i>Words Initiate Quadrants, Language Serves as Core for the Future</i><br>
+  万象归元于云枢 ｜ 深栈智启新纪元<br>
+  <b>Copyright © YanYuCloudCube Team — Since 2026</b> · Powered by YYC³ Design System v2.1
+</div>
+
+<script>
+  /* 数据驱动：平台图标矩阵 */
+  const PLATFORMS = [
+    { em: '🍎', nm: 'macOS', dir: 'macos' },
+    { em: '🪟', nm: 'Windows', dir: 'windows' },
+    { em: '🤖', nm: 'Android', dir: 'android' },
+    { em: '📱', nm: 'iOS', dir: 'ios' },
+    { em: '📺', nm: 'tvOS', dir: 'tvos' },
+    { em: '⌚', nm: 'watchOS', dir: 'watchos' },
+  ];
+  document.getElementById('icons').innerHTML = PLATFORMS
+    .map(p => `<a class="icon-card" href="public/yyc3-icons/${p.dir}/"><div class="em">${p.em}</div><div class="nm">${p.nm}</div></a>`)
+    .join('');
+
+  /* 主题切换（YYC³ 设计规范 §2.3） */
+  function toggleTheme() {
+    const el = document.documentElement;
+    const next = el.classList.contains('light') ? 'dark' : 'light';
+    el.classList.toggle('light', next === 'light');
+    try { localStorage.setItem('yyc3:theme', next); } catch (e) {}
+  }
+</script>
+</body>
+</html>

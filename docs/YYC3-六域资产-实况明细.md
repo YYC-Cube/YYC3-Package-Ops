@@ -1,9 +1,19 @@
 ---
+file: YYC3-六域资产-实况明细.md
 title: YYC³ 六域资产实况明细
+description: YYC-Cube 本地 131 仓六域资产实况（PKG/APP/SKL/HUB/MCP/PLG）——完整文件树、版本与 npm 发布状态逐包登记，随治理战役滚动更新
+author: YYC³ Team <admin@0379.email>
 scope: /Users/yanyu/YYC-Cube 本地 131 仓（排除 YYC3-AI-Family-Agents-HUB 工作区）
 domains: PKG npm组件包域 / APP 应用域 / SKL 技能包域 / HUB 枢纽资产域 / MCP MCP服务域 / PLG 插件生态域
 date: 2026-11-26
-version: v1.0.0
+updated: 2026-11-28
+version: v1.3.0
+status: stable
+tags: [package, ledger, six-domain, inventory, npm]
+category: general
+language: zh-CN
+audience: developers,managers
+complexity: intermediate
 status: 已交付
 ---
 
