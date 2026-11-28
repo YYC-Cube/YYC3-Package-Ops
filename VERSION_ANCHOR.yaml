@@ -66,7 +66,7 @@ stable:
   "@yyc3-deepstack/core": "0.2.0"       # 真值源：personal/YYC3-DeepStack-Matrix/packages/core（istanbul 92.96S/85.93B/94.13F/93.67L 四项过门）
   "@yyc3-deepstack/store": "0.2.0"      # 真值源：同仓 packages/store（96.24S/89.39B/96.47F/97.29L）
   "@yyc3-deepstack/ui": "0.2.0"         # 真值源：同仓 packages/ui（96.50S/89.03B/96.44F/96.59L）
-  "@yyc3-deepstack/ide": "0.2.0"        # 真值源：同仓 packages/ide（90.83S/86.82B/89.32F/91.47L 四项 thresholds 全过 85%）——@yyc3/ide 名字已让渡（A 归档裁决）
+  "@yyc3-deepstack/ide": "0.2.1"        # 真值源：同仓 packages/ide（istanbul 90.83S/86.82B/89.32F/91.47L 四项 thresholds 全过 85%）——@yyc3/ide 名字已让渡（A 归档裁决）；0.2.1=xterm addon peer 冲突修复（fit ^0.11/web-links ^0.12 peer-free 新线，严格模式安装 0 漏洞实证）
   "@yyc3/lib": "0.4.1"                  # 真值源：personal/YYC3-Component-Library（2026-11-28 发布 0.4.1：**useDataset 死循环修复版**——effect 自触发链+cache-first 紧密同步循环双层守卫（SIGABRT 爆栈复现实证），loadMore/refresh 首次真实可达；istanbul 96.60S/87.59B/96.62F/97.01L 四项全升；CL PR#75）
 
   # ============================================================
