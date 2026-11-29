@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YYC³ 包资产决策矩阵 · Decision Matrix</title>
+<meta name="description" content="YYC³ 包资产治理最终决策矩阵——全量包归属定案（发布/保留/合并/归档/放弃/私有内网），图标可视化交互展示">
+<link rel="icon" href="../public/yyc3-icons/macos/icon.png">
+<script>
+  try { var __t = localStorage.getItem('yyc3:theme'); if (__t === 'light') document.documentElement.classList.add('light'); } catch (e) {}
+</script>
+<style>
+  :root {
+    --bg: #0a0a0f; --bg2: #12121a; --bg3: #1a1a2e;
+    --surface: rgba(255,255,255,0.03); --surface-hover: rgba(255,255,255,0.06);
+    --border: rgba(255,255,255,0.08); --border-hover: rgba(255,255,255,0.15);
+    --text: #f1f1f6; --text2: rgba(255,255,255,0.65); --text3: rgba(255,255,255,0.35);
+    --accent-v: #8b5cf6; --accent-c: #06b6d4; --accent-e: #22c55e;
+    --accent-o: #f59e0b; --accent-r: #ef4444; --accent-p: #ec4899;
+    --radius: 14px; --radius-sm: 8px;
+    --font: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    --font-mono: 'SF Mono', 'Fira Code', monospace;
+  }
+  html.light {
+    --bg: #f8f8fc; --bg2: #ffffff; --bg3: #f0f0f8;
+    --surface: rgba(10,10,15,0.03); --surface-hover: rgba(10,10,15,0.06);
+    --border: rgba(10,10,15,0.10); --border-hover: rgba(10,10,15,0.20);
+    --text: #1a1a2e; --text2: rgba(10,10,15,0.65); --text3: rgba(10,10,15,0.40);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background: var(--bg); color: var(--text); font-family: var(--font); line-height:1.6; }
+  .topbar { display:flex; justify-content:space-between; align-items:center; padding:14px 24px; background:var(--bg2); border-bottom:1px solid var(--border); position:sticky; top:0; z-index:10; }
+  .topbar .brand { font-weight:700; font-size:15px; }
+  .topbar .brand span { color: var(--accent-v); }
+  .theme-btn { background:var(--surface); border:1px solid var(--border); color:var(--text2); border-radius:var(--radius-sm); padding:6px 14px; cursor:pointer; font-size:13px; }
+  .hero { text-align:center; padding:40px 20px 20px; background:linear-gradient(180deg, var(--bg3), var(--bg)); }
+  .hero h1 { font-size:28px; font-weight:700; }
+  .hero h1 span { background:linear-gradient(90deg, var(--accent-v), var(--accent-c)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .hero p { color:var(--text2); margin-top:6px; font-size:14px; }
+  .legend { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin:18px auto 0; max-width:900px; }
+  .lg { display:inline-flex; align-items:center; gap:6px; padding:6px 14px; background:var(--surface); border:1px solid var(--border); border-radius:999px; font-size:13px; color:var(--text2); }
+  .lg b { font-size:16px; }
+  .wrap { max-width:1100px; margin:0 auto; padding:24px 20px 60px; }
+  .filters { display:flex; flex-wrap:wrap; gap:8px; margin:16px 0 20px; }
+  .fbtn { padding:7px 16px; background:var(--surface); border:1px solid var(--border); color:var(--text2); border-radius:999px; cursor:pointer; font-size:13px; transition:all .2s; }
+  .fbtn:hover { border-color:var(--border-hover); color:var(--text); }
+  .fbtn.on { background:var(--accent-v); border-color:var(--accent-v); color:#fff; }
+  .search { width:100%; max-width:420px; margin:0 auto 20px; display:block; padding:10px 16px; background:var(--surface); border:1px solid var(--border); color:var(--text); border-radius:var(--radius-sm); font-size:14px; outline:none; }
+  .search:focus { border-color:var(--accent-v); }
+  .grp-title { font-size:18px; font-weight:700; margin:32px 0 14px; padding-left:12px; border-left:3px solid var(--accent-v); display:flex; align-items:center; gap:10px; }
+  .grp-title .cnt { font-size:12px; color:var(--text3); font-weight:400; font-family:var(--font-mono); }
+  .cards { display:grid; gap:14px; grid-template-columns:repeat(auto-fill, minmax(330px, 1fr)); }
+  .dcard { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:16px 18px; transition:all .25s; border-left-width:3px; }
+  .dcard:hover { background:var(--surface-hover); transform:translateY(-2px); border-color:var(--border-hover); }
+  .dcard.hide { display:none; }
+  .dcard .head { display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; }
+  .dcard .pkg { font-weight:700; font-size:15px; font-family:var(--font-mono); }
+  .dcard .icon { font-size:20px; }
+  .dcard .dec { font-size:12px; font-weight:600; letter-spacing:1px; }
+  .dcard .body { font-size:13px; color:var(--text2); line-height:1.7; }
+  .dcard .meta { margin-top:8px; font-size:11px; color:var(--text3); font-family:var(--font-mono); }
+  .dec-r { color:var(--accent-e); } .dec-k { color:var(--accent-v); } .dec-m { color:var(--accent-c); }
+  .dec-a { color:var(--text3); } .dec-x { color:var(--accent-r); } .dec-p { color:var(--accent-o); } .dec-t { color:var(--accent-p); }
+  .stats { display:grid; gap:14px; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); margin:20px 0; }
+  .stat { text-align:center; padding:16px; background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); }
+  .stat .n { font-size:28px; font-weight:700; font-family:var(--font-mono); }
+  .stat .l { font-size:12px; color:var(--text2); margin-top:4px; }
+  .note { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:14px 18px; font-size:13px; color:var(--text2); margin:16px 0; }
+  .footer { text-align:center; padding:40px; color:var(--text3); font-size:13px; border-top:1px solid var(--border); margin-top:40px; }
+  .footer b { color:var(--text2); }
+  @media (max-width:768px) { .cards { grid-template-columns:1fr; } .hero h1 { font-size:22px; } }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="brand">YYC³ <span>Decision Matrix</span> · 包资产决策矩阵</div>
+  <button class="theme-btn" onclick="toggleTheme()">☀️/🌙</button>
+</div>
+
+<div class="hero">
+  <h1>包资产治理 <span>最终决策矩阵</span></h1>
+  <p>全量包归属定案 · 发布/保留/合并/归档/放弃/私有内网 · 图标可视化 · 数据驱动（源自六域资产实况明细 + 治理战役 2026-11-26～28）</p>
+  <div class="legend">
+    <span class="lg"><b>🚀</b> 发布定版</span>
+    <span class="lg"><b>✅</b> 保留定版</span>
+    <span class="lg"><b>⇄</b> 合并/归一</span>
+    <span class="lg"><b>📦</b> 归档</span>
+    <span class="lg"><b>⛔</b> 放弃/降级</span>
+    <span class="lg"><b>🔒</b> 私有内网</span>
+    <span class="lg"><b>📋</b> 流水线中</span>
+    <span class="lg"><b>⚖️</b> 待裁决</span>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="stats" id="stats"></div>
+  <input class="search" id="q" placeholder="🔍 搜索包名 / 决策 / 真值源…">
+  <div class="filters" id="filters"></div>
+
+  <div class="grp-title">🟣 Family 血统 · @yyc3/* 已发布定版 <span class="cnt" id="c-family"></span></div>
+  <div class="cards" data-g="family"></div>
+
+  <div class="grp-title">🔵 DeepStack 血统 · @yyc3-deepstack/* 首发定版 <span class="cnt" id="c-ds"></span></div>
+  <div class="cards" data-g="ds"></div>
+
+  <div class="grp-title">📋 未发布 9 包 · 决策矩阵 <span class="cnt" id="c-9pkg"></span></div>
+  <div class="cards" data-g="9pkg"></div>
+
+  <div class="grp-title">🔒 私有/内网包 · 归属原则 <span class="cnt" id="c-priv"></span></div>
+  <div class="cards" data-g="priv"></div>
+
+  <div class="grp-title">⇄ 重复/血统收敛 · 已归一案 <span class="cnt" id="c-conv"></span></div>
+  <div class="cards" data-g="conv"></div>
+
+  <div class="note">
+    <b>决策原则（恒久）</b>：①名字归真实消费方与已发布血统（ide→DeepStack 先例）②血统冲突→scope 分立（@yyc3-deepstack 先例）③空壳/死码→归档不硬救 ④内网消费→私有保留 ⑤外发必须过四关（类型/构建/协议/测试 85% + 消费侧复验）⑥覆盖率不硬造（棘轮只升不降）。
+  </div>
+</div>
+
+<div class="footer">
+  <b>_YYC³_</b>（YanYuCloudCube™ · 注册商标）｜ 言启象限 | 语枢未来<br>
+  <i>Words Initiate Quadrants, Language Serves as Core for the Future</i><br>
+  万象归元于云枢 ｜ 深栈智启新纪元　·　数据源自 YYC3-六域资产-实况明细 + 治理战役 2026-11-26～28 · YYC³ Design System v2.1<br>
+  <b>Copyright © YanYuCloudCube Team — Since 2026</b>
+</div>
+
+<script>
+/* ═══ 数据驱动 · 决策矩阵（DEC = 决策图标 / G = 分组） ═══ */
+const D = [
+  /* ── Family 血统（已发布定版） ── */
+  { g:'family', pkg:'@yyc3/model-adapter', icon:'🚀', dec:'发布定版', cls:'dec-r', v:'1.1.0', src:'LP 仓', note:'14 波冲刺 B89.5 四项过门；LRU delete 幽灵节点修复' },
+  { g:'family', pkg:'@yyc3/ui', icon:'🚀', dec:'发布定版', cls:'dec-r', v:'2.1.3', src:'CL 仓', note:'五缺陷修复版（inputRef/chart/3d-button/form/carousel）；94.30B' },
+  { g:'family', pkg:'@yyc3/lib', icon:'🚀', dec:'发布定版', cls:'dec-r', v:'0.4.1', src:'CL 仓', note:'useDataset 死循环修复；批次 0 解锁——8 包协议清零' },
+  { g:'family', pkg:'@yyc3/core', icon:'🚀', dec:'发布定版', cls:'dec-r', v:'2.0.0', src:'PAI-Cube 仓', note:'zod v4 同步债清偿；Hub 单实例达成' },
+  { g:'family', pkg:'@yyc3/i18n-core', icon:'🚀', dec:'发布定版', cls:'dec-r', v:'3.6.1', src:'YYC3-i18n-Core 仓', note:'TOCTOU 自研修复（我们即发布者）；Admin/Auraflow 落地' },
+  { g:'family', pkg:'@yyc3/shell', icon:'🚀', dec:'发布定版', cls:'dec-r', v:'1.1.1', src:'CloudPivot-Dev 仓', note:'peer 清偿版（1.1.0 已 deprecate）' },
+  { g:'family', pkg:'@yyc3/plugin-* 五件套', icon:'🚀', dec:'发布定版', cls:'dec-r', v:'1.0.1×5', src:'CloudPivot-Dev 仓', note:'peer 清偿+metadata 补齐；棘轮满格' },
+  { g:'family', pkg:'@yyc3/plugin-ai-family', icon:'🚀', dec:'发布定版', cls:'dec-r', v:'1.1.3', src:'CloudPivot-Dev 仓', note:'peer 清偿+94.1B' },
+  { g:'family', pkg:'@yyc3/theme', icon:'✅', dec:'保留定版', cls:'dec-k', v:'2.2.0', src:'CL 仓', note:'三项 100% 满格' },
+  { g:'family', pkg:'@yyc3/web-ui', icon:'✅', dec:'保留定版', cls:'dec-k', v:'1.1.0', src:'CL 仓', note:'96.71B·100L；批次 1 首包' },
+  { g:'family', pkg:'@yyc3/cli-integration', icon:'✅', dec:'保留定版', cls:'dec-k', v:'—', src:'i18n-Core vendor', note:'vendor 进 yyc3-cli（file: 雷 vendor 化先例）' },
+
+  /* ── DeepStack 血统（首发定版） ── */
+  { g:'ds', pkg:'@yyc3-deepstack/core', icon:'🚀', dec:'发布定版', cls:'dec-r', v:'0.1.0', src:'DeepStack-Matrix 仓', note:'92.96S/85.93B；QueryCache 怪癖注释标记' },
+  { g:'ds', pkg:'@yyc3-deepstack/store', icon:'🚀', dec:'发布定版', cls:'dec-r', v:'0.1.0', src:'DeepStack-Matrix 仓', note:'89.39B 三包最优' },
+  { g:'ds', pkg:'@yyc3-deepstack/ui', icon:'🚀', dec:'发布定版', cls:'dec-r', v:'0.1.0', src:'DeepStack-Matrix 仓', note:'89.03B' },
+  { g:'ds', pkg:'@yyc3-deepstack/ide', icon:'🚀', dec:'发布定版', cls:'dec-r', v:'0.1.0', src:'DeepStack-Matrix 仓', note:'name 字段拍板遗漏补正重发；fullscreen 守卫修复' },
+
+  /* ── 未发布 9 包决策矩阵（核心） ── */
+  { g:'9pkg', pkg:'@yyc3/web-ui', icon:'📋', dec:'流水线中', cls:'dec-t', v:'1.1.0', src:'CL 仓', note:'批次 1：96.71B·100L 过门 ✅（9 包中最先达标）' },
+  { g:'9pkg', pkg:'@yyc3/education', icon:'📋', dec:'流水线中', cls:'dec-t', v:'1.1.0', src:'CL 仓', note:'批次 1：双批 74.95S/63.67B/76.39L；内嵌 model-adapter 副本治理完成（改 npm 正式版）' },
+  { g:'9pkg', pkg:'@yyc3/admin', icon:'📋', dec:'流水线中', cls:'dec-t', v:'1.0.1', src:'CL 仓', note:'四批 77.46S/72.04B/78.65L；bug#6/#7 产品修；batch5 队列' },
+  { g:'9pkg', pkg:'@yyc3/medical', icon:'📋', dec:'流水线中', cls:'dec-t', v:'—', src:'CL 仓', note:'八批 89.37S/84.47B（差 0.53pp）/85.15F/89.77L；19 臂静态 JSX 内联臂不可驱动——**三选一待拍板**：豁免评审/0.x 容忍/batch9 再挤', weight:'high' },
+  { g:'9pkg', pkg:'@yyc3/my-mgmt', icon:'🔒', dec:'私有内网', cls:'dec-p', v:'1.0.7', src:'Administration 仓', note:'门禁 85×4 冲线（棘轮）；库化=非低风险——@yyc3/admin-shared 子包路线（T0 可独立面 44 文件 5.7k 行）' },
+  { g:'9pkg', pkg:'@yyc3/ide', icon:'✅', dec:'保留定版（名归 DeepStack）', cls:'dec-k', v:'—', src:'DeepStack-Matrix 仓（血统后继）', note:'A（PAI-Cube）归档；B 私有应用（ide.yyc3.top）；@yyc3/ide 名让渡' },
+  { g:'9pkg', pkg:'@yyc3/business', icon:'⛔', dec:'放弃（空壳）', cls:'dec-x', v:'1.0.1', src:'CL 仓', note:'5 src 空壳占位（自注 Phase 7 裁决）——归档不硬救' },
+  { g:'9pkg', pkg:'@yyc3/ai-assistant', icon:'📦', dec:'降级项目内模块', cls:'dec-a', v:'2.0.0', src:'Data-Dashboard src 树内', note:'嵌 app 组件非独立包；无测试无构建——降级' },
+  { g:'9pkg', pkg:'@yyc3/qats', icon:'⛔', dec:'放弃（应用不库化）', cls:'dec-x', v:'2.3.1', src:'Financial-Quantitative-Trading-System 仓', note:'应用冒充库+名实错位（仓库名=量化系统，包名=qats）；保持私有或改名再议' },
+
+  /* ── 私有/内网包归属原则 ── */
+  { g:'priv', pkg:'@yyc3/family-core', icon:'🔒', dec:'私有内网保留', cls:'dec-p', v:'—', src:'docs/packages（PAI-Cube 权威）', note:'PAF 宿主生态提供运行时解析（peer 移除后 devDeps 链接先例）' },
+  { g:'priv', pkg:'family 系（agents/skills/ui-private）', icon:'🔒', dec:'私有内网保留', cls:'dec-p', v:'—', src:'PAI-Cube 仓', note:'宿主应用内消费；540 测试全绿私有运行' },
+  { g:'priv', pkg:'@yyc3/cli-integration', icon:'📦', dec:'归档（vendor 化）', cls:'dec-a', v:'1.1.0', src:'i18n-Core 仓', note:'file: 协议雷——vendor 进 yyc3-cli lib/i18n-commands.cjs（245 行）' },
+  { g:'priv', pkg:'@yyc3/docs-gate 等内网工具', icon:'🔒', dec:'私有内网保留', cls:'dec-p', v:'—', src:'各内网仓', note:'无外发需求；private:true 恒久' },
+
+  /* ── 重复/血统收敛（已归一案） ── */
+  { g:'conv', pkg:'@yyc3/ide 名字归属', icon:'⇄', dec:'合并归一（名归 DeepStack）', cls:'dec-m', v:'—', src:'用户拍板 2026-11-27', note:'A 归档/B 私有应用换名/名让渡 DeepStack 消费血统' },
+  { g:'conv', pkg:'yyc3-cli 血统', icon:'⇄', dec:'合并归一（真值重发）', cls:'dec-m', v:'2.1.0', src:'YYC3-CLI 仓', note:'npm 2.0.0=Archive 误发血统→deprecate+2.1.0 真值重发' },
+  { g:'conv', pkg:'@yyc3-deepstack scope', icon:'⇄', dec:'分立（scope 拍板）', cls:'dec-m', v:'四件套', src:'用户拍板 2026-11-28', note:'撞名暗礁→双 scope 谱系（Family｜DeepStack）' },
+  { g:'conv', pkg:'education 内嵌 model-adapter', icon:'⇄', dec:'合并归一（删副本改 npm）', cls:'dec-m', v:'—', src:'CL 仓', note:'副本=LP 旧快照零定制→删 8 文件改 @yyc3/model-adapter@^1.1.0' },
+  { g:'conv', pkg:'effects 双线', icon:'⇄', dec:'合并归一（CL 收编）', cls:'dec-m', v:'1.1.0', src:'CL 仓', note:'CL 空壳退役对齐 npm 1.1.0 成品' },
+];
+
+/* 渲染 */
+const CONTAINERS = { family:'[data-g="family"]', ds:'[data-g="ds"]', '9pkg':'[data-g="9pkg"]', priv:'[data-g="priv"]', conv:'[data-g="conv"]' };
+function render(filter='', q='') {
+  for (const [g, sel] of Object.entries(CONTAINERS)) {
+    const el = document.querySelector(sel);
+    const items = D.filter(d => d.g === g
+      && (!filter || d.dec.includes(filter))
+      && (!q || (d.pkg+d.dec+d.src+d.note).toLowerCase().includes(q.toLowerCase())));
+    el.innerHTML = items.map(d => `
+      <div class="dcard" style="border-left-color:${d.cls.replace('dec-','var(--accent-')+')'}">
+        <div class="head"><span class="pkg">${d.pkg}</span><span class="icon">${d.icon}</span></div>
+        <div class="dec ${d.cls}">${d.dec}${d.v !== '—' ? ' · v' + d.v : ''}</div>
+        <div class="body">${d.note}</div>
+        <div class="meta">真值源：${d.src}</div>
+      </div>`).join('') || '<div style="color:var(--text3);font-size:13px;padding:12px">无匹配项</div>';
+  }
+  /* 计数与统计 */
+  const cnt = g => D.filter(d => d.g === g).length;
+  document.getElementById('c-family').textContent = cnt('family') + ' 项';
+  document.getElementById('c-ds').textContent = cnt('ds') + ' 项';
+  document.getElementById('c-9pkg').textContent = cnt('9pkg') + ' 项';
+  document.getElementById('c-priv').textContent = cnt('priv') + ' 项';
+  document.getElementById('c-conv').textContent = cnt('conv') + ' 项';
+}
+/* 统计卡 */
+const published = D.filter(d => d.dec === '发布定版').length;
+const pipeline = D.filter(d => d.dec === '流水线中').length;
+const archived = D.filter(d => ['放弃（空壳）','放弃（应用不库化）','归档（vendor 化）'].some(x => d.dec.includes(x.split('（')[0]))).length;
+document.getElementById('stats').innerHTML = `
+  <div class="stat"><div class="n" style="color:var(--accent-e)">${published}</div><div class="l">🚀 发布定版</div></div>
+  <div class="stat"><div class="n" style="color:var(--accent-c)">${pipeline}</div><div class="l">📋 流水线中</div></div>
+  <div class="stat"><div class="n" style="color:var(--accent-o)">${D.filter(d=>d.dec.includes('私有')).length + 1}</div><div class="l">🔒 私有内网</div></div>
+  <div class="stat"><div class="n" style="color:var(--text3)">${D.filter(d=>d.dec.includes('放弃')||d.dec.includes('归档')||d.dec.includes('降级')).length}</div><div class="l">📦 放弃/降级/归档</div></div>
+  <div class="stat"><div class="n" style="color:var(--accent-v)">${D.filter(d=>d.dec.includes('合并')||d.dec.includes('归一')||d.dec.includes('分立')).length}</div><div class="l">⇄ 收敛归一案</div></div>`;
+
+/* 过滤器 */
+const FILTERS = [['','全部'],['发布定版','🚀 发布'],['保留定版','✅ 保留'],['流水线中','📋 流水线'],['私有内网保留','🔒 私有'],['放弃','⛔ 放弃'],['归一','⇄ 收敛']];
+document.getElementById('filters').innerHTML = FILTERS.map(([k,l],i)=>`<button class="fbtn${i===0?' on':''}" data-k="${k}">${l}</button>`).join('');
+document.getElementById('filters').addEventListener('click', e => {
+  if (!e.target.dataset.k && e.target.dataset.k !== '') return;
+  document.querySelectorAll('.fbtn').forEach(b => b.classList.remove('on'));
+  e.target.classList.add('on');
+  render(e.target.dataset.k, document.getElementById('q').value);
+});
+document.getElementById('q').addEventListener('input', e => render(document.querySelector('.fbtn.on').dataset.k, e.target.value));
+
+render('', '');
+function toggleTheme() {
+  const el = document.documentElement;
+  const next = el.classList.contains('light') ? 'dark' : 'light';
+  el.classList.toggle('light', next === 'light');
+  try { localStorage.setItem('yyc3:theme', next); } catch (e) {}
+}
+</script>
+</body>
+</html>
