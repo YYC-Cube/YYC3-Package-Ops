@@ -6,8 +6,8 @@ author: YYC³ Team <admin@0379.email>
 scope: /Users/yanyu/YYC-Cube 本地 131 仓（排除 YYC3-AI-Family-Agents-HUB 工作区）
 domains: PKG npm组件包域 / APP 应用域 / SKL 技能包域 / HUB 枢纽资产域 / MCP MCP服务域 / PLG 插件生态域
 date: 2026-11-26
-updated: 2026-11-28
-version: v1.3.0
+updated: 2026-11-30
+version: v1.3.1
 status: stable
 tags: [package, ledger, six-domain, inventory, npm]
 category: general
@@ -78,7 +78,7 @@ status: 已交付
 - ✅ **admin/medical 补测工程推进**：admin batch1（CL#69：204 用例 0.2%→52.09S/51.12B/43.71L，5 产品观察含 19 文件短别名自引用打包隐患）；**medical 四批**（CL#70/71/72/73：**493 用例棘轮 71/61/64/72 exit 0 锁定**——multipart 上传破坏真 bug 修复/3 缺陷处置/85 未达**如实不硬造**缺口精算，batch5 长尾+豁免评审队列）；✅ web-ui 过门（CL#65：96.71B/100L）+ education 双批（CL#66/#67：**内嵌 model-adapter 副本治理执行**——删 8 文件改 npm 正式版）
 - ✅ **yyc3-cli@2.1.0 血统归一定版**（PR#10+域仓 PR#31：考古实证 npm 2.0.0=Archive 副本血统误发→真值血统重发+skills 全量回迁+2.0.0 deprecate）；✅ **shell@1.1.1 + PAF@1.1.3 peer 清偿**（Make 线消费侧实测 P0——扫描扩面揭 PAF 同款；devDeps workspace 测试链接方法学；旧版 deprecate+干净目录复验通过）；✅ **标规 v1.0.3**（§5.3 三面覆盖+optional peer 不豁免 URL 解析实锤+消费侧复验强制条款）
 - ✅ **基建恒久化**：yyc3-22 self-hosted runner（LaunchAgent 常驻，计费拦截永久绕行；HTTPS→SSH insteadOf；timeout 20；夜间断连=家庭网络间歇日间跑为主）；**SSOT git 化**（YYC3-Team-Standards 私有仓 62 文件）；Admin#68 合并（i18n 3.6.1 落地）；历史遗留 apps#3/CloudPivot-Dev#2 关闭归档；安全定性 4 批（Hub 5/5 误报/CloudPivot 60 处消音/CLI 11 处归档+knowledge-base.py 不可编译顺手修/PAI-Cube 10 处消音）
-- ⏳ 仓内规范副本清理（涉及删除，需逐仓裁决）· ✅ Dependabot 恒久减负完成（T1：11 仓 yml 分组+auto-merge workflow 全部署，积压 11 PR 处置合并 5/跳过 6 留评）· ⏳ CL#49 breaking 更名评审（裁决建议已归档，待用户拍板）· ✅ **SSOT 目录 git 化完成**（YYC3-Team-Standards 私有仓 62 文件首推+.gitignore——标规修订史自此可追溯）
+- ⏳ 仓内规范副本清理（涉及删除，需逐仓裁决）· ✅ Dependabot 恒久减负完成（T1：11 仓 yml 分组+auto-merge workflow 全部署，积压 11 PR 处置合并 5/跳过 6 留评）· ✅ CL#49 breaking 更名评审已拍板执行（2026-11-30：Component-Library PR#49 关闭、分支保留；FP 线以 @yyc3/ui-family 分化名发布，锚定 canary 3.0.0-alpha.4）· ✅ **SSOT 目录 git 化完成**（YYC3-Team-Standards 私有仓 62 文件首推+.gitignore——标规修订史自此可追溯）
 
 ### 📊 治理战役总账（2026-11-26～28 · 八轮智能体协同 · 30+ 任务）
 
@@ -110,7 +110,7 @@ status: 已交付
 
 | # | 任务 | 打法 | 依赖 |
 |---|---|---|---|
-| **U1** | **CL#49 breaking 更名裁决**：PR 主张 ui→ui-enterprise（A2 双线分工）与既成事实冲突（2.1.3 已发布+锚定+全家族消费）——评审报告已归档（plans/cl49-ui-rename-verdict-review-20261128.md），建议关闭 PR + FP 线用 @yyc3/ui-family 分化名 | **待用户拍板**（裁决报告 PR#40） | 用户 |
+| **U1** | ~~CL#49 breaking 更名裁决~~：PR 主张 ui→ui-enterprise（A2 双线分工）与既成事实冲突（2.1.3 已发布+锚定+全家族消费）——评审报告已归档（plans/cl49-ui-rename-verdict-review-20261128.md），建议关闭 PR + FP 线用 @yyc3/ui-family 分化名 | ✅ **已拍板执行**（2026-11-30，用户授权基于本明细执行最佳决策）：采纳评审报告选项 a——Component-Library PR#49 已关闭（分支 refactor/ui-enterprise-rename 保留）；@yyc3/ui 维持本仓 shadcn 线不改名；FP 3.0.0-alpha 线以 @yyc3/ui-family 分化名发布（锚定 canary 3.0.0-alpha.4） | — |
 | **U2** | **Dependabot 跳过项人工处置**：DeepStack#8（vite 降级事故级作废）/ DataNexus#4（major 混入留人工）/ AI-Call#27/#28（lockfile overrides 兼容需人工补）/ LP#48/#49（旧周期产物作废） | 逐项裁决/人工 lockfile 补 | 无 |
 | **U3** | **三仓 main 红检修复**（Dependabot auto-merge 生效前提）：DeepStack gates/lighthouse / DataNexus test-gate / Dev audit+lighthouse | 1 Agent 逐仓 | 无 |
 | **U4** | **apps 告警专项**：Dependabot 快照 2090 告警（**30 critical** 为最大仓）——分批消偿（T1 auto-merge 已减增量） | 分批 Agent | 无 |
