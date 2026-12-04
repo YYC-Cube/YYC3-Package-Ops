@@ -90,6 +90,15 @@ status: 已交付
 - **安全**：4 批定性（真问题仅 2 类全修：CLI 路径穿越×2 实修 + zod GHSA 清零；误报/假值消音 ~140 处归档）· 破损旧版 deprecate ×4（ui 2.1.0/shell 1.1.0/PAF 1.1.2/yyc3-cli 2.0.0）
 - **剩余队列**：已全量收纳至「🎯 后续任务规划（2026-11-29 拟定）」节（下方）
 
+### 📊 2026-12-05 续推登记（S3 素材管线收官 + main 基座修复 + ECS docs 收官）
+
+- **CL main 红检三处修复（PR#96 已合并）**：① medical tsup DTS TS2322（HeadersInit 数组 spread 带 length/Headers 实例 spread 丢头 → normalizeHeaders 三形态规范化，类型+行为双修）② SeasonalThemes 时间敏感测试（defaultAutoDetect 按真实月份覆盖 defaultSeason，12 月起稳定失败 → 被测用例关自动检测 + it.each 四季 setSystemTime 锁推断分支，admin 447 用例含新增 4 例全绿）③ audit --prod 清零（cross-spawn<7.1.1 drei 传递链 1C+2H + ws<8.23.0 openai 传递链 1H → pnpm overrides 钉版）；实测 build 全量绿 + 172 文件/2765 用例全绿 + audit 零漏洞
+- **CL branch protection contexts 失配修复（基建级）**：required contexts 仍是旧 job id `build`/`audit-prod`，CI job 改名「Build (turbo 全量)/Audit (生产链零漏洞)」后 context 永不上报 → 全仓 PR 永久 BLOCKED（#78-#82 Dependabot auto-merge fail 的根因）；已 PUT 对齐现名，strict 维持
+- **S3 素材管线六批全部合并收官（#90→#95）+ 合流发布（PR#97）**：ui 三批 12 novel primitives（batch1 五件 ConfirmDialog/SearchBox/BottomNav/VirtualList/ThemeSwitcher + batch2 四件 AsyncErrorBoundary/DataTable/LayoutHeader/StatCard + batch3 两模板 DashboardTemplate/AuthTemplate，dedup-gated：form-field 符号对撞拦截实证）· lib 三批（#93 管理域三服务+mock-db 41 用例从零写真 · #94 zod 六 schema+AI 客服/动态定价 · #95 AI 域基础件五件 CRDT/CacheManager/crypto-vault/BroadcastChannel/cross-tab-sync，istanbul 新件 99.15S/94B 近满格）→ **@yyc3/ui 2.2.0 + @yyc3/lib 0.5.0 发布**（changeset version 消费；cross-spawn override 上界修正 <8 落 7.1.2）
+- **ECS docs/ 子路径收官**：根页/决策矩阵/六域明细 md+html/模型训练域/STATUS 全 200 实测（/docs/ 目录列表 403=autoindex 关闭更安全）；公网卫生清理：AppleDouble `._*`×N + .DS_Store + 标规文档目录 .mimosa 会话残留（备份至 ECS /root/yyc3-package-cleanup-backup-20261205 后删除）
+- **T5 DeepStack core 3 处 Mimosa 定性（PR#48 在途）**：i18n 文案 ×2（en-US/zh-CN UI 标签字符串——误报归档不改码，Hub#10 同谱系）+ validators 假 key（isValidApiKey 用例 sk-/api- 字面量 ×3 → 运行时派生消音，38/38 语义不变）
+- **U3 DeepStack 线已绿**：main 最新 CI success（gates/lighthouse 此前红已由后续提交修复——U3 该仓部分完成；DataNexus test-gate 存量红修复进行中：18 用例对齐 + 覆盖率棘轮 59/42/60/41 落位）
+
 ---
 
 ### 🎯 后续任务规划（2026-11-29 拟定 · 全量未执行项收纳 · 移动端可视）
@@ -104,7 +113,7 @@ status: 已交付
 | **T2** | **冲门双线**：medical batch5（长尾+豁免评审→棘轮 75→80→85）∥ admin batch3+（B 缺口收口→22 弱区→85） | 2 Agent 并行，棘轮只升不降 | 无 |
 | **T3** | ~~DeepStack 三包分支缺口~~ ✅ **已完成**（core 85.93B/store 89.39B/ui 89.03B 四项全过门）+ **四件套 0.2.0 实发** + ide 0.2.1 peer 修复 | — | — |
 | **T4** | **education batch3**：弱区清单直攻（SR 深桩/PerformanceMonitor/professional-advanced-exam 定向答案）→ 冲 85 | 1 Agent | T2 完成后 CL 仓接棒 |
-| **T5** | **DeepStack core 3 处 Mimosa 定性**：i18n 文案 ×2（误报谱系归档）+ validators 假 key（派生常量消音） | 1 小时 | 无 |
+| **T5** | ~~DeepStack core 3 处 Mimosa 定性~~ 🔄 **PR#48 在途**（i18n 文案 ×2 误报归档 + validators 假 key ×3 派生消音 38/38 绿，DeepStack-Matrix 仓） | 等 CI 合并 | 无 |
 
 #### U 组·中优先（评审/裁决/专项）
 
@@ -112,7 +121,7 @@ status: 已交付
 |---|---|---|---|
 | **U1** | ~~CL#49 breaking 更名裁决~~：PR 主张 ui→ui-enterprise（A2 双线分工）与既成事实冲突（2.1.3 已发布+锚定+全家族消费）——评审报告已归档（plans/cl49-ui-rename-verdict-review-20261128.md），建议关闭 PR + FP 线用 @yyc3/ui-family 分化名 | ✅ **已拍板执行**（2026-11-30，用户授权基于本明细执行最佳决策）：采纳评审报告选项 a——Component-Library PR#49 已关闭（分支 refactor/ui-enterprise-rename 保留）；@yyc3/ui 维持本仓 shadcn 线不改名；FP 3.0.0-alpha 线以 @yyc3/ui-family 分化名发布（锚定 canary 3.0.0-alpha.4） | — |
 | **U2** | **Dependabot 跳过项人工处置**：DeepStack#8（vite 降级事故级作废）/ DataNexus#4（major 混入留人工）/ AI-Call#27/#28（lockfile overrides 兼容需人工补）/ LP#48/#49（旧周期产物作废） | 逐项裁决/人工 lockfile 补 | 无 |
-| **U3** | **三仓 main 红检修复**（Dependabot auto-merge 生效前提）：DeepStack gates/lighthouse / DataNexus test-gate / Dev audit+lighthouse | 1 Agent 逐仓 | 无 |
+| **U3** | **三仓 main 红检修复**（Dependabot auto-merge 生效前提）：DeepStack gates/lighthouse / DataNexus test-gate / Dev audit+lighthouse | 🔄 2026-12-05 进度：DeepStack 已绿（main CI success）；DataNexus 修复中（18 用例对齐 + 覆盖率棘轮）；Dev 待修 | 无 |
 | **U4** | **apps 告警专项**：Dependabot 快照 2090 告警（**30 critical** 为最大仓）——分批消偿（T1 auto-merge 已减增量） | 分批 Agent | 无 |
 | **U5** | **ui barrel 拆分**（Make 线交接第三约束：RSC 消费须 use client，RHF 7.92 react-server 条件）——barrel 拆分治理 | 专项 | Make 线协同 |
 | **U6** | **ide peer 遗留**：@xterm/xterm ^6 vs addon peer ^5（0.1.0 即存在）——addon 升 peer-free 新线或 peer 宽容声明 | 小专项 | 无 |
@@ -13921,7 +13930,7 @@ scripts/diagnostics/setup-diagnostics.sh
 |---|---|---|---|---|---|---|
 | . | yyc3-component-library | 1.0.0 | 是 | 工作区根 | 0/25（TS） | 【未发布·私有】 |
 | packages/music | @yyc3/music | 1.0.1 | 否 | 成员 | 49/4（Next.js, React, TS） | 【未发布】 |
-| packages/ui | @yyc3/ui | 2.1.1 | 否 | 成员 | 46/6（Next.js, TS） | 【已发布】 |
+| packages/ui | @yyc3/ui | 2.2.0 | 否 | 成员 | 46/6（Next.js, TS） | 【已发布】（2026-12-05 S3 发布 2.2.0：11 原语+2 模板，CL PR#90-#92/#97） |
 | packages/design | @yyc3/design | 1.0.1 | 否 | 成员 | 10/4（Next.js, React, TS） | 【未发布】 |
 | packages/city | @yyc3/city | 1.0.1 | 否 | 成员 | 7/5（Next.js, React, TS） | 【未发布】 |
 | packages/financial | @yyc3/financial | 1.0.1 | 否 | 成员 | 8/4（React, TS） | 【未发布】 |
@@ -13935,7 +13944,7 @@ scripts/diagnostics/setup-diagnostics.sh
 | packages/icons | @yyc3/icons | 0.2.0 | 否 | 成员 | 0/2（TS） | 【未发布】 |
 | packages/cloud | @yyc3/cloud | 1.0.1 | 否 | 成员 | 9/4（Next.js, React, TS） | 【未发布】 |
 | packages/medical | @yyc3/medical | 1.0.1 | 否 | 成员 | 15/6（Next.js, React, TS） | 【未发布】 |
-| packages/lib | @yyc3/lib | 0.3.0 | 否 | 成员 | 2/5（React, TS） | 【未发布】 |
+| packages/lib | @yyc3/lib | 0.5.0 | 否 | 成员 | 2/5（React, TS） | 【已发布】（2026-12-05 S3 发布 0.5.0：三批 30 件 services+validations+infra，CL PR#93-#95/#97） |
 | packages/effects | @yyc3/effects | 1.0.1 | 否 | 成员 | 5/4（TS） | 【已发布】 |
 | apps/storybook | storybook | 1.0.0 | 是 | 成员 | 14/11（Next.js, React, TS, Vite） | 【未发布·私有】 |
 | apps/playground | playground | 1.0.0 | 是 | 成员 | 12/5（Next.js, React, TS, Vite） | 【未发布·私有】 |
