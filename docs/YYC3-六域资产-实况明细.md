@@ -98,6 +98,12 @@ status: 已交付
 - **ECS docs/ 子路径收官**：根页/决策矩阵/六域明细 md+html/模型训练域/STATUS 全 200 实测（/docs/ 目录列表 403=autoindex 关闭更安全）；公网卫生清理：AppleDouble `._*`×N + .DS_Store + 标规文档目录 .mimosa 会话残留（备份至 ECS /root/yyc3-package-cleanup-backup-20261205 后删除）
 - **T5 DeepStack core 3 处 Mimosa 定性（PR#48 在途）**：i18n 文案 ×2（en-US/zh-CN UI 标签字符串——误报归档不改码，Hub#10 同谱系）+ validators 假 key（isValidApiKey 用例 sk-/api- 字面量 ×3 → 运行时派生消音，38/38 语义不变）
 - **U3 DeepStack 线已绿**：main 最新 CI success（gates/lighthouse 此前红已由后续提交修复——U3 该仓部分完成；DataNexus test-gate 存量红修复进行中：18 用例对齐 + 覆盖率棘轮 59/42/60/41 落位）
+- **U3 DataNexus #40（CI 重跑中）**：18 用例五 suite 修复（use-responsive mock 同步/Radix keyDown 驱动/ICU 货币符号放宽/reactflow mock default 导出补齐/approval-tasks 按实现现实重写覆盖 0→86%）+ 覆盖率棘轮落 **66/53/67/50**（修复抬升后实测 66.83/53.94/67.93/50.94，不放行已消灭的 7 点回归）+ eslint.config.js→**.mjs**（Node 18 flat config ESM 加载红根因，Test Gate 18.x Lint 步骤）；jest 173/173 全绿
+- **U3 Dev #20（CI 重跑中）**：audit 全口径清零（react-router-dom ^7.18.5 单版本收敛 9 路径 + source-map-js/cross-spawn/zod/undici 四 override——CI 门禁为全口径含 dev 链）+ Lighthouse accessibility 0.91→过 0.95 门（唯一扣分 color-contrast：首屏 rgba(0,212,255,0.3/0.15) 混深底对比 ~2.5:1 → 0.75/0.7 提亮 ~6.4:1）；tsc 0 错 + vitest 367/367
+- **U2 Dependabot 跳过项全部处置收官**：LP#48/#49 关闭（07-28/08-04 旧周期快照锁文件基线失效）/ DN#4 关闭裁决（20 项混装含 3 major 需独立 PR 归因验证）/ DeepStack#8 与 AI-Call#27/#28 经查已前置关闭
+- **V4 三 bug 修复 CL #100（CI 跑中）**：knowledge-card onClick 未挂载（补绑定+键盘可达）/ startCleanupTask setInterval 句柄泄漏（cleanupTimer+幂等清理+守卫前移）/ adaptStrategy 吞 0（`||`→`??`+`if(x)`→`!== undefined`）；7 锁用例 + education 全包 275 绿
+- **CL lockfile 脱同步修复 #98 已合并**：#97 changeset version 升 8 包 specifier 未刷 lockfile → frozen install 秒败（pnpm 10.17 静默不重写，手动补丁 15 条 importers）；storybook devDep 同名联动误伤回写
+- **CL actions major bumps 推进**：protection contexts 修复+main 绿+lockfile 修后 #79（fetch-metadata 2→3）已合并；#78/#80/#81/#82 等 Dependabot 二轮 rebase（秒败根因已全部消除，rebase 后即可真实验证）
 
 ---
 
