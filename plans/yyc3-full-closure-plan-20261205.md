@@ -3,7 +3,7 @@ file: yyc3-full-closure-plan-20261205.md
 title: YYC3-六域资产-全量闭环工作清单（2026-12-05）
 description: 以《YYC3-六域资产-实况明细.md》为唯一工作清单的全量未闭合项盘点——逐域逐项（含私人包与未发布）登记闭环动作/工作量/批次，附废止线登记与用户裁决项；会话核心唯一方向「统一完全闭环」的起点台账
 author: YYC³ Team <admin@0379.email>
-version: v1.0.0
+version: v1.1.0
 created: 2026-12-05
 updated: 2026-12-05
 status: active
@@ -80,7 +80,7 @@ complexity: intermediate
 
 | # | 项 | 现状（证据） | 闭环动作 | 工作量 | 依赖与批次 |
 |---|---|---|---|---|---|
-| P1 | @yyc3/web-ui | 过门未发：铁律八线达标含 web-ui（96.71B/100L，L87）；npm E404（12-05 实测）；L85「web-ui 达标待发」 | **发布**（changeset 首发 1.1.0） | S | 无依赖；批次① |
+| P1 | @yyc3/web-ui | 过门未发：铁律八线达标含 web-ui（96.71B/100L，L87）；npm E404（12-05 实测）；L85「web-ui 达标待发」 ✅**发布终态（2026-12-05 批次①）**：**@yyc3/web-ui@1.2.0 首发上线**——npm E404 全版本空位首发（changeset 隔离消费 minor 1.1.1→1.2.0，12 存量原样）；四关实跑全绿（tsc 0 错/tsup CJS 24.15KB·ESM 21.40KB·DTS 3.93KB/38 用例绿/istanbul **98.68S/96.71B/98F/100L 四项>85**）；repository 元数据补齐；CL PR#105 合并 + npm publish --access public + registry 传播在线确认（latest=1.2.0）；CI 占队按 PR#103 先例以本地四门等价实证合并（全仓 212 文件 3248 用例绿+audit 0 漏洞+gitleaks 零泄漏）；锚定/基线表/STATUS 三件套已回写（发布） | S | 无依赖；批次① |
 | P2 | @yyc3/education | PR#101 已合并：87.44S/**80.76B**/**83.30F**/88.76L，棘轮 86/79/82/87——B 差 4.24pp、F 差 1.7pp 未达 85 | 修复→**发布**（batch4 弱区直攻：SR 深桩/PerformanceMonitor 余件） | M | 无；批次②（白盒专项动线已废止，本项属**自身发布门**冲刺，保留） |
 | P3 | @yyc3/admin | 77.49S/72.15B/70.96F（L104，B/F 差 13-14pp）+ U7：19 文件 `@/components` 短别名自引用打包隐患（L135） | 修复（batch3+U7 同批）→**发布** | L | U7 同批；批次② |
 | P4 | @yyc3/ai | 447 测试绿但 istanbul summary 被 5 处 `figma:asset/*` 断链 import 阻断（uncovered-file transform 崩，L104）；1397 src/19 测试结构性缺口 | 修复（断链 5 文件）→测量→再规划补测→**发布或定版** | M（修复）+L（补测） | 批次②启动修复；补测量后按缺口裁决批次③ |
@@ -293,7 +293,26 @@ complexity: intermediate
 
 ---
 
-## 六、闭环判定口径（执行验收用）
+## 六、D1-D10 裁决定案（2026-12-05 全按推荐）
+
+> 用户 2026-12-05 拍板：**十项裁决全按推荐选项定案**，本节为终态登记。对应行标注落位：主源《六域资产-实况明细.md》v1.3.2 行尾 ✅ 追加（映射清单 ledger/yyc3-private-final-annotation-map-20261205.md，350 行批量 + 4 行修正）；需动仓文件的 D2/D8 经 CL 仓独立小分支+PR 执行。
+
+| # | 裁决项 | 定案（终态） | 执行落位 |
+|---|---|---|---|
+| D1 | V3 规范副本清理（Hub/Admin/DataNexus docs/ 违规残留） | **保留登记**（不删除；残留维持原状登记，SSOT 指针化另档不强制） | 主源 V3 行 ✅D1 标注 |
+| D2 | changeset 碰撞根治（apps/storybook·admin 包名改名） | **config ignore 定案**（改名根治撤单；ignore 为过渡终态+发版前人工核对惯例。playground/storybook 已随 ui 2.2.1 落地，**admin 本批补齐**） | CL `.changeset/config.json` ignore 补 admin——**CL PR#106 已合并** + 主源 L104/L105 ✅D2 标注 |
+| D3 | @yyc3/my-mgmt 终态 | **私有定版**（admin-shared 子包库化路线撤单备档） | 主源 my-mgmt 行 ✅D3 标注 |
+| D4 | @yyc3/qats 终态 | **私有定版**（应用不库化） | 主源 qats 行 ✅D4 标注 |
+| D5 | financial/design/cloud 三包路线 | **私有定版豁免**（覆盖率铁律 85 对发布物无差别适用，铁律不因豁免松动；XL 全量渲染测试冲刺列批次③可选路径，非终态阻塞） | 主源 design/financial/cloud 三行 ✅D5 标注 |
+| D6 | SKL 83 技能上架方式 | **登记「无集市不适用」终态收口**（建 hub 集市撤单，未来需要时另立档） | 主源 83 行逐行 ✅D6 标注 |
+| D7 | ui-family 分支 refactor/ui-enterprise-rename | **保留归档**（分支不删；锚定 canary 3.0.0-alpha.4 行保留） | 主源 U1 行 ✅D7 标注 + VERSION_ANCHOR.yaml canary 行保留 |
+| D8 | @yyc3/business 空壳包 | **DEPRECATED 归档**（目录保留不删除） | CL `packages/business/DEPRECATED.md` + package.json private:true（防 pending changeset 消费误发）——**CL PR#107 已合并** + 主源 business 1.0.1 行 ✅D8 标注 |
+| D9 | A-101 yyc3-Edge/fn/finance 12 骨架包 | **留矿**（废弃归档不执行、亦不删除） | `ledger/yyc3-pkg-mining-registry-20261205.md`（矿源位置+12 件清单）+ 主源 12 行 ✅D9 标注 |
+| D10 | plugin 六包未完成功能 | **登记已知限制**（菜单/页面脱节 + hub 命令空占位；下次发版随批补 metadata，另档排期不设） | 主源 plugin 六件 12 行 ✅D10 标注 |
+
+---
+
+## 七、闭环判定口径（执行验收用）
 
 1. **发布**=npm registry 在线 + 四关全绿（tsc 0 错/tsup exit 0/测试全绿/istanbul 三项≥85）+ VERSION_ANCHOR.yaml 回写 + 台账快照刷新。
 2. **私有定版**=package.json private:true 确认（或应用/脚本/外部谱系定性）+ 台账 status 列回写 `private-final`，锚定表移出 stable（先例：9 未发布包移出 stable，L34）。
@@ -309,6 +328,7 @@ complexity: intermediate
 | 版本 | 日期 | 变更 |
 |---|---|---|
 | v1.0.0 | 2026-12-05 | 初版：全量未闭合项盘点（70 工作项 = 55 资产项 + 15 叙事项）、四批编排、废止线 Z1-Z7、裁决项 D1-D10 |
+| v1.1.0 | 2026-12-05 | 批次①执行：新增 §六 D1-D10 裁决定案（全按推荐）·原 §六 闭环判定口径顺延 §七；主源明细 v1.3.2 批量标注 350 行（D1-D10 对应行 + 私有定版/废弃归档终态，映射清单入 ledger）；D9 留矿登记入 ledger/yyc3-pkg-mining-registry-20261205.md；D2（CL config ignore 补 admin）/D8（CL packages/business DEPRECATED.md）经 CL 独立 PR 执行 |
 
 ---
 
