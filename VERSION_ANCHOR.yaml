@@ -69,6 +69,7 @@ stable:
   "@yyc3-deepstack/ide": "0.2.1"        # 真值源：同仓 packages/ide（istanbul 90.83S/86.82B/89.32F/91.47L 四项 thresholds 全过 85%）——@yyc3/ide 名字已让渡（A 归档裁决）；0.2.1=xterm addon peer 冲突修复（fit ^0.11/web-links ^0.12 peer-free 新线，严格模式安装 0 漏洞实证）
   "@yyc3/lib": "0.5.0"                  # 真值源：personal/YYC3-Component-Library（2026-12-05 发布 0.5.0：**S3 三批 30 件 services+validations+infra**（管理域支付/通知/数据分析三服务+mock-db #93 · zod 校验层六 schema+AI 客服/动态定价两件 #94 · AI 域基础件 CRDT/缓存/crypto-vault/BroadcastChannel/跨标签页同步五件 #95；zod ^4.6.6 单实例；POSITIONING v1.2.0）；CL PR#93/#94/#95 合并 + PR#97 合流发布；发布门 lib 35 文件 671 用例全绿 + turbo build exit 0）
   "@yyc3/medical": "1.1.0"              # 真值源：personal/YYC3-Component-Library（**2026-12-05 首发 1.1.0：六业务包发布门第一单**——batch9 冲刺十用例 B 84.51→85.05，istanbul 全口径 **90S/85.05B/85.7F/90.35L 三项≥85 过门**；四关全绿：tsc 0 错（tsconfig.typecheck.json 收口 ui tarball 类型面缺陷）/tsup CJS·ESM·DTS exit 0/58 测试文件全绿（batch9-gates-22 十用例）/coverage 过门；118 组件 53+82 两批全量导出；license/repository/author 元数据补齐；CL PR#102 合并 + npm publish --access public 首发登记；发布后 minimum-release-age=1440 冷却期注意）
+  "@yyc3/web-ui": "1.2.0"               # 真值源：personal/YYC3-Component-Library（**2026-12-05 首发 1.2.0：六业务包第二单·批次①速赢线收官**——npm E404 全版本空位首发，包内容=Phase 5a/5b 内容全量（1.1.0）+dep 联动（1.1.1）零代码变更；发布门四关实跑全绿：tsc 0 错/tsup CJS 24.15KB·ESM 21.40KB·DTS 3.93KB exit 0/2 文件 38 用例全绿/istanbul 全口径 **98.68S/96.71B/98F/100L 四项>85**；changeset 隔离消费 minor 1.1.1→1.2.0（12 存量 changeset 原样移回零净变更）+repository 元数据补齐；包面=YYC3Provider（HubLike 注入解耦版）+五 hooks+五组件 10 出口；CL PR#105 合并 + npm publish --access public（registry 传播在线确认 dist-tag latest=1.2.0；CI 占队=apps U4 串行占 org 级单 runner，按 PR#103 先例以本地四门等价实证合并：全仓 212 文件 3248 用例绿+audit --prod 0 漏洞+gitleaks 提交段零泄漏）；发布后 minimum-release-age=1440 冷却期注意）
 
   # ============================================================
   # ⚠️ 未发布包（2026-11-26 npm 复核移出 stable；2026-11-27 盘点校准——plans/9-unpublished-packages-inventory-20261127.md）
@@ -97,13 +98,15 @@ stable:
   #    medical 已迁出本清单（2026-12-05 首发 1.1.0 入 stable——六业务包发布门第一单；
   #    其余五业务包 85 门未达如实不发：admin 77.49S/72.15B/70.96F · financial 8.96S/7.61B/8.37F ·
   #    design 2.33S/1.15B/1.18F · cloud 2.61S/0.26B/0.91F · ai 覆盖跑批被 figma:asset 断链阻断（447 测试绿，1397 src/19 测试结构性缺口））
+  #    web-ui 已迁出本清单（2026-12-05 批次①首发 1.2.0 入 stable——六业务包第二单·速赢线收官；
+  #    financial/design/cloud 经 D5 定案私有定版豁免不再走发布线（2026-12-05 全按推荐），business 经 D8 定案 DEPRECATED 归档）
   # ============================================================
 
 canary:
   # ============================================================
   # 场景扩展包（分化命名后的新包，预览版）
   # ============================================================
-  "@yyc3/ui-family": "3.0.0-alpha.4"    # 从 org 版业务组件分化，AI 家族专用 UI
+  "@yyc3/ui-family": "3.0.0-alpha.4"    # 从 org 版业务组件分化，AI 家族专用 UI（2026-12-05 D7 定案：FP 线废止登记——CL 分支 refactor/ui-enterprise-rename 保留归档不删除，canary 行保留仅作历史锚定，不再推进发布；plans/yyc3-full-closure-plan-20261205.md §六）
   "@yyc3/ui-animation": "0.4.2"         # 从 Animation-Robot 私有版分化，动画 UI
 
   # ============================================================
