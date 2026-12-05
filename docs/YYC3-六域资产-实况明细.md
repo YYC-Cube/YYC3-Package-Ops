@@ -11745,35 +11745,35 @@ packages/yyc3-cli/package.json
 
 | 包目录 | 包名 | 版本 | private | workspace | 依赖/开发 | 发布状态 |
 |---|---|---|---|---|---|---|
-| . | @yyc3/catering-platform | 1.0.0 | 否 | 工作区根 | 31/37（Express, openai, TS） | 【未发布】 |
-| types | @yyc3/types | 1.0.0 | 否 | 成员 | 0/0（—） | 【未发布】 |
-| agentic-core | @yyc3/agentic-core | 1.0.0 | 否 | 成员 | 9/9（openai, TS） | 【未发布】 |
-| backend/api-gateway | yyc3-api-gateway | 1.0.0 | 否 | 成员 | 13/15（Express, TS） | 【未发布】 |
-| backend/shared | @yyc3/shared-types | 1.0.0 | 否 | 成员 | 1/2（Express, TS） | 【未发布】 |
-| backend/common | @yyc3/common | 1.0.0 | 否 | 成员 | 6/3（Express, TS） | 【未发布】 |
-| backend/monitoring | @yyc3/monitoring | 1.0.0 | 否 | 成员 | 2/9（Express, TS） | 【未发布】 |
-| backend/gateway | @yyc3/api-gateway | 1.0.0 | 否 | 成员 | 30/15（Express, TS） | 【未发布】 |
-| packages/ui-system | @yyc3/ui-system | 1.0.0 | 否 | 成员 | 0/0（—） | 【未发布】 |
-| frontend/apps/customer-app | @yyc3/customer-app | 1.0.0 | 否 | 成员 | 15/22（TS, Vite, Vue） | 【未发布】 |
-| frontend/apps/staff-app | @yyc3/staff-app | 1.0.0 | 否 | 成员 | 14/15（TS, Vite, Vue） | 【未发布】 |
-| frontend/apps/admin-dashboard | @yyc3/admin-dashboard | 1.0.0 | 否 | 成员 | 25/32（TS, Vite, Vue） | 【未发布】 |
-| backend/libs/key-management | @yyc3/key-management | 1.0.0 | 否 | 成员 | 1/11（TS） | 【未发布】 |
-| backend/services/redis-cache | @yyc3/redis-cache | 1.0.0 | 否 | 成员 | 3/9（TS） | 【未发布】 |
-| backend/services/delivery-service | yyc3-delivery-service | 1.0.0 | 否 | 成员 | 13/17（Express, TS） | 【未发布】 |
-| backend/services/api-service | yyc3-catering-api-service | 1.0.0 | 否 | 成员 | 7/10（TS） | 【未发布】 |
-| backend/services/notification-service | yyc3-notification-service | 1.0.0 | 否 | 成员 | 12/17（Express, TS） | 【未发布】 |
-| backend/services/api-gateway | api-gateway | 1.0.0 | 否 | 成员 | 13/16（Express, TS） | 【未发布】 |
+| . | @yyc3/catering-platform | 1.0.0 | 否 | 工作区根 | 31/37（Express, openai, TS） | 【未发布】 | ✅私有定版（P33 批量·业务微服务无 npm 发布意图）(2026-12-05)
+| types | @yyc3/types | 1.0.0 | 否 | 成员 | 0/0（—） | 【未发布】 | ✅私有定版（P33 批量·业务微服务无 npm 发布意图）(2026-12-05)
+| agentic-core | @yyc3/agentic-core | 1.0.0 | 否 | 成员 | 9/9（openai, TS） | 【未发布】 | ✅私有定版（P33 批量·业务微服务无 npm 发布意图）(2026-12-05)
+| backend/api-gateway | yyc3-api-gateway | 1.0.0 | 否 | 成员 | 13/15（Express, TS） | 【未发布】 | ✅私有定版（P33 批量·业务微服务无 npm 发布意图）(2026-12-05)
+| backend/shared | @yyc3/shared-types | 1.0.0 | 否 | 成员 | 1/2（Express, TS） | 【未发布】 | ✅私有定版（P33 批量·业务微服务无 npm 发布意图）(2026-12-05)
+| backend/common | @yyc3/common | 1.0.0 | 否 | 成员 | 6/3（Express, TS） | 【未发布】 | ✅私有定版（P33 批量·业务微服务无 npm 发布意图）(2026-12-05)
+| backend/monitoring | @yyc3/monitoring | 1.0.0 | 否 | 成员 | 2/9（Express, TS） | 【未发布】 | ✅私有定版（P33 批量·业务微服务无 npm 发布意图）(2026-12-05)
+| backend/gateway | @yyc3/api-gateway | 1.0.0 | 否 | 成员 | 30/15（Express, TS） | 【未发布】 | ✅私有定版（P33 批量·业务微服务无 npm 发布意图）(2026-12-05)
+| packages/ui-system | @yyc3/ui-system | 1.0.0 | 否 | 成员 | 0/0（—） | 【未发布】 | ✅私有定版（P33 批量·业务微服务无 npm 发布意图）(2026-12-05)
+| frontend/apps/customer-app | @yyc3/customer-app | 1.0.0 | 否 | 成员 | 15/22（TS, Vite, Vue） | 【未发布】 | ✅私有定版（P33 批量·业务微服务无 npm 发布意图）(2026-12-05)
+| frontend/apps/staff-app | @yyc3/staff-app | 1.0.0 | 否 | 成员 | 14/15（TS, Vite, Vue） | 【未发布】 | ✅私有定版（P33 批量·业务微服务无 npm 发布意图）(2026-12-05)
+| frontend/apps/admin-dashboard | @yyc3/admin-dashboard | 1.0.0 | 否 | 成员 | 25/32（TS, Vite, Vue） | 【未发布】 | ✅私有定版（P33 批量·业务微服务无 npm 发布意图）(2026-12-05)
+| backend/libs/key-management | @yyc3/key-management | 1.0.0 | 否 | 成员 | 1/11（TS） | 【未发布】 | ✅私有定版（P33 批量·业务微服务无 npm 发布意图）(2026-12-05)
+| backend/services/redis-cache | @yyc3/redis-cache | 1.0.0 | 否 | 成员 | 3/9（TS） | 【未发布】 | ✅私有定版（P33 批量·业务微服务无 npm 发布意图）(2026-12-05)
+| backend/services/delivery-service | yyc3-delivery-service | 1.0.0 | 否 | 成员 | 13/17（Express, TS） | 【未发布】 | ✅私有定版（P33 批量·业务微服务无 npm 发布意图）(2026-12-05)
+| backend/services/api-service | yyc3-catering-api-service | 1.0.0 | 否 | 成员 | 7/10（TS） | 【未发布】 | ✅私有定版（P33 批量·业务微服务无 npm 发布意图）(2026-12-05)
+| backend/services/notification-service | yyc3-notification-service | 1.0.0 | 否 | 成员 | 12/17（Express, TS） | 【未发布】 | ✅私有定版（P33 批量·业务微服务无 npm 发布意图）(2026-12-05)
+| backend/services/api-gateway | api-gateway | 1.0.0 | 否 | 成员 | 13/16（Express, TS） | 【未发布】 | ✅私有定版（P33 批量·业务微服务无 npm 发布意图）(2026-12-05)
 | backend/services/menu-service | yyc3-service-menu | 1.0.0 | 是 | 成员 | 15/23（Express, TS） | 【未发布·私有】 | ✅私有定版(2026-12-05)
-| backend/services/payment-service | yyc3-service-payment | 1.0.0 | 否 | 成员 | 8/13（Express, TS） | 【未发布】 |
-| backend/services/chain-operation | @yyc3/chain-operation-service | 1.0.0 | 否 | 成员 | 16/14（Express, TS） | 【未发布】 |
-| backend/services/smart-ops-service | smart-ops-service | 1.0.0 | 否 | 成员 | 7/12（Express, TS） | 【未发布】 |
-| backend/services/food-safety | @yyc3/food-safety-service | 1.0.0 | 否 | 成员 | 20/15（Express, TS） | 【未发布】 |
-| backend/services/smart-kitchen | @yyc3/smart-kitchen-service | 1.0.0 | 否 | 成员 | 24/21（Express, TS） | 【未发布】 |
-| backend/services/order-service | yyc3-service-order | 1.0.0 | 否 | 成员 | 15/18（Express, TS） | 【未发布】 |
-| backend/services/analytics-service | yyc3-analytics-service | 1.0.0 | 否 | 成员 | 19/16（Express, TS） | 【未发布】 |
-| backend/services/service-registry | @yyc3/service-registry | 1.0.0 | 否 | 成员 | 2/9（TS） | 【未发布】 |
-| backend/services/ai-assistant | yyc3-catering-ai-assistant | 1.0.0 | 否 | 成员 | 7/12（Express, TS） | 【未发布】 |
-| backend/services/user-service | yyc3-user-service | 1.0.0 | 否 | 成员 | 19/20（Express, TS） | 【未发布】 |
+| backend/services/payment-service | yyc3-service-payment | 1.0.0 | 否 | 成员 | 8/13（Express, TS） | 【未发布】 | ✅私有定版（P33 批量·业务微服务无 npm 发布意图）(2026-12-05)
+| backend/services/chain-operation | @yyc3/chain-operation-service | 1.0.0 | 否 | 成员 | 16/14（Express, TS） | 【未发布】 | ✅私有定版（P33 批量·业务微服务无 npm 发布意图）(2026-12-05)
+| backend/services/smart-ops-service | smart-ops-service | 1.0.0 | 否 | 成员 | 7/12（Express, TS） | 【未发布】 | ✅私有定版（P33 批量·业务微服务无 npm 发布意图）(2026-12-05)
+| backend/services/food-safety | @yyc3/food-safety-service | 1.0.0 | 否 | 成员 | 20/15（Express, TS） | 【未发布】 | ✅私有定版（P33 批量·业务微服务无 npm 发布意图）(2026-12-05)
+| backend/services/smart-kitchen | @yyc3/smart-kitchen-service | 1.0.0 | 否 | 成员 | 24/21（Express, TS） | 【未发布】 | ✅私有定版（P33 批量·业务微服务无 npm 发布意图）(2026-12-05)
+| backend/services/order-service | yyc3-service-order | 1.0.0 | 否 | 成员 | 15/18（Express, TS） | 【未发布】 | ✅私有定版（P33 批量·业务微服务无 npm 发布意图）(2026-12-05)
+| backend/services/analytics-service | yyc3-analytics-service | 1.0.0 | 否 | 成员 | 19/16（Express, TS） | 【未发布】 | ✅私有定版（P33 批量·业务微服务无 npm 发布意图）(2026-12-05)
+| backend/services/service-registry | @yyc3/service-registry | 1.0.0 | 否 | 成员 | 2/9（TS） | 【未发布】 | ✅私有定版（P33 批量·业务微服务无 npm 发布意图）(2026-12-05)
+| backend/services/ai-assistant | yyc3-catering-ai-assistant | 1.0.0 | 否 | 成员 | 7/12（Express, TS） | 【未发布】 | ✅私有定版（P33 批量·业务微服务无 npm 发布意图）(2026-12-05)
+| backend/services/user-service | yyc3-user-service | 1.0.0 | 否 | 成员 | 19/20（Express, TS） | 【未发布】 | ✅私有定版（P33 批量·业务微服务无 npm 发布意图）(2026-12-05)
 
 **文件树 · types**（@yyc3/types，已跟踪 30 个文件）
 
@@ -24122,7 +24122,7 @@ lib/yyc3/mcp/types.ts
 | 包目录 | 包名 | 版本 | private | workspace | 依赖/开发 | 发布状态 |
 |---|---|---|---|---|---|---|
 | . | yyc3-learning-platform | 1.0.0 | 是 | — | 61/43（Next.js, React, TS） | 【未发布·私有】 | ✅私有定版(2026-12-05)
-| examples | yyc3-examples | 1.0.0 | 否 | — | 6/2（TS） | 【未发布】 |
+| examples | yyc3-examples | 1.0.0 | 否 | — | 6/2（TS） | 【未发布】 | ✅私有定版（P32 services+examples）(2026-12-05)
 | packages/five-dimensional-management | @yyc3/five-dimensional-management | 1.0.0 | 否 | — | 10/17（Express, TS） | 【未发布】 |
 | packages/autonomous-engine | @yyc3/autonomous-engine | 1.0.0 | 否 | — | 4/9（TS） | 【未发布】 |
 | packages/tool-registry | @yyc3/tool-registry | 1.0.0 | 否 | — | 2/2（TS） | 【未发布】 |
@@ -24131,9 +24131,9 @@ lib/yyc3/mcp/types.ts
 | packages/learning-system | @yyc3/learning-system | 1.0.0 | 否 | — | 4/13（TS） | 【未发布】 |
 | packages/widget-ui | @yyc3/widget-ui | 1.0.0 | 否 | — | 7/3（React, TS） | 【未发布】 |
 | packages/model-adapter | @yyc3/model-adapter | 1.1.0 | 否 | — | 6/11（openai, TS） | 【已发布 2026-11-27：1.0.0 首发→当日 1.1.0 口径修正+LRU 修复版，istanbul 全口径 85.64%L/86.43%F】 |
-| services/api-gateway | yyc3-ai-gateway | 1.0.0 | 否 | — | 7/10（Express, TS） | 【未发布】 |
-| services/data-service | yyc3-data-service | 1.0.0 | 否 | — | 5/6（Express, TS） | 【未发布】 |
-| services/ai-engine | yyc3-ai-engine | 1.0.0 | 否 | — | 5/6（Express, TS） | 【未发布】 |
+| services/api-gateway | yyc3-ai-gateway | 1.0.0 | 否 | — | 7/10（Express, TS） | 【未发布】 | ✅私有定版（P32 services+examples）(2026-12-05)
+| services/data-service | yyc3-data-service | 1.0.0 | 否 | — | 5/6（Express, TS） | 【未发布】 | ✅私有定版（P32 services+examples）(2026-12-05)
+| services/ai-engine | yyc3-ai-engine | 1.0.0 | 否 | — | 5/6（Express, TS） | 【未发布】 | ✅私有定版（P32 services+examples）(2026-12-05)
 
 **文件树 · examples**（yyc3-examples，已跟踪 6 个文件）
 
