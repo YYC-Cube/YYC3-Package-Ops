@@ -6,8 +6,8 @@ author: YYC³ Team <admin@0379.email>
 scope: /Users/yanyu/YYC-Cube 本地 131 仓（排除 YYC3-AI-Family-Agents-HUB 工作区）
 domains: PKG npm组件包域 / APP 应用域 / SKL 技能包域 / HUB 枢纽资产域 / MCP MCP服务域 / PLG 插件生态域
 date: 2026-11-26
-updated: 2026-11-30
-version: v1.3.1
+updated: 2026-12-05
+version: v1.3.2
 status: stable
 tags: [package, ledger, six-domain, inventory, npm]
 category: general
@@ -101,8 +101,8 @@ status: 已交付
 - **U4 第一批 apps#9（CI 验证中）**：apps 仓告警已自 2090 消偿至 90 open（2C/36H/41M/11L）——本批 30 critical 三包（proxy-addr IP 伪造/tar 解压 DoS/shell-quote 换行注入）10-app overrides 全清（audit --prod critical 全零实测；告警面板待合入重扫）；两 job 曾被 runner 抢占取消（非代码失败）rerun 中
 - **U2 Dependabot 跳过项全部处置收官**：LP#48/#49 关闭（07-28/08-04 旧周期快照锁文件基线失效）/ DN#4 关闭裁决（20 项混装含 3 major 需独立 PR 归因验证）/ DeepStack#8 与 AI-Call#27/#28 经查已前置关闭
 - **V4 三 bug 修复 CL #100（CI 跑中）**：knowledge-card onClick 未挂载（补绑定+键盘可达）/ startCleanupTask setInterval 句柄泄漏（cleanupTimer+幂等清理+守卫前移）/ adaptStrategy 吞 0（`||`→`??`+`if(x)`→`!== undefined`）；7 锁用例 + education 全包 275 绿
-- ✅ **六业务包发布门核验 + medical 达标首发（2026-12-05，发布工程 Agent 会话）**：**@yyc3/medical@1.1.0 首发**（CL PR#102 合并 + `npm publish --access public`）——**batch9 冲刺过门**（medical-batch9-gates-22 十用例：ExperimentDesign 六标签/搜索四臂/增删/模板链 + MultiModal 单模态 results/状态机链 + CURB-65 五档全臂 + 鉴别诊断全链 + DiagnosisReview 修正迁移链 + AIAssistedAnnotation 回调臂 + ClinicalGuidelines doi 臂；**B 84.51→85.05**，istanbul 全口径 **90S/85.05B/85.7F/90.35L 三项≥85**）；四关全绿（tsc 0 错 + tsup CJS/ESM/DTS exit 0 + 58 测试文件全绿 + coverage 过门）；changeset 隔离手法（PR#97 先例）仅消费纯包 medical-t0t1——shadcn 暂缓组 5 文件（ui major 3.0.0 防线）+混合/未达标 6 文件原样保留零净变更；**五包缺口如实登记不发布**：admin 77.49S/72.15B/70.96F（B/F 差 13-14pp）· financial 8.96S/7.61B/8.37F · design 2.33S/1.15B/1.18F · cloud 2.61S/0.26B/0.91F（三包冒烟级 1 测试文件，批次量=全量渲染测试另档）· ai 447 测试绿但 istanbul summary 被 5 处 `figma:asset/*` 断链 import（uncovered-file transform 崩）阻断，1397 src/19 测试结构性缺口；附带登记：**@yyc3/ui@2.2.0 tarball src 缺 lib/ 类型面缺陷**（消费方 tsc 29 错——medical tsconfig.typecheck.json paths 收口工作面，ui 下次发版补 files）+ **changeset 同名碰撞误伤防除**（workspace 私有 app storybook 与 npm 库同名，version 时 devDep ^10.6.2 被误改写 ^1.0.2→簿记撤销；后续债 config.json ignore 两 app）；medical 元数据补齐（license/repository/author）
-- ✅ **@yyc3/ui@2.2.1 tarball 类型面根修发布（2026-12-05 同日，P1）**：files 补随 `lib/` + exports 两处死导出收敛（`./lib/utils` 指真身 · `./styles` 幽灵导出删除——tsup 从未产出 index.css）；**干净目录消费实测**（/tmp/ui-cleanroom 探针走 exports 真实解析）：2.2.0 复现 TS2307×3 → 2.2.1 **tsc 零错**，tarball 结构 152 src+6 dist+lib 实证；四关全绿（tsc 0 错/tsup exit 0/46 文件 454 用例/coverage 97.37S/94.13B/96.38F/97.93L 零源码改动无回退）；config.json ignore 两私有 app 落地（版本提升碰撞已阻断，依赖范围重写仍会复发——PR#103 再撤销 apps/storybook devDep 误改写，根治需改 app 包名另档）；CI 自-hosted runner 被 apps U4 CI（ci-apps 10-app 矩阵+巨型 node_modules cache tar ~1h）串行占队——Test job 负载型 flake（本地全仓 212 文件 3248 用例全绿反证），PR#103 必过门（Build/Audit）排队等 runner 空闲后合并；changeset 簿记联动 design/ai/city/music 1.0.2→1.0.3 + apps/admin（不发 npm）
+- ✅ **六业务包发布门核验 + medical 达标首发（2026-12-05，发布工程 Agent 会话）**：**@yyc3/medical@1.1.0 首发**（CL PR#102 合并 + `npm publish --access public`）——**batch9 冲刺过门**（medical-batch9-gates-22 十用例：ExperimentDesign 六标签/搜索四臂/增删/模板链 + MultiModal 单模态 results/状态机链 + CURB-65 五档全臂 + 鉴别诊断全链 + DiagnosisReview 修正迁移链 + AIAssistedAnnotation 回调臂 + ClinicalGuidelines doi 臂；**B 84.51→85.05**，istanbul 全口径 **90S/85.05B/85.7F/90.35L 三项≥85**）；四关全绿（tsc 0 错 + tsup CJS/ESM/DTS exit 0 + 58 测试文件全绿 + coverage 过门）；changeset 隔离手法（PR#97 先例）仅消费纯包 medical-t0t1——shadcn 暂缓组 5 文件（ui major 3.0.0 防线）+混合/未达标 6 文件原样保留零净变更；**五包缺口如实登记不发布**：admin 77.49S/72.15B/70.96F（B/F 差 13-14pp）· financial 8.96S/7.61B/8.37F · design 2.33S/1.15B/1.18F · cloud 2.61S/0.26B/0.91F（三包冒烟级 1 测试文件，批次量=全量渲染测试另档）· ai 447 测试绿但 istanbul summary 被 5 处 `figma:asset/*` 断链 import（uncovered-file transform 崩）阻断，1397 src/19 测试结构性缺口；附带登记：**@yyc3/ui@2.2.0 tarball src 缺 lib/ 类型面缺陷**（消费方 tsc 29 错——medical tsconfig.typecheck.json paths 收口工作面，ui 下次发版补 files）+ **changeset 同名碰撞误伤防除**（workspace 私有 app storybook 与 npm 库同名，version 时 devDep ^10.6.2 被误改写 ^1.0.2→簿记撤销；后续债 config.json ignore 两 app）；medical 元数据补齐（license/repository/author） ✅D2 定案：config ignore 过渡终态（admin ignore 本批补 PR，改名根治撤单）(2026-12-05)
+- ✅ **@yyc3/ui@2.2.1 tarball 类型面根修发布（2026-12-05 同日，P1）**：files 补随 `lib/` + exports 两处死导出收敛（`./lib/utils` 指真身 · `./styles` 幽灵导出删除——tsup 从未产出 index.css）；**干净目录消费实测**（/tmp/ui-cleanroom 探针走 exports 真实解析）：2.2.0 复现 TS2307×3 → 2.2.1 **tsc 零错**，tarball 结构 152 src+6 dist+lib 实证；四关全绿（tsc 0 错/tsup exit 0/46 文件 454 用例/coverage 97.37S/94.13B/96.38F/97.93L 零源码改动无回退）；config.json ignore 两私有 app 落地（版本提升碰撞已阻断，依赖范围重写仍会复发——PR#103 再撤销 apps/storybook devDep 误改写，根治需改 app 包名另档）；CI 自-hosted runner 被 apps U4 CI（ci-apps 10-app 矩阵+巨型 node_modules cache tar ~1h）串行占队——Test job 负载型 flake（本地全仓 212 文件 3248 用例全绿反证），PR#103 必过门（Build/Audit）排队等 runner 空闲后合并；changeset 簿记联动 design/ai/city/music 1.0.2→1.0.3 + apps/admin（不发 npm） ✅D2 定案：config ignore 过渡终态（admin ignore 本批补 PR，改名根治撤单）(2026-12-05)
 - **CL lockfile 脱同步修复 #98 已合并**：#97 changeset version 升 8 包 specifier 未刷 lockfile → frozen install 秒败（pnpm 10.17 静默不重写，手动补丁 15 条 importers）；storybook devDep 同名联动误伤回写
 - **CL actions major bumps 推进**：protection contexts 修复+main 绿+lockfile 修后 #79（fetch-metadata 2→3）已合并；#78/#80/#81/#82 等 Dependabot 二轮 rebase（秒败根因已全部消除，rebase 后即可真实验证）
 
@@ -126,7 +126,7 @@ status: 已交付
 
 | # | 任务 | 打法 | 依赖 |
 |---|---|---|---|
-| **U1** | ~~CL#49 breaking 更名裁决~~：PR 主张 ui→ui-enterprise（A2 双线分工）与既成事实冲突（2.1.3 已发布+锚定+全家族消费）——评审报告已归档（plans/cl49-ui-rename-verdict-review-20261128.md），建议关闭 PR + FP 线用 @yyc3/ui-family 分化名 | ✅ **已拍板执行**（2026-11-30，用户授权基于本明细执行最佳决策）：采纳评审报告选项 a——Component-Library PR#49 已关闭（分支 refactor/ui-enterprise-rename 保留）；@yyc3/ui 维持本仓 shadcn 线不改名；FP 3.0.0-alpha 线以 @yyc3/ui-family 分化名发布（锚定 canary 3.0.0-alpha.4） | — |
+| **U1** | ~~CL#49 breaking 更名裁决~~：PR 主张 ui→ui-enterprise（A2 双线分工）与既成事实冲突（2.1.3 已发布+锚定+全家族消费）——评审报告已归档（plans/cl49-ui-rename-verdict-review-20261128.md），建议关闭 PR + FP 线用 @yyc3/ui-family 分化名 | ✅ **已拍板执行**（2026-11-30，用户授权基于本明细执行最佳决策）：采纳评审报告选项 a——Component-Library PR#49 已关闭（分支 refactor/ui-enterprise-rename 保留）；@yyc3/ui 维持本仓 shadcn 线不改名；FP 3.0.0-alpha 线以 @yyc3/ui-family 分化名发布（锚定 canary 3.0.0-alpha.4） | — | ✅D7 定案：分支 refactor/ui-enterprise-rename 保留归档，锚定 canary 行保留(2026-12-05)
 | **U2** | **Dependabot 跳过项人工处置**：DeepStack#8（vite 降级事故级作废）/ DataNexus#4（major 混入留人工）/ AI-Call#27/#28（lockfile overrides 兼容需人工补）/ LP#48/#49（旧周期产物作废） | 逐项裁决/人工 lockfile 补 | 无 |
 | **U3** | **三仓 main 红检修复**（Dependabot auto-merge 生效前提）：DeepStack gates/lighthouse / DataNexus test-gate / Dev audit+lighthouse | 🔄 2026-12-05 进度：DeepStack 已绿（main CI success）；DataNexus 修复中（18 用例对齐 + 覆盖率棘轮）；Dev 待修 | 无 |
 | **U4** | **apps 告警专项**：Dependabot 快照 2090 告警（**30 critical** 为最大仓）——分批消偿（T1 auto-merge 已减增量） | 分批 Agent | 无 |
@@ -140,7 +140,7 @@ status: 已交付
 |---|---|---|
 | **V1** | **medical batch6+**（WebGL 残余评审+对话框树深链——85 边际递减段，棘轮 71B 已锁定） | 持续 |
 | **V2** | **admin batch4+**（对话框表单树深链） | 持续 |
-| **V3** | **规范副本清理**（涉及删除，需逐仓裁决） | 用户裁决 |
+| **V3** | **规范副本清理**（涉及删除，需逐仓裁决） | 用户裁决 | ✅D1 定案：保留登记，不删除(2026-12-05)
 | **V4** | **education 内嵌副本后续**：knowledge-card onClick 未挂载/startCleanupTask 泄漏/adaptStrategy 吞 0 三 bug 修复（batch2 登记余项） | 随 batch3 |
 | **V5** | **lib 零散缺口**（mobile-service/ai-assistant-context catch/validation 个别行——batch2 记录） | 低位 |
 
@@ -233,8 +233,8 @@ status: 已交付
 
 | 包目录 | 包名 | 版本 | private | workspace | 依赖/开发 | 发布状态 |
 |---|---|---|---|---|---|---|
-| yyc3-minimax-h3 | yyc3-minimax-h3 | 1.1.0 | 是 | 工作区根 | 0/1（—） | 【未发布·私有】 |
-| yyc3-ai-manju-studio | yyc3-ai-manju-studio | 0.0.0 | 是 | 工作区根 | 0/0（—） | 【未发布·私有】 |
+| yyc3-minimax-h3 | yyc3-minimax-h3 | 1.1.0 | 是 | 工作区根 | 0/1（—） | 【未发布·私有】 | ✅私有定版(2026-12-05)
+| yyc3-ai-manju-studio | yyc3-ai-manju-studio | 0.0.0 | 是 | 工作区根 | 0/0（—） | 【未发布·私有】 | ✅私有定版(2026-12-05)
 | yyc3-ai-agent-archive/skill-sandbox | @yyc3/skill-sandbox | 1.0.1 | 否 | — | 0/6（TS） | 【已发布】 |
 | yyc3-ai-agent-archive/mcp-runtime | @yyc3/mcp-runtime | 1.5.0 | 否 | — | 4/7（Hono, TS） | 【已发布】 |
 | yyc3-ai-agent-archive/skill-gateway | @yyc3/skill-gateway | 1.4.0 | 否 | — | 4/6（Hono, TS） | 【已发布】 |
@@ -245,15 +245,15 @@ status: 已交付
 | yyc3-ai-agent-archive/agent-runtime | @yyc3/agent-runtime | 1.2.0 | 否 | — | 4/6（Hono, TS） | 【已发布】 |
 | yyc3-ai-agent-archive/orchestrator | @yyc3/orchestrator | 1.0.1 | 否 | — | 2/6（TS） | 【已发布】 |
 | yyc3-ai-agent-archive/store | @yyc3/store | 1.0.0 | 否 | — | 1/7（TS） | 【已发布】 |
-| .upstream-cache/YYC3-MiniMax-H3 | yyc3-minimax-h3 | 1.1.0 | 是 | 工作区根 | 0/1（—） | 【未发布·私有】 |
-| .upstream-cache/YYC3-AI-Agent-Archive | yyc3-skills | 2.7.0 | 是 | 工作区根 | 0/8（TS） | 【未发布·私有】 |
-| yyc3-minimax-h3/packages/manifest-schema | @yyc3/manifest-schema | 1.0.0 | 是 | 成员 | 2/3（TS） | 【未发布·私有】 |
-| yyc3-minimax-h3/apps/console | console | 0.1.0 | 是 | 成员 | 4/7（Next.js, React, TS） | 【未发布·私有】 |
-| yyc3-ai-manju-studio/packages/manifest-schema | @yyc3/manifest-schema | 1.0.0 | 是 | 成员 | 2/3（TS） | 【未发布·私有】 |
-| yyc3-ai-manju-studio/apps/web | @yyc3/manju-frontend | 1.0.0 | 是 | 成员 | 9/11（Next.js, React, TS） | 【未发布·私有】 |
+| .upstream-cache/YYC3-MiniMax-H3 | yyc3-minimax-h3 | 1.1.0 | 是 | 工作区根 | 0/1（—） | 【未发布·私有】 | ✅私有定版(2026-12-05)
+| .upstream-cache/YYC3-AI-Agent-Archive | yyc3-skills | 2.7.0 | 是 | 工作区根 | 0/8（TS） | 【未发布·私有】 | ✅废弃归档登记（vendored 快照）(2026-12-05)
+| yyc3-minimax-h3/packages/manifest-schema | @yyc3/manifest-schema | 1.0.0 | 是 | 成员 | 2/3（TS） | 【未发布·私有】 | ✅私有定版(2026-12-05)
+| yyc3-minimax-h3/apps/console | console | 0.1.0 | 是 | 成员 | 4/7（Next.js, React, TS） | 【未发布·私有】 | ✅私有定版(2026-12-05)
+| yyc3-ai-manju-studio/packages/manifest-schema | @yyc3/manifest-schema | 1.0.0 | 是 | 成员 | 2/3（TS） | 【未发布·私有】 | ✅私有定版(2026-12-05)
+| yyc3-ai-manju-studio/apps/web | @yyc3/manju-frontend | 1.0.0 | 是 | 成员 | 9/11（Next.js, React, TS） | 【未发布·私有】 | ✅私有定版(2026-12-05)
 | .upstream-cache/YYC3-0379-World/tests/e2e | yyc3-e2e-tests | 1.0.0 | 否 | 工作区根 | 0/5（TS） | 【未发布】 |
-| .upstream-cache/YYC3-MiniMax-H3/packages/manifest-schema | @yyc3/manifest-schema | 1.0.0 | 是 | 成员 | 2/3（TS） | 【未发布·私有】 |
-| .upstream-cache/YYC3-MiniMax-H3/apps/console | console | 0.1.0 | 是 | 成员 | 4/7（Next.js, React, TS） | 【未发布·私有】 |
+| .upstream-cache/YYC3-MiniMax-H3/packages/manifest-schema | @yyc3/manifest-schema | 1.0.0 | 是 | 成员 | 2/3（TS） | 【未发布·私有】 | ✅私有定版(2026-12-05)
+| .upstream-cache/YYC3-MiniMax-H3/apps/console | console | 0.1.0 | 是 | 成员 | 4/7（Next.js, React, TS） | 【未发布·私有】 | ✅私有定版(2026-12-05)
 | .upstream-cache/YYC3-AI-Agent-Archive/packages/yyc3-cli | yyc3-cli | 2.0.0 | 否 | 成员 | 9/7（—） | 【已发布】 |
 | .upstream-cache/YYC3-AI-Agent-Archive/packages/skill-sandbox | @yyc3/skill-sandbox | 1.0.1 | 否 | 成员 | 0/6（TS） | 【已发布】 |
 | .upstream-cache/YYC3-AI-Agent-Archive/packages/mcp-runtime | @yyc3/mcp-runtime | 1.5.0 | 否 | 成员 | 4/7（Hono, TS） | 【已发布】 |
@@ -266,8 +266,8 @@ status: 已交付
 | .upstream-cache/YYC3-AI-Agent-Archive/packages/agent-runtime | @yyc3/agent-runtime | 1.2.0 | 否 | 成员 | 4/6（Hono, TS） | 【已发布】 |
 | .upstream-cache/YYC3-AI-Agent-Archive/packages/orchestrator | @yyc3/orchestrator | 1.0.1 | 否 | 成员 | 2/6（TS） | 【已发布】 |
 | .upstream-cache/YYC3-AI-Agent-Archive/packages/store | @yyc3/store | 1.0.0 | 否 | 成员 | 1/7（TS） | 【已发布】 |
-| .upstream-cache/YYC3-AI-Agent-Archive/packages/yyc3-i18n/docs | yyc3-i18n-docs | 2.1.0 | 是 | 成员 | 2/2（TS, Vue） | 【未发布·私有】 |
-| .upstream-cache/YYC3-AI-Agent-Archive/packages/yyc3-i18n/examples/vite-react-zh-cn | yyc3-i18n-example-zh-cn | 1.0.0 | 是 | 成员 | 3/5（React, TS, Vite） | 【未发布·私有】 |
+| .upstream-cache/YYC3-AI-Agent-Archive/packages/yyc3-i18n/docs | yyc3-i18n-docs | 2.1.0 | 是 | 成员 | 2/2（TS, Vue） | 【未发布·私有】 | ✅私有定版(2026-12-05)
+| .upstream-cache/YYC3-AI-Agent-Archive/packages/yyc3-i18n/examples/vite-react-zh-cn | yyc3-i18n-example-zh-cn | 1.0.0 | 是 | 成员 | 3/5（React, TS, Vite） | 【未发布·私有】 | ✅私有定版(2026-12-05)
 | .upstream-cache/YYC3-AI-Agent-Archive/packages/yyc3-i18n/packages/i18n-react | @yyc3/i18n-react | 0.1.0 | 否 | 成员 | 0/6（React, TS） | 【已发布】 |
 
 #### MCP · MCP服务域
@@ -537,20 +537,20 @@ store/vitest.config.ts
 
 | 技能 | 位置 | 已跟踪文件数 | 发布状态 |
 |---|---|---|---|
-| 00-公共基座 | skills/00-公共基座 | 0 | 【未上架】（无 hub 集市） |
-| 01-元启天枢 | skills/01-元启天枢 | 0 | 【未上架】（无 hub 集市） |
-| 02-智云守护 | skills/02-智云守护 | 0 | 【未上架】（无 hub 集市） |
-| 03-格物宗师 | skills/03-格物宗师 | 0 | 【未上架】（无 hub 集市） |
-| 04-创想灵韵 | skills/04-创想灵韵 | 0 | 【未上架】（无 hub 集市） |
-| 05-言启千行 | skills/05-言启千行 | 0 | 【未上架】（无 hub 集市） |
-| 06-语枢万物 | skills/06-语枢万物 | 0 | 【未上架】（无 hub 集市） |
-| 07-预见先知 | skills/07-预见先知 | 0 | 【未上架】（无 hub 集市） |
-| 08-知遇伯乐 | skills/08-知遇伯乐 | 0 | 【未上架】（无 hub 集市） |
-| 90-公共RAG | skills/90-公共RAG | 0 | 【未上架】（无 hub 集市） |
-| 91-A2A | skills/91-A2A | 3 | 【未上架】（无 hub 集市） |
-| 95-验收门禁 | skills/95-验收门禁 | 0 | 【未上架】（无 hub 集市） |
-| 99-编排引擎 | skills/99-编排引擎 | 0 | 【未上架】（无 hub 集市） |
-| _matrix | skills/_matrix | 1 | 【未上架】（无 hub 集市） |
+| 00-公共基座 | skills/00-公共基座 | 0 | 【未上架】（无 hub 集市） | ✅D6 定案：无集市不适用，登记收口(2026-12-05)
+| 01-元启天枢 | skills/01-元启天枢 | 0 | 【未上架】（无 hub 集市） | ✅D6 定案：无集市不适用，登记收口(2026-12-05)
+| 02-智云守护 | skills/02-智云守护 | 0 | 【未上架】（无 hub 集市） | ✅D6 定案：无集市不适用，登记收口(2026-12-05)
+| 03-格物宗师 | skills/03-格物宗师 | 0 | 【未上架】（无 hub 集市） | ✅D6 定案：无集市不适用，登记收口(2026-12-05)
+| 04-创想灵韵 | skills/04-创想灵韵 | 0 | 【未上架】（无 hub 集市） | ✅D6 定案：无集市不适用，登记收口(2026-12-05)
+| 05-言启千行 | skills/05-言启千行 | 0 | 【未上架】（无 hub 集市） | ✅D6 定案：无集市不适用，登记收口(2026-12-05)
+| 06-语枢万物 | skills/06-语枢万物 | 0 | 【未上架】（无 hub 集市） | ✅D6 定案：无集市不适用，登记收口(2026-12-05)
+| 07-预见先知 | skills/07-预见先知 | 0 | 【未上架】（无 hub 集市） | ✅D6 定案：无集市不适用，登记收口(2026-12-05)
+| 08-知遇伯乐 | skills/08-知遇伯乐 | 0 | 【未上架】（无 hub 集市） | ✅D6 定案：无集市不适用，登记收口(2026-12-05)
+| 90-公共RAG | skills/90-公共RAG | 0 | 【未上架】（无 hub 集市） | ✅D6 定案：无集市不适用，登记收口(2026-12-05)
+| 91-A2A | skills/91-A2A | 3 | 【未上架】（无 hub 集市） | ✅D6 定案：无集市不适用，登记收口(2026-12-05)
+| 95-验收门禁 | skills/95-验收门禁 | 0 | 【未上架】（无 hub 集市） | ✅D6 定案：无集市不适用，登记收口(2026-12-05)
+| 99-编排引擎 | skills/99-编排引擎 | 0 | 【未上架】（无 hub 集市） | ✅D6 定案：无集市不适用，登记收口(2026-12-05)
+| _matrix | skills/_matrix | 1 | 【未上架】（无 hub 集市） | ✅D6 定案：无集市不适用，登记收口(2026-12-05)
 
 #### MCP · MCP服务域
 
@@ -612,9 +612,9 @@ plugin-marketplace/vitest.config.ts
 
 | 包目录 | 包名 | 版本 | private | workspace | 依赖/开发 | 发布状态 |
 |---|---|---|---|---|---|---|
-| . | yyc3-ai-manju-studio | 0.0.0 | 是 | 工作区根 | 0/0（—） | 【未发布·私有】 |
-| packages/manifest-schema | @yyc3/manifest-schema | 1.0.0 | 是 | 成员 | 2/3（TS） | 【未发布·私有】 |
-| apps/web | @yyc3/manju-frontend | 1.0.0 | 是 | 成员 | 9/11（Next.js, React, TS） | 【未发布·私有】 |
+| . | yyc3-ai-manju-studio | 0.0.0 | 是 | 工作区根 | 0/0（—） | 【未发布·私有】 | ✅私有定版(2026-12-05)
+| packages/manifest-schema | @yyc3/manifest-schema | 1.0.0 | 是 | 成员 | 2/3（TS） | 【未发布·私有】 | ✅私有定版(2026-12-05)
+| apps/web | @yyc3/manju-frontend | 1.0.0 | 是 | 成员 | 9/11（Next.js, React, TS） | 【未发布·私有】 | ✅私有定版(2026-12-05)
 
 **文件树 · packages/manifest-schema**（@yyc3/manifest-schema，已跟踪 6 个文件）
 
@@ -779,9 +779,9 @@ apps/web/tsconfig.json
 
 | 包目录 | 包名 | 版本 | private | workspace | 依赖/开发 | 发布状态 |
 |---|---|---|---|---|---|---|
-| . | yyc3-minimax-h3 | 1.1.0 | 是 | 工作区根 | 0/1（—） | 【未发布·私有】 |
-| packages/manifest-schema | @yyc3/manifest-schema | 1.0.0 | 是 | 成员 | 2/3（TS） | 【未发布·私有】 |
-| apps/console | console | 0.1.0 | 是 | 成员 | 4/7（Next.js, React, TS） | 【未发布·私有】 |
+| . | yyc3-minimax-h3 | 1.1.0 | 是 | 工作区根 | 0/1（—） | 【未发布·私有】 | ✅私有定版(2026-12-05)
+| packages/manifest-schema | @yyc3/manifest-schema | 1.0.0 | 是 | 成员 | 2/3（TS） | 【未发布·私有】 | ✅私有定版(2026-12-05)
+| apps/console | console | 0.1.0 | 是 | 成员 | 4/7（Next.js, React, TS） | 【未发布·私有】 | ✅私有定版(2026-12-05)
 
 **文件树 · packages/manifest-schema**（@yyc3/manifest-schema，已跟踪 7 个文件）
 
@@ -896,7 +896,7 @@ core/models/MCP/yyc3-cn-assistant.json
 
 | 包目录 | 包名 | 版本 | private | workspace | 依赖/开发 | 发布状态 |
 |---|---|---|---|---|---|---|
-| . | yyc3-ai-api-token-console | 0.2.0 | 是 | 工作区根 | 52/30（React, Vite） | 【未发布·私有】 |
+| . | yyc3-ai-api-token-console | 0.2.0 | 是 | 工作区根 | 52/30（React, Vite） | 【未发布·私有】 | ✅私有定版(2026-12-05)
 
 ### A-008 · personal/YYC3-AI-Agent-Archive ✅已整理(2026-11-26)
 
@@ -906,9 +906,9 @@ core/models/MCP/yyc3-cn-assistant.json
 
 | 包目录 | 包名 | 版本 | private | workspace | 依赖/开发 | 发布状态 |
 |---|---|---|---|---|---|---|
-| . | yyc3-skills | 2.7.3 | 是 | 工作区根 | 0/8（TS） | 【未发布·私有】 |
-| tools-hub/autocomplete | root | — | 是 | 工作区根 | 0/11（—） | 【未发布·私有】 |
-| tools-hub/workflow-builder | yyc3-project | 0.1.0 | 是 | 成员 | 54/8（ai, Next.js, React, TS） | 【未发布·私有】 |
+| . | yyc3-skills | 2.7.3 | 是 | 工作区根 | 0/8（TS） | 【未发布·私有】 | ✅私有定版(2026-12-05)
+| tools-hub/autocomplete | root | — | 是 | 工作区根 | 0/11（—） | 【未发布·私有】 | ✅私有定版(2026-12-05)
+| tools-hub/workflow-builder | yyc3-project | 0.1.0 | 是 | 成员 | 54/8（ai, Next.js, React, TS） | 【未发布·私有】 | ✅私有定版(2026-12-05)
 | tools-hub/browser-agent | agent-browser | 0.21.4 | 否 | 成员 | 0/1（—） | 【未发布】 |
 | core/assert | assert | 1.0.0 | 否 | 成员 | 0/0（—） | 【未发布】 |
 | core/cli-autocomplete | @withfig/autocomplete | 2.692.3 | 否 | 成员 | 5/12（TS） | 【未发布】 |
@@ -925,9 +925,9 @@ core/models/MCP/yyc3-cn-assistant.json
 | packages/agent-runtime | @yyc3/agent-runtime | 1.2.1 | 否 | 成员 | 4/6（Hono, TS） | 【已发布】 |
 | packages/orchestrator | @yyc3/orchestrator | 1.0.1 | 否 | 成员 | 2/6（TS） | 【已发布】 |
 | packages/store | @yyc3/store | 1.0.0 | 否 | 成员 | 1/7（TS） | 【已发布】 |
-| _archive/packages-skills-legacy | @yyc3/skills | 1.0.0 | 是 | 成员 | 2/4（TS） | 【未发布·私有】 |
-| _archive/packages-skills-registry-legacy | @yyc3/skills-registry | 1.0.0 | 是 | 成员 | 2/4（TS） | 【未发布·私有】 |
-| mcp-hub/claude-prompts | claude-prompts-mcp-root | 1.3.0 | 是 | 成员 | 1/1（—） | 【未发布·私有】 |
+| _archive/packages-skills-legacy | @yyc3/skills | 1.0.0 | 是 | 成员 | 2/4（TS） | 【未发布·私有】 | ✅废弃归档（P20 _archive legacy）(2026-12-05)
+| _archive/packages-skills-registry-legacy | @yyc3/skills-registry | 1.0.0 | 是 | 成员 | 2/4（TS） | 【未发布·私有】 | ✅废弃归档（P20 _archive legacy）(2026-12-05)
+| mcp-hub/claude-prompts | claude-prompts-mcp-root | 1.3.0 | 是 | 成员 | 1/1（—） | 【未发布·私有】 | ✅私有定版(2026-12-05)
 | tools-hub/autocomplete/types | @withfig/autocomplete-types | 1.31.0 | 否 | 成员 | 0/7（TS） | 【未发布】 |
 | tools-hub/autocomplete/merge | @fig/autocomplete-merge | 1.4.0 | 否 | 成员 | 3/4（TS） | 【未发布】 |
 | tools-hub/autocomplete/shared | @fig/autocomplete-shared | 1.1.2 | 否 | 成员 | 0/7（TS） | 【未发布】 |
@@ -935,12 +935,12 @@ core/models/MCP/yyc3-cn-assistant.json
 | tools-hub/autocomplete/generators | @fig/autocomplete-generators | 2.4.0 | 否 | 成员 | 0/5（TS） | 【未发布】 |
 | tools-hub/autocomplete/helpers | @fig/autocomplete-helpers | 2.0.0 | 否 | 成员 | 1/8（TS） | 【未发布】 |
 | agents-hub/framework/agent-browser | agent-browser | 0.21.4 | 否 | 成员 | 0/1（—） | 【未发布】 |
-| agents-hub/framework/ai-agent | yyc3-project | 0.1.0 | 是 | 成员 | 54/8（ai, Next.js, React, TS） | 【未发布·私有】 |
+| agents-hub/framework/ai-agent | yyc3-project | 0.1.0 | 是 | 成员 | 54/8（ai, Next.js, React, TS） | 【未发布·私有】 | ✅私有定版(2026-12-05)
 | plugins-hub/official/superpowers-chrome | superpowers-chrome-mcp | 1.6.2 | 否 | 成员 | 0/0（—） | 【未发布】 |
 | plugins-hub/official/claude-mem | claude-mem | 9.0.12 | 否 | 成员 | 10/8（@modelcontextprotocol/sdk, Express, React, TS） | 【未发布】 |
 | plugins-hub/official/claude-hud | claude-hud | 1.0.0 | 否 | 成员 | 0/2（TS） | 【未发布】 |
 | plugins-hub/official/discord | claude-channel-discord | 0.0.1 | 否 | 成员 | 2/0（@modelcontextprotocol/sdk） | 【未发布】 |
-| plugins-hub/official/taskmaster | @tm/claude-code-plugin | 0.0.10 | 是 | 成员 | 0/0（—） | 【未发布·私有】 |
+| plugins-hub/official/taskmaster | @tm/claude-code-plugin | 0.0.10 | 是 | 成员 | 0/0（—） | 【未发布·私有】 | ✅私有定版(2026-12-05)
 | plugins-hub/official/fakechat | claude-channel-fakechat | 0.0.1 | 否 | 成员 | 1/1（@modelcontextprotocol/sdk） | 【未发布】 |
 | plugins-hub/official/telegram | claude-channel-telegram | 0.0.1 | 否 | 成员 | 2/0（@modelcontextprotocol/sdk） | 【未发布】 |
 | plugins-hub/superpowers/chrome | superpowers-chrome-mcp | 1.6.2 | 否 | 成员 | 0/0（—） | 【未发布】 |
@@ -948,14 +948,14 @@ core/models/MCP/yyc3-cn-assistant.json
 | skills-hub/community/playwright-scraper-skill | playwright-scraper-skill | 1.2.0 | 否 | 成员 | 1/0（—） | 【未发布】 |
 | skills-hub/community/travel-cn | travel-cn | 1.0.0 | 否 | 成员 | 0/0（—） | 【未发布】 |
 | skills-hub/community/tencent-rumor-refuter | tencent-rumor-refuter | 1.0.0 | 否 | 成员 | 1/0（—） | 【未发布】 |
-| skills-hub/community/fbs-bookwriter | fbs-bookwriter | 2.1.2 | 是 | 成员 | 2/2（—） | 【未发布·私有】 |
+| skills-hub/community/fbs-bookwriter | fbs-bookwriter | 2.1.2 | 是 | 成员 | 2/2（—） | 【未发布·私有】 | ✅私有定版(2026-12-05)
 | skills-hub/community/university-applications | university-applications | 1.2.1 | 否 | 成员 | 1/0（—） | 【未发布】 |
 | skills-hub/community/earnings-tracker | earnings-tracker | 1.1.0 | 否 | 成员 | 0/0（—） | 【未发布】 |
-| packages/yyc3-i18n/docs | yyc3-i18n-docs | 2.1.0 | 是 | 成员 | 2/2（TS, Vue） | 【未发布·私有】 |
-| _archive/mcp-hub-dual-track-code/server | @yyc3/mcp-server | 1.0.0 | 否 | 成员 | 3/4（@modelcontextprotocol/sdk, TS） | 【未发布】 |
-| _archive/mcp-hub-dual-track-code/client | @yyc3/mcp-client | 1.0.0 | 否 | 成员 | 2/4（TS） | 【未发布】 |
-| mcp-hub/claude-prompts/server | claude-prompts | 1.1.0 | 否 | 成员 | 7/21（@modelcontextprotocol/sdk, Express, TS） | 【未发布】 |
-| tools-hub/autocomplete/types/docs-generator | autocomplete-types-docs-generator | — | 是 | 成员 | 0/4（TS） | 【未发布·私有】 |
+| packages/yyc3-i18n/docs | yyc3-i18n-docs | 2.1.0 | 是 | 成员 | 2/2（TS, Vue） | 【未发布·私有】 | ✅私有定版(2026-12-05)
+| _archive/mcp-hub-dual-track-code/server | @yyc3/mcp-server | 1.0.0 | 否 | 成员 | 3/4（@modelcontextprotocol/sdk, TS） | 【未发布】 | ✅废弃归档（P20/M1 mcp-hub-dual-track server/client）(2026-12-05)
+| _archive/mcp-hub-dual-track-code/client | @yyc3/mcp-client | 1.0.0 | 否 | 成员 | 2/4（TS） | 【未发布】 | ✅废弃归档（P20/M1 mcp-hub-dual-track server/client）(2026-12-05)
+| mcp-hub/claude-prompts/server | claude-prompts | 1.1.0 | 否 | 成员 | 7/21（@modelcontextprotocol/sdk, Express, TS） | 【未发布】 | ✅私有定版·外部谱系登记（M2）(2026-12-05)
+| tools-hub/autocomplete/types/docs-generator | autocomplete-types-docs-generator | — | 是 | 成员 | 0/4（TS） | 【未发布·私有】 | ✅私有定版(2026-12-05)
 | tools-hub/autocomplete/cli/create-completion-spec | create-completion-spec | 1.1.9 | 否 | 成员 | 2/4（TS） | 【未发布】 |
 | tools-hub/autocomplete/cli/publish-spec | @fig/publish-spec | 1.2.3 | 否 | 成员 | 5/11（Express, TS） | 【未发布】 |
 | tools-hub/autocomplete/cli/tools-cli | @withfig/autocomplete-tools | 2.11.0 | 否 | 成员 | 14/4（TS） | 【未发布】 |
@@ -963,16 +963,16 @@ core/models/MCP/yyc3-cn-assistant.json
 | tools-hub/autocomplete/integrations/oclif | @fig/complete-oclif | 2.0.1 | 否 | 成员 | 2/5（TS） | 【未发布】 |
 | tools-hub/autocomplete/eslint/plugin-fig-linter | @withfig/eslint-plugin-fig-linter | 1.4.1 | 否 | 成员 | 0/0（—） | 【未发布】 |
 | tools-hub/autocomplete/eslint/config-autocomplete | @fig/eslint-config-autocomplete | 2.0.0 | 否 | 成员 | 0/0（—） | 【未发布】 |
-| agents-hub/framework/agent-browser/docs | docs | 0.1.0 | 是 | 成员 | 23/10（ai, Next.js, React, TS） | 【未发布·私有】 |
-| agents-hub/framework/agent-browser/benchmarks | agent-browser-benchmarks | 1.0.0 | 是 | 成员 | 2/0（—） | 【未发布·私有】 |
+| agents-hub/framework/agent-browser/docs | docs | 0.1.0 | 是 | 成员 | 23/10（ai, Next.js, React, TS） | 【未发布·私有】 | ✅私有定版(2026-12-05)
+| agents-hub/framework/agent-browser/benchmarks | agent-browser-benchmarks | 1.0.0 | 是 | 成员 | 2/0（—） | 【未发布·私有】 | ✅私有定版(2026-12-05)
 | plugins-hub/official/superpowers-chrome/mcp | chrome-mcp-server | 1.6.2 | 否 | 成员 | 2/3（@modelcontextprotocol/sdk, TS） | 【未发布】 |
-| plugins-hub/official/claude-mem/plugin | claude-mem-plugin | 9.0.12 | 是 | 成员 | 0/0（—） | 【未发布·私有】 |
+| plugins-hub/official/claude-mem/plugin | claude-mem-plugin | 9.0.12 | 是 | 成员 | 0/0（—） | 【未发布·私有】 | ✅私有定版(2026-12-05)
 | plugins-hub/superpowers/chrome/mcp | chrome-mcp-server | 1.6.2 | 否 | 成员 | 2/3（@modelcontextprotocol/sdk, TS） | 【未发布】 |
 | skills-hub/ui-ux/ui-ux-pro-max/cli | uipro-cli | 2.5.0 | 否 | 成员 | 4/4（TS） | 【未发布】 |
 | skills-hub/community/static-app/scripts | static-app-deploy | 1.0.0 | 否 | 成员 | 4/0（—） | 【未发布】 |
-| skills-hub/community/cloudflare-worker-builder/assets | cloudflare-worker-base-test | 0.0.0 | 是 | 成员 | 1/6（Hono, TS, Vite） | 【未发布·私有】 |
+| skills-hub/community/cloudflare-worker-builder/assets | cloudflare-worker-base-test | 0.0.0 | 是 | 成员 | 1/6（Hono, TS, Vite） | 【未发布·私有】 | ✅私有定版(2026-12-05)
 | _external/SuperPowers/tests/brainstorm-server | brainstorm-server-tests | 1.0.0 | 否 | 成员 | 1/0（—） | 【未发布】 |
-| packages/yyc3-i18n/examples/vite-react-zh-cn | yyc3-i18n-example-zh-cn | 1.0.0 | 是 | 成员 | 3/5（React, TS, Vite） | 【未发布·私有】 |
+| packages/yyc3-i18n/examples/vite-react-zh-cn | yyc3-i18n-example-zh-cn | 1.0.0 | 是 | 成员 | 3/5（React, TS, Vite） | 【未发布·私有】 | ✅私有定版(2026-12-05)
 | packages/yyc3-i18n/packages/i18n-react | @yyc3/i18n-react | 0.1.0 | 否 | 成员 | 0/6（React, TS） | 【已发布】 |
 | skills/skills/godot-mcp/server | godot-mcp-server | 1.0.0 | 否 | 成员 | 4/4（TS） | 【未发布】 |
 | tools-hub/autocomplete/cli/create-completion-spec/boilerplate | boilerplate-fig-autocomplete | 1.0.0 | 否 | 成员 | 0/10（TS） | 【未发布】 |
@@ -980,20 +980,20 @@ core/models/MCP/yyc3-cn-assistant.json
 | tools-hub/code-ide/skills-marketplace/skills/playwright-scraper-skill | playwright-scraper-skill | 1.2.0 | 否 | 成员 | 1/0（—） | 【未发布】 |
 | tools-hub/code-ide/skills-marketplace/skills/travel-cn | travel-cn | 1.0.0 | 否 | 成员 | 0/0（—） | 【未发布】 |
 | tools-hub/code-ide/skills-marketplace/skills/tencent-rumor-refuter | tencent-rumor-refuter | 1.0.0 | 否 | 成员 | 1/0（—） | 【未发布】 |
-| tools-hub/code-ide/skills-marketplace/skills/qq-email | qq-email | 1.0.0 | 是 | 成员 | 3/0（—） | 【未发布·私有】 |
-| tools-hub/code-ide/skills-marketplace/skills/fbs-bookwriter | fbs-bookwriter | 2.1.2 | 是 | 成员 | 2/2（—） | 【未发布·私有】 |
+| tools-hub/code-ide/skills-marketplace/skills/qq-email | qq-email | 1.0.0 | 是 | 成员 | 3/0（—） | 【未发布·私有】 | ✅私有定版(2026-12-05)
+| tools-hub/code-ide/skills-marketplace/skills/fbs-bookwriter | fbs-bookwriter | 2.1.2 | 是 | 成员 | 2/2（—） | 【未发布·私有】 | ✅私有定版(2026-12-05)
 | tools-hub/code-ide/skills-marketplace/skills/university-applications | university-applications | 1.2.1 | 否 | 成员 | 1/0（—） | 【未发布】 |
 | tools-hub/code-ide/skills-marketplace/skills/earnings-tracker | earnings-tracker | 1.1.0 | 否 | 成员 | 0/0（—） | 【未发布】 |
-| agents-hub/framework/agent-browser/examples/environments | agent-browser-environments | 0.1.0 | 是 | 成员 | 19/4（Next.js, React, TS） | 【未发布·私有】 |
+| agents-hub/framework/agent-browser/examples/environments | agent-browser-environments | 0.1.0 | 是 | 成员 | 19/4（Next.js, React, TS） | 【未发布·私有】 | ✅私有定版(2026-12-05)
 | plugins-hub/official/superpowers-chrome/skills/browsing | chrome-ws | 1.0.0 | 否 | 成员 | 0/0（—） | 【未发布】 |
 | plugins-hub/superpowers/chrome/skills/browsing | chrome-ws | 1.0.0 | 否 | 成员 | 0/0（—） | 【未发布】 |
 | _external/agents/qwen/qwen-agent-docs/website | qwen-agent-docs | 1.0.0 | 否 | 成员 | 26/13（Next.js, TS） | 【未发布】 |
 | tools-hub/code-ide/skills-marketplace/skills/static-app/scripts | static-app-deploy | 1.0.0 | 否 | 成员 | 4/0（—） | 【未发布】 |
-| tools-hub/code-ide/skills-marketplace/skills/cloudflare-worker-builder/assets | cloudflare-worker-base-test | 0.0.0 | 是 | 成员 | 1/6（Hono, TS, Vite） | 【未发布·私有】 |
+| tools-hub/code-ide/skills-marketplace/skills/cloudflare-worker-builder/assets | cloudflare-worker-base-test | 0.0.0 | 是 | 成员 | 1/6（Hono, TS, Vite） | 【未发布·私有】 | ✅私有定版(2026-12-05)
 | tools-hub/code-ide/plugins/marketplaces/codebuddy-plugins-official/plugins/playwright-cli | @playwright/cli | 0.1.0 | 否 | 成员 | 2/2（—） | 【未发布】 |
 | tools-hub/code-ide/plugins/marketplaces/codebuddy-plugins-official/external_plugins/superpowers-chrome | superpowers-chrome-mcp | 1.6.2 | 否 | 成员 | 0/0（—） | 【未发布】 |
 | tools-hub/code-ide/plugins/marketplaces/codebuddy-plugins-official/external_plugins/claude-hud | claude-hud | 1.0.0 | 否 | 成员 | 0/2（TS） | 【未发布】 |
-| tools-hub/code-ide/plugins/marketplaces/codebuddy-plugins-official/external_plugins/taskmaster | @tm/claude-code-plugin | 0.0.10 | 是 | 成员 | 0/0（—） | 【未发布·私有】 |
+| tools-hub/code-ide/plugins/marketplaces/codebuddy-plugins-official/external_plugins/taskmaster | @tm/claude-code-plugin | 0.0.10 | 是 | 成员 | 0/0（—） | 【未发布·私有】 | ✅私有定版(2026-12-05)
 | tools-hub/code-ide/plugins/marketplaces/cb_teams_marketplace/plugins/design-to-code | @claude-code-plugins-plus/design-to-code | 1.0.0 | 否 | 成员 | 3/3（@modelcontextprotocol/sdk, TS） | 【未发布】 |
 | tools-hub/code-ide/plugins/marketplaces/codebuddy-plugins-official/plugins/lucide-icons/scripts | lucide-icons-skill | 1.0.0 | 否 | 成员 | 4/0（—） | 【未发布】 |
 | tools-hub/code-ide/plugins/marketplaces/codebuddy-plugins-official/plugins/godot-mcp/server | godot-mcp-server | 1.0.0 | 否 | 成员 | 4/4（TS） | 【未发布】 |
@@ -1005,8 +1005,8 @@ core/models/MCP/yyc3-cn-assistant.json
 | tools-hub/code-ide/plugins/marketplaces/cb_teams_marketplace/plugins/remotion-video-generator/skills/lucide-icons/scripts | lucide-icons-skill | 1.0.0 | 否 | 成员 | 4/0（—） | 【未发布】 |
 | tools-hub/code-ide/plugins/marketplaces/cb_teams_marketplace/plugins/remotion-video-generator/skills/bgm-library/scripts | bgm-library | 1.0.0 | 否 | 成员 | 4/0（—） | 【未发布】 |
 | tools-hub/code-ide/plugins/marketplaces/cb_teams_marketplace/plugins/codebuddy-chat-web/skills/init-cbc-sdk-web/templates | web-agent-tdesign | 1.0.0 | 否 | 成员 | 12/15（Express, React, TS, Vite） | 【未发布】 |
-| tools-hub/code-ide/plugins/marketplaces/cb_teams_marketplace/plugins/ppt-implement/skills/ppt-implement/templates/frontend | ppt-frontend | 1.0.0 | 是 | 成员 | 2/3（Vite） | 【未发布·私有】 |
-| tools-hub/code-ide/plugins/marketplaces/cb_teams_marketplace/plugins/modern-webapp/skills/modern-web-app/scripts/template | my-app | 0.0.0 | 是 | 成员 | 45/18（React, TS, Vite） | 【未发布·私有】 |
+| tools-hub/code-ide/plugins/marketplaces/cb_teams_marketplace/plugins/ppt-implement/skills/ppt-implement/templates/frontend | ppt-frontend | 1.0.0 | 是 | 成员 | 2/3（Vite） | 【未发布·私有】 | ✅私有定版(2026-12-05)
+| tools-hub/code-ide/plugins/marketplaces/cb_teams_marketplace/plugins/modern-webapp/skills/modern-web-app/scripts/template | my-app | 0.0.0 | 是 | 成员 | 45/18（React, TS, Vite） | 【未发布·私有】 | ✅私有定版(2026-12-05)
 
 **文件树 · tools-hub/workflow-builder**（yyc3-project，已跟踪 105 个文件）
 
@@ -8001,14 +8001,14 @@ tools-hub/code-ide/plugins/marketplaces/cb_teams_marketplace/plugins/modern-weba
 
 | 技能 | 位置 | 已跟踪文件数 | 发布状态 |
 |---|---|---|---|
-| agent-browser | skills/agent-browser | 11 | 【未上架】（无 hub 集市） |
-| dogfood | skills/dogfood | 3 | 【未上架】（无 hub 集市） |
-| electron | skills/electron | 1 | 【未上架】（无 hub 集市） |
-| skills | skills/skills | 606 | 【未上架】（无 hub 集市） |
-| slack | skills/slack | 3 | 【未上架】（无 hub 集市） |
-| spec | skills/spec | 1 | 【未上架】（无 hub 集市） |
-| template | skills/template | 1 | 【未上架】（无 hub 集市） |
-| vercel-sandbox | skills/vercel-sandbox | 1 | 【未上架】（无 hub 集市） |
+| agent-browser | skills/agent-browser | 11 | 【未上架】（无 hub 集市） | ✅D6 定案：无集市不适用，登记收口(2026-12-05)
+| dogfood | skills/dogfood | 3 | 【未上架】（无 hub 集市） | ✅D6 定案：无集市不适用，登记收口(2026-12-05)
+| electron | skills/electron | 1 | 【未上架】（无 hub 集市） | ✅D6 定案：无集市不适用，登记收口(2026-12-05)
+| skills | skills/skills | 606 | 【未上架】（无 hub 集市） | ✅D6 定案：无集市不适用，登记收口(2026-12-05)
+| slack | skills/slack | 3 | 【未上架】（无 hub 集市） | ✅D6 定案：无集市不适用，登记收口(2026-12-05)
+| spec | skills/spec | 1 | 【未上架】（无 hub 集市） | ✅D6 定案：无集市不适用，登记收口(2026-12-05)
+| template | skills/template | 1 | 【未上架】（无 hub 集市） | ✅D6 定案：无集市不适用，登记收口(2026-12-05)
+| vercel-sandbox | skills/vercel-sandbox | 1 | 【未上架】（无 hub 集市） | ✅D6 定案：无集市不适用，登记收口(2026-12-05)
 
 #### HUB · 枢纽资产域
 
@@ -8132,9 +8132,9 @@ tools-hub/code-ide/plugins/marketplaces/cb_teams_marketplace/plugins/modern-weba
 | plugins-hub/official/fakechat | claude-channel-fakechat | 0.0.1 | 【未发布】 |
 | plugins-hub/official/telegram | claude-channel-telegram | 0.0.1 | 【未发布】 |
 | plugins-hub/superpowers/chrome | superpowers-chrome-mcp | 1.6.2 | 【未发布】 |
-| _archive/mcp-hub-dual-track-code/server | @yyc3/mcp-server | 1.0.0 | 【未发布】 |
-| _archive/mcp-hub-dual-track-code/client | @yyc3/mcp-client | 1.0.0 | 【未发布】 |
-| mcp-hub/claude-prompts/server | claude-prompts | 1.1.0 | 【未发布】 |
+| _archive/mcp-hub-dual-track-code/server | @yyc3/mcp-server | 1.0.0 | 【未发布】 | ✅废弃归档（P20/M1 mcp-hub-dual-track server/client）(2026-12-05)
+| _archive/mcp-hub-dual-track-code/client | @yyc3/mcp-client | 1.0.0 | 【未发布】 | ✅废弃归档（P20/M1 mcp-hub-dual-track server/client）(2026-12-05)
+| mcp-hub/claude-prompts/server | claude-prompts | 1.1.0 | 【未发布】 | ✅私有定版·外部谱系登记（M2）(2026-12-05)
 | plugins-hub/official/superpowers-chrome/mcp | chrome-mcp-server | 1.6.2 | 【未发布】 |
 | plugins-hub/superpowers/chrome/mcp | chrome-mcp-server | 1.6.2 | 【未发布】 |
 | skills/skills/godot-mcp/server | godot-mcp-server | 1.0.0 | 【未发布】 |
@@ -10067,7 +10067,7 @@ tools-hub/code-ide/plugins/marketplaces/cb_teams_marketplace/plugins/modern-weba
 
 | 包目录 | 包名 | 版本 | private | workspace | 依赖/开发 | 发布状态 |
 |---|---|---|---|---|---|---|
-| . | yyc3-ai-agent-landing-page | 1.0.0 | 是 | 工作区根 | 21/12（Next.js, React, TS） | 【未发布·私有】 |
+| . | yyc3-ai-agent-landing-page | 1.0.0 | 是 | 工作区根 | 21/12（Next.js, React, TS） | 【未发布·私有】 | ✅私有定版(2026-12-05)
 
 ### A-010 · personal/YYC3-AI-Aisistant
 
@@ -10078,7 +10078,7 @@ tools-hub/code-ide/plugins/marketplaces/cb_teams_marketplace/plugins/modern-weba
 | 包目录 | 包名 | 版本 | private | workspace | 依赖/开发 | 发布状态 |
 |---|---|---|---|---|---|---|
 | . | YYC3-AI-Aisistant | 0.9.4 | 否 | — | 46/25（React, TS, Vite） | 【未发布】 |
-| server | yyc3-api-proxy | 0.9.4 | 是 | — | 6/5（Express, TS） | 【未发布·私有】 |
+| server | yyc3-api-proxy | 0.9.4 | 是 | — | 6/5（Express, TS） | 【未发布·私有】 | ✅私有定版(2026-12-05)
 
 **文件树 · server**（yyc3-api-proxy，已跟踪 8 个文件）
 
@@ -10101,7 +10101,7 @@ server/yyc3-api-proxy.ts
 
 | 包目录 | 包名 | 版本 | private | workspace | 依赖/开发 | 发布状态 |
 |---|---|---|---|---|---|---|
-| . | yyc3-project | 0.1.0 | 是 | — | 51/8（Next.js, React, TS） | 【未发布·私有】 |
+| . | yyc3-project | 0.1.0 | 是 | — | 51/8（Next.js, React, TS） | 【未发布·私有】 | ✅私有定版(2026-12-05)
 
 ### A-012 · personal/YYC3-AI-Code
 
@@ -10111,7 +10111,7 @@ server/yyc3-api-proxy.ts
 
 | 包目录 | 包名 | 版本 | private | workspace | 依赖/开发 | 发布状态 |
 |---|---|---|---|---|---|---|
-| . | @figma/my-make-file | 0.0.1 | 是 | — | 63/15（React, Vite） | 【未发布·私有】 |
+| . | @figma/my-make-file | 0.0.1 | 是 | — | 63/15（React, Vite） | 【未发布·私有】 | ✅私有定版(2026-12-05)
 
 ### A-013 · personal/YYC3-AI-Code-FAmily
 
@@ -10121,8 +10121,8 @@ server/yyc3-api-proxy.ts
 
 | 包目录 | 包名 | 版本 | private | workspace | 依赖/开发 | 发布状态 |
 |---|---|---|---|---|---|---|
-| . | yyc3-ai-family | 1.0.0 | 是 | — | 74/19（TS, Vite） | 【未发布·私有】 |
-| project | @figma/my-make-file | 0.0.1 | 是 | — | 65/4（Vite） | 【未发布·私有】 |
+| . | yyc3-ai-family | 1.0.0 | 是 | — | 74/19（TS, Vite） | 【未发布·私有】 | ✅私有定版(2026-12-05)
+| project | @figma/my-make-file | 0.0.1 | 是 | — | 65/4（Vite） | 【未发布·私有】 | ✅私有定版(2026-12-05)
 
 **文件树 · project**（@figma/my-make-file，已跟踪 197 个文件）
 
@@ -10334,29 +10334,29 @@ project/vite.config.ts
 
 | 包目录 | 包名 | 版本 | private | workspace | 依赖/开发 | 发布状态 |
 |---|---|---|---|---|---|---|
-| . | yyc3-ai-ecosystem | 5.1.1 | 是 | 工作区根 | 0/21（TS, Vite） | 【未发布·私有】 |
-| packages/ide | @yyc3/ide | 0.1.0 | 是 | 成员 | 3/24（React, TS） | 【未发布·私有】 |
+| . | yyc3-ai-ecosystem | 5.1.1 | 是 | 工作区根 | 0/21（TS, Vite） | 【未发布·私有】 | ✅私有定版(2026-12-05)
+| packages/ide | @yyc3/ide | 0.1.0 | 是 | 成员 | 3/24（React, TS） | 【未发布·私有】 | ✅私有定版+DEPRECATED 注记（ide 名归 DeepStack 裁决，本地旧线按 A 线先例）(2026-12-05)
 | packages/ui | @yyc3/ui | 0.1.0 | 是 | 成员 | 40/4（TS） | 【已发布】 |
-| packages/monitor | @yyc3/monitor | 0.1.0 | 是 | 成员 | 5/12（React, TS） | 【未发布·私有】 |
+| packages/monitor | @yyc3/monitor | 0.1.0 | 是 | 成员 | 5/12（React, TS） | 【未发布·私有】 | ✅私有定版(2026-12-05)
 | packages/core | @yyc3/core | 0.1.0 | 是 | 成员 | 2/5（TS） | 【已发布】 |
 | packages/shell | @yyc3/shell | 0.1.0 | 是 | 成员 | 5/8（React, TS） | 【已发布】 |
-| packages/business | @yyc3/business | 0.1.0 | 是 | 成员 | 2/6（React, TS） | 【未发布·私有】 |
-| packages/admin | @yyc3/admin | 0.1.0 | 是 | 成员 | 4/8（React, TS） | 【未发布·私有】 |
-| packages/ai-family | @yyc3/ai-family | 0.1.0 | 是 | 成员 | 4/10（React, TS） | 【未发布·私有】 |
-| packages/ai | @yyc3/ai | 0.1.0 | 是 | 成员 | 3/5（React, TS） | 【未发布·私有】 |
-| packages/ops | @yyc3/ops | 0.1.0 | 是 | 成员 | 4/7（React, TS） | 【未发布·私有】 |
-| packages/leisure-core | @yyc3/leisure-core | 0.1.0 | 是 | 成员 | 0/2（TS） | 【未发布·私有】 |
+| packages/business | @yyc3/business | 0.1.0 | 是 | 成员 | 2/6（React, TS） | 【未发布·私有】 | ✅私有定版(2026-12-05)
+| packages/admin | @yyc3/admin | 0.1.0 | 是 | 成员 | 4/8（React, TS） | 【未发布·私有】 | ✅私有定版(2026-12-05)
+| packages/ai-family | @yyc3/ai-family | 0.1.0 | 是 | 成员 | 4/10（React, TS） | 【未发布·私有】 | ✅私有定版(2026-12-05)
+| packages/ai | @yyc3/ai | 0.1.0 | 是 | 成员 | 3/5（React, TS） | 【未发布·私有】 | ✅私有定版(2026-12-05)
+| packages/ops | @yyc3/ops | 0.1.0 | 是 | 成员 | 4/7（React, TS） | 【未发布·私有】 | ✅私有定版(2026-12-05)
+| packages/leisure-core | @yyc3/leisure-core | 0.1.0 | 是 | 成员 | 0/2（TS） | 【未发布·私有】 | ✅私有定版(2026-12-05)
 | packages/store | @yyc3/store | 0.1.0 | 是 | 成员 | 1/6（TS） | 【已发布】 |
-| apps/full | @yyc3/app-full | 5.1.1 | 是 | 成员 | 6/4（React, Vite） | 【未发布·私有】 |
-| apps/standalone-dynasty | @yyc3/app-standalone-dynasty | 5.1.1 | 是 | 成员 | 3/4（React, Vite） | 【未发布·私有】 |
-| apps/token-console | @yyc3/token-console | 5.1.1 | 是 | 工作区根 | 0/0（—） | 【未发布·私有】 |
-| apps/standalone-monitor | @yyc3/app-standalone-monitor | 5.1.1 | 是 | 成员 | 3/4（React, Vite） | 【未发布·私有】 |
-| apps/standalone-ai-family | @yyc3/app-standalone-ai-family | 5.1.1 | 是 | 成员 | 3/4（React, Vite） | 【未发布·私有】 |
-| apps/standalone-admin | @yyc3/app-standalone-admin | 5.1.1 | 是 | 成员 | 3/4（React, Vite） | 【未发布·私有】 |
-| apps/standalone-dev | @yyc3/app-standalone-dev | 5.1.1 | 是 | 成员 | 3/4（React, Vite） | 【未发布·私有】 |
-| apps/standalone-ops | @yyc3/app-standalone-ops | 5.1.1 | 是 | 成员 | 3/4（React, Vite） | 【未发布·私有】 |
-| apps/standalone-ai | @yyc3/app-standalone-ai | 5.1.1 | 是 | 成员 | 3/4（React, Vite） | 【未发布·私有】 |
-| apps/token-console/apps/console | @yyc3/token-console-app | 5.1.1 | 是 | 成员 | 14/16（Next.js, React, TS） | 【未发布·私有】 |
+| apps/full | @yyc3/app-full | 5.1.1 | 是 | 成员 | 6/4（React, Vite） | 【未发布·私有】 | ✅私有定版(2026-12-05)
+| apps/standalone-dynasty | @yyc3/app-standalone-dynasty | 5.1.1 | 是 | 成员 | 3/4（React, Vite） | 【未发布·私有】 | ✅私有定版(2026-12-05)
+| apps/token-console | @yyc3/token-console | 5.1.1 | 是 | 工作区根 | 0/0（—） | 【未发布·私有】 | ✅私有定版(2026-12-05)
+| apps/standalone-monitor | @yyc3/app-standalone-monitor | 5.1.1 | 是 | 成员 | 3/4（React, Vite） | 【未发布·私有】 | ✅私有定版(2026-12-05)
+| apps/standalone-ai-family | @yyc3/app-standalone-ai-family | 5.1.1 | 是 | 成员 | 3/4（React, Vite） | 【未发布·私有】 | ✅私有定版(2026-12-05)
+| apps/standalone-admin | @yyc3/app-standalone-admin | 5.1.1 | 是 | 成员 | 3/4（React, Vite） | 【未发布·私有】 | ✅私有定版(2026-12-05)
+| apps/standalone-dev | @yyc3/app-standalone-dev | 5.1.1 | 是 | 成员 | 3/4（React, Vite） | 【未发布·私有】 | ✅私有定版(2026-12-05)
+| apps/standalone-ops | @yyc3/app-standalone-ops | 5.1.1 | 是 | 成员 | 3/4（React, Vite） | 【未发布·私有】 | ✅私有定版(2026-12-05)
+| apps/standalone-ai | @yyc3/app-standalone-ai | 5.1.1 | 是 | 成员 | 3/4（React, Vite） | 【未发布·私有】 | ✅私有定版(2026-12-05)
+| apps/token-console/apps/console | @yyc3/token-console-app | 5.1.1 | 是 | 成员 | 14/16（Next.js, React, TS） | 【未发布·私有】 | ✅私有定版(2026-12-05)
 
 **文件树 · packages/ui**（@yyc3/ui，已跟踪 57 个文件）
 
@@ -10826,8 +10826,8 @@ apps/token-console/apps/console/vitest.config.ts
 | 包目录 | 包名 | 版本 | private | workspace | 依赖/开发 | 发布状态 |
 |---|---|---|---|---|---|---|
 | . | @yyc3/ai-family-agent | 2.60.0 | 是 | — | 0/4（TS, Vite） | 【已发布】 |
-| examples/family-app-template | family-app-template | — | 是 | — | 1/0（—） | 【未发布·私有】 |
-| examples/embedded-kernel | embedded-kernel-example | — | 是 | — | 1/0（—） | 【未发布·私有】 |
+| examples/family-app-template | family-app-template | — | 是 | — | 1/0（—） | 【未发布·私有】 | ✅私有定版(2026-12-05)
+| examples/embedded-kernel | embedded-kernel-example | — | 是 | — | 1/0（—） | 【未发布·私有】 | ✅私有定版(2026-12-05)
 
 **文件树 · examples/family-app-template**（family-app-template，已跟踪 3 个文件）
 
@@ -10849,15 +10849,15 @@ examples/embedded-kernel/src/main.ts
 
 | 技能 | 位置 | 已跟踪文件数 | 发布状态 |
 |---|---|---|---|
-| bole | skills/bole | 4 | 【未上架】（无 hub 集市） |
-| grace | skills/grace | 4 | 【未上架】（无 hub 集市） |
-| grandmaster | skills/grandmaster | 4 | 【未上架】（无 hub 集市） |
-| guardian | skills/guardian | 4 | 【未上架】（无 hub 集市） |
-| prophet | skills/prophet | 4 | 【未上架】（无 hub 集市） |
-| qianhang | skills/qianhang | 4 | 【未上架】（无 hub 集市） |
-| shared | skills/shared | 13 | 【未上架】（无 hub 集市） |
-| thinker | skills/thinker | 4 | 【未上架】（无 hub 集市） |
-| tianshu | skills/tianshu | 4 | 【未上架】（无 hub 集市） |
+| bole | skills/bole | 4 | 【未上架】（无 hub 集市） | ✅D6 定案：无集市不适用，登记收口(2026-12-05)
+| grace | skills/grace | 4 | 【未上架】（无 hub 集市） | ✅D6 定案：无集市不适用，登记收口(2026-12-05)
+| grandmaster | skills/grandmaster | 4 | 【未上架】（无 hub 集市） | ✅D6 定案：无集市不适用，登记收口(2026-12-05)
+| guardian | skills/guardian | 4 | 【未上架】（无 hub 集市） | ✅D6 定案：无集市不适用，登记收口(2026-12-05)
+| prophet | skills/prophet | 4 | 【未上架】（无 hub 集市） | ✅D6 定案：无集市不适用，登记收口(2026-12-05)
+| qianhang | skills/qianhang | 4 | 【未上架】（无 hub 集市） | ✅D6 定案：无集市不适用，登记收口(2026-12-05)
+| shared | skills/shared | 13 | 【未上架】（无 hub 集市） | ✅D6 定案：无集市不适用，登记收口(2026-12-05)
+| thinker | skills/thinker | 4 | 【未上架】（无 hub 集市） | ✅D6 定案：无集市不适用，登记收口(2026-12-05)
+| tianshu | skills/tianshu | 4 | 【未上架】（无 hub 集市） | ✅D6 定案：无集市不适用，登记收口(2026-12-05)
 
 #### MCP · MCP服务域
 
@@ -10876,7 +10876,7 @@ skills/shared/mcp-tool/SKILL.md
 
 | 插件 | 目录 | 形态 | 版本 | 发布状态 |
 |---|---|---|---|---|
-| family-core | plugins/family-core | plugins-dir | — | 【未上架】（本地插件目录） |
+| family-core | plugins/family-core | plugins-dir | — | 【未上架】（本地插件目录） | ✅D6 定案：无集市不适用，登记收口(2026-12-05)
 
 **文件树 · plugins/family-core**（1 文件）
 
@@ -10892,8 +10892,8 @@ plugins/family-core/plugin.yaml
 
 | 包目录 | 包名 | 版本 | private | workspace | 依赖/开发 | 发布状态 |
 |---|---|---|---|---|---|---|
-| . | yyc3-family-pi | 0.34.0 | 是 | 工作区根 | 60/22（React, TS, Vite） | 【未发布·私有】 |
-| packages/bigmodel-sdk | @yyc3/bigmodel-sdk | 1.0.0 | 否 | 成员 | 0/2（TS） | 【未发布】 |
+| . | yyc3-family-pi | 0.34.0 | 是 | 工作区根 | 60/22（React, TS, Vite） | 【未发布·私有】 | ✅私有定版(2026-12-05)
+| packages/bigmodel-sdk | @yyc3/bigmodel-sdk | 1.0.0 | 否 | 成员 | 0/2（TS） | 【未发布】 | ✅私有定版（P38）(2026-12-05)
 
 **文件树 · packages/bigmodel-sdk**（@yyc3/bigmodel-sdk，已跟踪 41 个文件）
 
@@ -11032,7 +11032,7 @@ docs/YYC3-Family-AI-Agents-MCP/README.md
 
 | 包目录 | 包名 | 版本 | private | workspace | 依赖/开发 | 发布状态 |
 |---|---|---|---|---|---|---|
-| . | yyc3-ai-family | 2.0.0 | 是 | — | 48/16（React, TS, Vite） | 【未发布·私有】 |
+| . | yyc3-ai-family | 2.0.0 | 是 | — | 48/16（React, TS, Vite） | 【未发布·私有】 | ✅私有定版(2026-12-05)
 | bun-server | yyc3-ai-family-server | 2.1.0 | 否 | — | 2/1（—） | 【未发布】 |
 
 **文件树 · bun-server**（yyc3-ai-family-server，已跟踪 27 个文件）
@@ -11088,7 +11088,7 @@ bun-server/bigmodel-sdk/mcp/MCPToolBridge.ts
 
 | 包目录 | 包名 | 版本 | private | workspace | 依赖/开发 | 发布状态 |
 |---|---|---|---|---|---|---|
-| . | yyc3-ai-growth-companion | 3.0.0 | 是 | — | 88/32（ai, Hono, Next.js, openai, React） | 【未发布·私有】 |
+| . | yyc3-ai-growth-companion | 3.0.0 | 是 | — | 88/32（ai, Hono, Next.js, openai, React） | 【未发布·私有】 | ✅私有定版(2026-12-05)
 | backend | yyc3-ai-xiaoyu-backend | 1.0.0 | 否 | — | 24/16（Express, openai, TS） | 【未发布】 |
 | microservices/ai-service | yyc3-ai-service | 1.0.0 | 否 | — | 10/3（Hono, openai, TS） | 【未发布】 |
 | microservices/user-service | yyc3-user-service | 1.0.0 | 否 | — | 10/5（Hono, TS） | 【未发布】 |
@@ -11141,11 +11141,11 @@ microservices/user-service/src/index.ts
 
 | 包目录 | 包名 | 版本 | private | workspace | 依赖/开发 | 发布状态 |
 |---|---|---|---|---|---|---|
-| . | yyc3-xy-ai | 1.0.0 | 是 | — | 85/36（ai, Hono, Next.js, openai, React） | 【未发布·私有】 |
+| . | yyc3-xy-ai | 1.0.0 | 是 | — | 85/36（ai, Hono, Next.js, openai, React） | 【未发布·私有】 | ✅私有定版(2026-12-05)
 | backend | yyc3-ai-xiaoyu-backend | 1.0.0 | 否 | — | 21/16（Express, openai, TS） | 【未发布】 |
 | microservices/ai-service | yyc3-ai-service | 1.0.0 | 否 | — | 10/3（Hono, openai, TS） | 【未发布】 |
 | microservices/user-service | yyc3-user-service | 1.0.0 | 否 | — | 10/5（Hono, TS） | 【未发布】 |
-| analytics/dashboard | yyc3-analytics-dashboard | 1.0.0 | 是 | — | 27/6（Next.js, React, TS） | 【未发布·私有】 |
+| analytics/dashboard | yyc3-analytics-dashboard | 1.0.0 | 是 | — | 27/6（Next.js, React, TS） | 【未发布·私有】 | ✅私有定版(2026-12-05)
 | analytics/services/realtime-analytics | yyc3-realtime-analytics | 1.0.0 | 否 | — | 11/6（Hono, TS） | 【未发布】 |
 
 **文件树 · backend**（yyc3-ai-xiaoyu-backend，已跟踪 20 个文件）
@@ -11219,7 +11219,7 @@ analytics/services/realtime-analytics/src/services/realtime-processor.ts
 
 | 包目录 | 包名 | 版本 | private | workspace | 依赖/开发 | 发布状态 |
 |---|---|---|---|---|---|---|
-| . | yyc3-ai-intelligent-calling | 1.0.0 | 是 | — | 68/32（Next.js, openai, prisma, React, TS） | 【未发布·私有】 |
+| . | yyc3-ai-intelligent-calling | 1.0.0 | 是 | — | 68/32（Next.js, openai, prisma, React, TS） | 【未发布·私有】 | ✅私有定版(2026-12-05)
 
 #### MCP · MCP服务域
 
@@ -11289,7 +11289,7 @@ lib/mcp/types.ts
 
 | 包目录 | 包名 | 版本 | private | workspace | 依赖/开发 | 发布状态 |
 |---|---|---|---|---|---|---|
-| . | @yyc3/ai-system | 1.0.0 | 是 | 工作区根 | 70/32（React, TS, Vite） | 【未发布·私有】 |
+| . | @yyc3/ai-system | 1.0.0 | 是 | 工作区根 | 70/32（React, TS, Vite） | 【未发布·私有】 | ✅私有定版(2026-12-05)
 
 ### A-024 · personal/YYC3-Administration ✅已整理(2026-11-26)
 
@@ -11299,7 +11299,7 @@ lib/mcp/types.ts
 
 | 包目录 | 包名 | 版本 | private | workspace | 依赖/开发 | 发布状态 |
 |---|---|---|---|---|---|---|
-| . | @yyc3/my-mgmt | 1.0.7 | 是 | 工作区根 | 38/36（drizzle-orm, Hono, React, TS, Vite） | 【未发布·私有】 |
+| . | @yyc3/my-mgmt | 1.0.7 | 是 | 工作区根 | 38/36（drizzle-orm, Hono, React, TS, Vite） | 【未发布·私有】 | ✅D3 定案：私有定版终态（admin-shared 库化路线撤单备档）(2026-12-05)
 
 ### A-025 · personal/YYC3-Agent-Builder
 
@@ -11309,7 +11309,7 @@ lib/mcp/types.ts
 
 | 包目录 | 包名 | 版本 | private | workspace | 依赖/开发 | 发布状态 |
 |---|---|---|---|---|---|---|
-| . | yyc3-agent-builder | 0.1.2 | 是 | 工作区根 | 61/22（ai, drizzle-orm, Next.js, React, TS） | 【未发布·私有】 |
+| . | yyc3-agent-builder | 0.1.2 | 是 | 工作区根 | 61/22（ai, drizzle-orm, Next.js, React, TS） | 【未发布·私有】 | ✅私有定版(2026-12-05)
 
 ### A-026 · personal/YYC3-Agent-Core
 
@@ -11319,7 +11319,7 @@ lib/mcp/types.ts
 
 | 包目录 | 包名 | 版本 | private | workspace | 依赖/开发 | 发布状态 |
 |---|---|---|---|---|---|---|
-| packages/memory/plugins/openclaw/octopmemory | @octop-memory/openclaw | 0.9.0 | 否 | — | 0/3（TS） | 【未发布】 |
+| packages/memory/plugins/openclaw/octopmemory | @octop-memory/openclaw | 0.9.0 | 否 | — | 0/3（TS） | 【未发布】 | ✅私有定版·外部谱系登记（L3）(2026-12-05)
 
 **文件树 · packages/memory/plugins/openclaw/octopmemory**（@octop-memory/openclaw，已跟踪 25 个文件）
 
@@ -11355,7 +11355,7 @@ packages/memory/plugins/openclaw/octopmemory/tsconfig.json
 
 | 插件 | 目录 | 形态 | 版本 | 发布状态 |
 |---|---|---|---|---|
-| @octop-memory/openclaw | packages/memory/plugins/openclaw/octopmemory | plugin-package | 0.9.0 | 【未发布】 |
+| @octop-memory/openclaw | packages/memory/plugins/openclaw/octopmemory | plugin-package | 0.9.0 | 【未发布】 | ✅私有定版·外部谱系登记（L3）(2026-12-05)
 
 **文件树 · packages/memory/plugins/openclaw/octopmemory**（25 文件）
 
@@ -11395,7 +11395,7 @@ packages/memory/plugins/openclaw/octopmemory/tsconfig.json
 
 | 包目录 | 包名 | 版本 | private | workspace | 依赖/开发 | 发布状态 |
 |---|---|---|---|---|---|---|
-| . | yyc3-animation-robot | 0.4.2 | 是 | 工作区根 | 24/18（Next.js, React, TS） | 【未发布·私有】 |
+| . | yyc3-animation-robot | 0.4.2 | 是 | 工作区根 | 24/18（Next.js, React, TS） | 【未发布·私有】 | ✅私有定版(2026-12-05)
 | packages/ui | @yyc3/ui | 0.4.2 | 是 | 成员 | 0/2（React） | 【已发布】 |
 
 **文件树 · packages/ui**（@yyc3/ui，已跟踪 63 个文件）
@@ -11474,7 +11474,7 @@ packages/ui/src/lib/utils.ts
 
 | 包目录 | 包名 | 版本 | private | workspace | 依赖/开发 | 发布状态 |
 |---|---|---|---|---|---|---|
-| . | yyc3-auraflow | 1.0.0 | 是 | — | 65/10（Next.js, React, TS） | 【未发布·私有】 |
+| . | yyc3-auraflow | 1.0.0 | 是 | — | 65/10（Next.js, React, TS） | 【未发布·私有】 | ✅私有定版(2026-12-05)
 
 ### A-029 · personal/YYC3-Baby-MoYu
 
@@ -11484,7 +11484,7 @@ packages/ui/src/lib/utils.ts
 
 | 包目录 | 包名 | 版本 | private | workspace | 依赖/开发 | 发布状态 |
 |---|---|---|---|---|---|---|
-| . | yyc3-xy-unified | 1.0.0 | 是 | — | 65/29（ai, Next.js, React, TS） | 【未发布·私有】 |
+| . | yyc3-xy-unified | 1.0.0 | 是 | — | 65/29（ai, Next.js, React, TS） | 【未发布·私有】 | ✅私有定版(2026-12-05)
 
 ### A-030 · personal/YYC3-Borderless-Holographic-AI-Nexus
 
@@ -11494,7 +11494,7 @@ packages/ui/src/lib/utils.ts
 
 | 包目录 | 包名 | 版本 | private | workspace | 依赖/开发 | 发布状态 |
 |---|---|---|---|---|---|---|
-| . | yyc3-borderless-holographic-ai-nexus | 7.4.0 | 是 | 工作区根 | 45/16（React, TS, Vite） | 【未发布·私有】 |
+| . | yyc3-borderless-holographic-ai-nexus | 7.4.0 | 是 | 工作区根 | 45/16（React, TS, Vite） | 【未发布·私有】 | ✅私有定版(2026-12-05)
 
 ### A-031 · personal/YYC3-Bot
 
@@ -11504,14 +11504,14 @@ packages/ui/src/lib/utils.ts
 
 | 包目录 | 包名 | 版本 | private | workspace | 依赖/开发 | 发布状态 |
 |---|---|---|---|---|---|---|
-| . | yyc3-bot | 1.0.0 | 是 | 工作区根 | 60/16（Next.js, React, TS, Vite） | 【未发布·私有】 |
+| . | yyc3-bot | 1.0.0 | 是 | 工作区根 | 60/16（Next.js, React, TS, Vite） | 【未发布·私有】 | ✅私有定版(2026-12-05)
 | packages/ui | @yyc3/ui | 1.0.0 | 是 | 成员 | 8/0（—） | 【已发布】 |
 | packages/core | @yyc3/core | 1.0.0 | 是 | 成员 | 2/0（—） | 【已发布】 |
-| packages/tsconfig | @yyc3/tsconfig | 1.0.0 | 是 | 成员 | 0/0（—） | 【未发布·私有】 |
-| packages/eslint-config | @yyc3/eslint-config | 1.0.0 | 是 | 成员 | 6/0（—） | 【未发布·私有】 |
-| packages/ai | @yyc3/ai | 1.0.0 | 是 | 成员 | 1/0（—） | 【未发布·私有】 |
-| packages/hooks | @yyc3/hooks | 1.0.0 | 是 | 成员 | 0/0（—） | 【未发布·私有】 |
-| packages/i18n | @yyc3/i18n | 2.4.0 | 是 | 成员 | 0/0（—） | 【未发布·私有】 |
+| packages/tsconfig | @yyc3/tsconfig | 1.0.0 | 是 | 成员 | 0/0（—） | 【未发布·私有】 | ✅私有定版(2026-12-05)
+| packages/eslint-config | @yyc3/eslint-config | 1.0.0 | 是 | 成员 | 6/0（—） | 【未发布·私有】 | ✅私有定版(2026-12-05)
+| packages/ai | @yyc3/ai | 1.0.0 | 是 | 成员 | 1/0（—） | 【未发布·私有】 | ✅私有定版(2026-12-05)
+| packages/hooks | @yyc3/hooks | 1.0.0 | 是 | 成员 | 0/0（—） | 【未发布·私有】 | ✅私有定版(2026-12-05)
+| packages/i18n | @yyc3/i18n | 2.4.0 | 是 | 成员 | 0/0（—） | 【未发布·私有】 | ✅私有定版(2026-12-05)
 
 **文件树 · packages/ui**（@yyc3/ui，已跟踪 9 个文件）
 
@@ -11689,7 +11689,7 @@ MCP/settings.json
 
 | 包目录 | 包名 | 版本 | private | workspace | 依赖/开发 | 发布状态 |
 |---|---|---|---|---|---|---|
-| . | @yyc3/brain-computer-system | 3.1.0 | 是 | — | 58/22（TS, Vite） | 【未发布·私有】 |
+| . | @yyc3/brain-computer-system | 3.1.0 | 是 | — | 58/22（TS, Vite） | 【未发布·私有】 | ✅私有定版(2026-12-05)
 
 ### A-033 · personal/YYC3-Business-Management-System
 
@@ -11763,7 +11763,7 @@ packages/yyc3-cli/package.json
 | backend/services/api-service | yyc3-catering-api-service | 1.0.0 | 否 | 成员 | 7/10（TS） | 【未发布】 |
 | backend/services/notification-service | yyc3-notification-service | 1.0.0 | 否 | 成员 | 12/17（Express, TS） | 【未发布】 |
 | backend/services/api-gateway | api-gateway | 1.0.0 | 否 | 成员 | 13/16（Express, TS） | 【未发布】 |
-| backend/services/menu-service | yyc3-service-menu | 1.0.0 | 是 | 成员 | 15/23（Express, TS） | 【未发布·私有】 |
+| backend/services/menu-service | yyc3-service-menu | 1.0.0 | 是 | 成员 | 15/23（Express, TS） | 【未发布·私有】 | ✅私有定版(2026-12-05)
 | backend/services/payment-service | yyc3-service-payment | 1.0.0 | 否 | 成员 | 8/13（Express, TS） | 【未发布】 |
 | backend/services/chain-operation | @yyc3/chain-operation-service | 1.0.0 | 否 | 成员 | 16/14（Express, TS） | 【未发布】 |
 | backend/services/smart-ops-service | smart-ops-service | 1.0.0 | 否 | 成员 | 7/12（Express, TS） | 【未发布】 |
@@ -12948,7 +12948,7 @@ backend/services/user-service/tsconfig.json
 | 包目录 | 包名 | 版本 | private | workspace | 依赖/开发 | 发布状态 |
 |---|---|---|---|---|---|---|
 | . | yyc3-cloudpivot-intelli-matrix | 1.0.1 | 否 | 工作区根 | 75/30（Electron, React, TS, Vite） | 【未发布】 |
-| music-api | yyc3-music-api | 1.0.0 | 是 | 成员 | 2/0（Fastify） | 【未发布·私有】 |
+| music-api | yyc3-music-api | 1.0.0 | 是 | 成员 | 2/0（Fastify） | 【未发布·私有】 | ✅私有定版(2026-12-05)
 
 **文件树 · music-api**（yyc3-music-api，已跟踪 5 个文件）
 
@@ -12968,34 +12968,34 @@ music-api/src/server.js
 
 | 包目录 | 包名 | 版本 | private | workspace | 依赖/开发 | 发布状态 |
 |---|---|---|---|---|---|---|
-| . | yyc3-cloudpivot-intelli-matrix | 1.0.0 | 是 | 工作区根 | 0/20（TS, Vite） | 【未发布·私有】 |
-| packages/plugin-target | @yyc3/plugin-target | 1.0.0 | 否 | 成员 | 0/0（—） | 【未发布】 |
-| packages/plugin-marketing | @yyc3/plugin-marketing | 1.0.0 | 否 | 成员 | 0/0（—） | 【未发布】 |
-| packages/plugin-business | @yyc3/plugin-business | 1.0.0 | 否 | 成员 | 0/0（—） | 【未发布】 |
+| . | yyc3-cloudpivot-intelli-matrix | 1.0.0 | 是 | 工作区根 | 0/20（TS, Vite） | 【未发布·私有】 | ✅私有定版(2026-12-05)
+| packages/plugin-target | @yyc3/plugin-target | 1.0.0 | 否 | 成员 | 0/0（—） | 【未发布】 | ✅D10 定案：已知限制登记（菜单/页面脱节 + hub 命令空占位，下次发版随批补 metadata）(2026-12-05)
+| packages/plugin-marketing | @yyc3/plugin-marketing | 1.0.0 | 否 | 成员 | 0/0（—） | 【未发布】 | ✅D10 定案：已知限制登记（菜单/页面脱节 + hub 命令空占位，下次发版随批补 metadata）(2026-12-05)
+| packages/plugin-business | @yyc3/plugin-business | 1.0.0 | 否 | 成员 | 0/0（—） | 【未发布】 | ✅D10 定案：已知限制登记（菜单/页面脱节 + hub 命令空占位，下次发版随批补 metadata）(2026-12-05)
 | packages/plugin-ai | @yyc3/plugin-ai | 1.0.0 | 否 | 成员 | 0/0（—） | 【未发布】 |
 | packages/shell | @yyc3/shell | 1.1.0 | 否 | 成员 | 0/2（TS） | 【已发布】 |
 | packages/plugin-ops | @yyc3/plugin-ops | 1.0.0 | 否 | 成员 | 0/0（—） | 【未发布】 |
 | packages/plugin-dev | @yyc3/plugin-dev | 1.0.0 | 否 | 成员 | 0/0（—） | 【未发布】 |
 | packages/plugin-monitor | @yyc3/plugin-monitor | 1.0.0 | 否 | 成员 | 0/0（—） | 【未发布】 |
-| packages/plugin-cost | @yyc3/plugin-cost | 1.0.0 | 否 | 成员 | 0/0（—） | 【未发布】 |
+| packages/plugin-cost | @yyc3/plugin-cost | 1.0.0 | 否 | 成员 | 0/0（—） | 【未发布】 | ✅D10 定案：已知限制登记（菜单/页面脱节 + hub 命令空占位，下次发版随批补 metadata）(2026-12-05)
 | packages/plugin-admin | @yyc3/plugin-admin | 1.0.0 | 否 | 成员 | 0/0（—） | 【未发布】 |
-| packages/plugin-prompt | @yyc3/plugin-prompt | 1.0.0 | 否 | 成员 | 0/0（—） | 【未发布】 |
-| packages/plugin-llm | @yyc3/plugin-llm | 1.0.0 | 否 | 成员 | 0/0（—） | 【未发布】 |
+| packages/plugin-prompt | @yyc3/plugin-prompt | 1.0.0 | 否 | 成员 | 0/0（—） | 【未发布】 | ✅D10 定案：已知限制登记（菜单/页面脱节 + hub 命令空占位，下次发版随批补 metadata）(2026-12-05)
+| packages/plugin-llm | @yyc3/plugin-llm | 1.0.0 | 否 | 成员 | 0/0（—） | 【未发布】 | ✅D10 定案：已知限制登记（菜单/页面脱节 + hub 命令空占位，下次发版随批补 metadata）(2026-12-05)
 | packages/plugin-ai-family | @yyc3/plugin-ai-family | 1.1.0 | 否 | 成员 | 0/1（—） | 【已发布】 |
-| apps/full | @yyc3/app-full | 1.0.0 | 是 | 成员 | 4/4（React, Vite） | 【未发布·私有】 |
-| apps/standalone-business | @yyc3/app-standalone-business | 1.0.0 | 是 | 成员 | 4/4（React, Vite） | 【未发布·私有】 |
-| apps/standalone-monitor | @yyc3/app-standalone-monitor | 1.0.0 | 是 | 成员 | 4/4（React, Vite） | 【未发布·私有】 |
-| apps/standalone-ai-family | @yyc3/app-standalone-ai-family | 1.0.0 | 是 | 成员 | 5/4（React, Vite） | 【未发布·私有】 |
-| apps/standalone-admin | @yyc3/app-standalone-admin | 1.0.0 | 是 | 成员 | 4/4（React, Vite） | 【未发布·私有】 |
-| apps/standalone-dev | @yyc3/app-standalone-dev | 1.0.0 | 是 | 成员 | 4/4（React, Vite） | 【未发布·私有】 |
-| apps/standalone-ops | @yyc3/app-standalone-ops | 1.0.0 | 是 | 成员 | 4/4（React, Vite） | 【未发布·私有】 |
-| apps/standalone-ai | @yyc3/app-standalone-ai | 1.0.0 | 是 | 成员 | 4/4（React, Vite） | 【未发布·私有】 |
-| i18n/packages/plugin-package-contract | @openclaw/plugin-package-contract | 0.0.0-private | 是 | 成员 | 0/0（—） | 【未发布·私有】 |
-| i18n/packages/clawdbot | clawdbot | 2026.2.12 | 否 | 成员 | 1/0（—） | 【未发布】 |
-| i18n/packages/moltbot | moltbot | 2026.2.12 | 否 | 成员 | 1/0（—） | 【未发布】 |
-| i18n/packages/memory-host-sdk | @openclaw/memory-host-sdk | 0.0.0-private | 是 | 成员 | 0/0（—） | 【未发布·私有】 |
+| apps/full | @yyc3/app-full | 1.0.0 | 是 | 成员 | 4/4（React, Vite） | 【未发布·私有】 | ✅私有定版(2026-12-05)
+| apps/standalone-business | @yyc3/app-standalone-business | 1.0.0 | 是 | 成员 | 4/4（React, Vite） | 【未发布·私有】 | ✅私有定版(2026-12-05)
+| apps/standalone-monitor | @yyc3/app-standalone-monitor | 1.0.0 | 是 | 成员 | 4/4（React, Vite） | 【未发布·私有】 | ✅私有定版(2026-12-05)
+| apps/standalone-ai-family | @yyc3/app-standalone-ai-family | 1.0.0 | 是 | 成员 | 5/4（React, Vite） | 【未发布·私有】 | ✅私有定版(2026-12-05)
+| apps/standalone-admin | @yyc3/app-standalone-admin | 1.0.0 | 是 | 成员 | 4/4（React, Vite） | 【未发布·私有】 | ✅私有定版(2026-12-05)
+| apps/standalone-dev | @yyc3/app-standalone-dev | 1.0.0 | 是 | 成员 | 4/4（React, Vite） | 【未发布·私有】 | ✅私有定版(2026-12-05)
+| apps/standalone-ops | @yyc3/app-standalone-ops | 1.0.0 | 是 | 成员 | 4/4（React, Vite） | 【未发布·私有】 | ✅私有定版(2026-12-05)
+| apps/standalone-ai | @yyc3/app-standalone-ai | 1.0.0 | 是 | 成员 | 4/4（React, Vite） | 【未发布·私有】 | ✅私有定版(2026-12-05)
+| i18n/packages/plugin-package-contract | @openclaw/plugin-package-contract | 0.0.0-private | 是 | 成员 | 0/0（—） | 【未发布·私有】 | ✅废弃归档·外部谱系登记（P17 openclaw 外部）(2026-12-05)
+| i18n/packages/clawdbot | clawdbot | 2026.2.12 | 否 | 成员 | 1/0（—） | 【未发布】 | ✅废弃归档·外部谱系登记（P17 openclaw 外部）(2026-12-05)
+| i18n/packages/moltbot | moltbot | 2026.2.12 | 否 | 成员 | 1/0（—） | 【未发布】 | ✅废弃归档·外部谱系登记（P17 openclaw 外部）(2026-12-05)
+| i18n/packages/memory-host-sdk | @openclaw/memory-host-sdk | 0.0.0-private | 是 | 成员 | 0/0（—） | 【未发布·私有】 | ✅废弃归档·外部谱系登记（P17 openclaw 外部）(2026-12-05)
 | i18n/packages/i18n-core | @yyc3/i18n-core | 2.0.1 | 否 | 成员 | 0/8（TS） | 【已发布】 |
-| i18n/packages/i18n-core/examples/vite-react-zh-cn | yyc3-i18n-example-zh-cn | 1.0.0 | 是 | 成员 | 3/5（React, TS, Vite） | 【未发布·私有】 |
+| i18n/packages/i18n-core/examples/vite-react-zh-cn | yyc3-i18n-example-zh-cn | 1.0.0 | 是 | 成员 | 3/5（React, TS, Vite） | 【未发布·私有】 | ✅私有定版(2026-12-05)
 
 **文件树 · packages/plugin-target**（@yyc3/plugin-target，已跟踪 9 个文件）
 
@@ -13516,17 +13516,17 @@ i18n/packages/i18n-core/examples/vite-react-zh-cn/vite.config.ts
 
 | 插件 | 目录 | 形态 | 版本 | 发布状态 |
 |---|---|---|---|---|
-| @yyc3/plugin-target | packages/plugin-target | plugin-package | 1.0.0 | 【未发布】 |
-| @yyc3/plugin-marketing | packages/plugin-marketing | plugin-package | 1.0.0 | 【未发布】 |
-| @yyc3/plugin-business | packages/plugin-business | plugin-package | 1.0.0 | 【未发布】 |
+| @yyc3/plugin-target | packages/plugin-target | plugin-package | 1.0.0 | 【未发布】 | ✅D10 定案：已知限制登记（菜单/页面脱节 + hub 命令空占位，下次发版随批补 metadata）(2026-12-05)
+| @yyc3/plugin-marketing | packages/plugin-marketing | plugin-package | 1.0.0 | 【未发布】 | ✅D10 定案：已知限制登记（菜单/页面脱节 + hub 命令空占位，下次发版随批补 metadata）(2026-12-05)
+| @yyc3/plugin-business | packages/plugin-business | plugin-package | 1.0.0 | 【未发布】 | ✅D10 定案：已知限制登记（菜单/页面脱节 + hub 命令空占位，下次发版随批补 metadata）(2026-12-05)
 | @yyc3/plugin-ai | packages/plugin-ai | plugin-package | 1.0.0 | 【未发布】 |
 | @yyc3/plugin-ops | packages/plugin-ops | plugin-package | 1.0.0 | 【未发布】 |
 | @yyc3/plugin-dev | packages/plugin-dev | plugin-package | 1.0.0 | 【未发布】 |
 | @yyc3/plugin-monitor | packages/plugin-monitor | plugin-package | 1.0.0 | 【未发布】 |
-| @yyc3/plugin-cost | packages/plugin-cost | plugin-package | 1.0.0 | 【未发布】 |
+| @yyc3/plugin-cost | packages/plugin-cost | plugin-package | 1.0.0 | 【未发布】 | ✅D10 定案：已知限制登记（菜单/页面脱节 + hub 命令空占位，下次发版随批补 metadata）(2026-12-05)
 | @yyc3/plugin-admin | packages/plugin-admin | plugin-package | 1.0.0 | 【未发布】 |
-| @yyc3/plugin-prompt | packages/plugin-prompt | plugin-package | 1.0.0 | 【未发布】 |
-| @yyc3/plugin-llm | packages/plugin-llm | plugin-package | 1.0.0 | 【未发布】 |
+| @yyc3/plugin-prompt | packages/plugin-prompt | plugin-package | 1.0.0 | 【未发布】 | ✅D10 定案：已知限制登记（菜单/页面脱节 + hub 命令空占位，下次发版随批补 metadata）(2026-12-05)
+| @yyc3/plugin-llm | packages/plugin-llm | plugin-package | 1.0.0 | 【未发布】 | ✅D10 定案：已知限制登记（菜单/页面脱节 + hub 命令空占位，下次发版随批补 metadata）(2026-12-05)
 | @yyc3/plugin-ai-family | packages/plugin-ai-family | plugin-package | 1.1.0 | 【已发布】 |
 | @openclaw/plugin-package-contract | i18n/packages/plugin-package-contract | plugin-package | 0.0.0-private | 【未发布】 |
 
@@ -13704,21 +13704,21 @@ i18n/packages/plugin-package-contract/src/index.ts
 
 | 包目录 | 包名 | 版本 | private | workspace | 依赖/开发 | 发布状态 |
 |---|---|---|---|---|---|---|
-| . | @yyc3/apps-monorepo | 1.0.0 | 是 | 工作区根 | 0/0（—） | 【未发布·私有】 |
+| . | @yyc3/apps-monorepo | 1.0.0 | 是 | 工作区根 | 0/0（—） | 【未发布·私有】 | ✅私有定版(2026-12-05)
 | YYC3-CloudPivot-Intelli-Matrix | yyc3-cloudpivot-intelli-matrix | 3.4.1 | 否 | 工作区根 | 83/36（Electron, React, TS, Vite） | 【未发布】 |
 | packages/ui | @yyc3/ui | 0.1.0 | 是 | 成员 | 41/4（TS） | 【已发布】 |
-| packages/database | @yyc3/database | 0.1.0 | 是 | 成员 | 1/2（TS） | 【未发布·私有】 |
-| packages/shared | @yyc3/shared | 0.1.0 | 是 | 成员 | 1/3（TS） | 【未发布·私有】 |
-| apps/yyc3-music | yyc3-music | 1.0.0 | 否 | 工作区根 | 86/35（Electron, React, TS, Vite） | 【未发布】 |
-| apps/yyc3-monitor | yyc3-monitor | 1.0.0 | 否 | 工作区根 | 86/35（Electron, React, TS, Vite） | 【未发布】 |
-| apps/yyc3-admin | yyc3-admin | 1.0.0 | 否 | 工作区根 | 86/35（Electron, React, TS, Vite） | 【未发布】 |
-| apps/yyc3-gateway | yyc3-gateway | 1.0.0 | 否 | 工作区根 | 86/35（Electron, React, TS, Vite） | 【未发布】 |
-| apps/yyc3-dev | yyc3-dev | 1.0.0 | 否 | 工作区根 | 86/35（Electron, React, TS, Vite） | 【未发布】 |
-| apps/yyc3-ops | yyc3-ops | 1.0.0 | 否 | 工作区根 | 86/35（Electron, React, TS, Vite） | 【未发布】 |
-| apps/yyc3-comic-drama | yyc3-comic-drama | 1.0.0 | 否 | 工作区根 | 87/35（Electron, React, TS, Vite） | 【未发布】 |
-| apps/yyc3-ai-family | yyc3-ai-family | 1.0.0 | 否 | 工作区根 | 87/35（Electron, React, TS, Vite） | 【未发布】 |
-| apps/yyc3-ai-assistant | yyc3-ai-assistant | 1.0.0 | 否 | 工作区根 | 86/35（Electron, React, TS, Vite） | 【未发布】 |
-| apps/yyc3-digital-human | yyc3-digital-human | 1.0.0 | 否 | 工作区根 | 86/35（Electron, React, TS, Vite） | 【未发布】 |
+| packages/database | @yyc3/database | 0.1.0 | 是 | 成员 | 1/2（TS） | 【未发布·私有】 | ✅私有定版(2026-12-05)
+| packages/shared | @yyc3/shared | 0.1.0 | 是 | 成员 | 1/3（TS） | 【未发布·私有】 | ✅私有定版(2026-12-05)
+| apps/yyc3-music | yyc3-music | 1.0.0 | 否 | 工作区根 | 86/35（Electron, React, TS, Vite） | 【未发布】 | ✅私有定版（P28 应用）(2026-12-05)
+| apps/yyc3-monitor | yyc3-monitor | 1.0.0 | 否 | 工作区根 | 86/35（Electron, React, TS, Vite） | 【未发布】 | ✅私有定版（P28 应用）(2026-12-05)
+| apps/yyc3-admin | yyc3-admin | 1.0.0 | 否 | 工作区根 | 86/35（Electron, React, TS, Vite） | 【未发布】 | ✅私有定版（P28 应用）(2026-12-05)
+| apps/yyc3-gateway | yyc3-gateway | 1.0.0 | 否 | 工作区根 | 86/35（Electron, React, TS, Vite） | 【未发布】 | ✅私有定版（P28 应用）(2026-12-05)
+| apps/yyc3-dev | yyc3-dev | 1.0.0 | 否 | 工作区根 | 86/35（Electron, React, TS, Vite） | 【未发布】 | ✅私有定版（P28 应用）(2026-12-05)
+| apps/yyc3-ops | yyc3-ops | 1.0.0 | 否 | 工作区根 | 86/35（Electron, React, TS, Vite） | 【未发布】 | ✅私有定版（P28 应用）(2026-12-05)
+| apps/yyc3-comic-drama | yyc3-comic-drama | 1.0.0 | 否 | 工作区根 | 87/35（Electron, React, TS, Vite） | 【未发布】 | ✅私有定版（P28 应用）(2026-12-05)
+| apps/yyc3-ai-family | yyc3-ai-family | 1.0.0 | 否 | 工作区根 | 87/35（Electron, React, TS, Vite） | 【未发布】 | ✅私有定版（P28 应用）(2026-12-05)
+| apps/yyc3-ai-assistant | yyc3-ai-assistant | 1.0.0 | 否 | 工作区根 | 86/35（Electron, React, TS, Vite） | 【未发布】 | ✅私有定版（P28 应用）(2026-12-05)
+| apps/yyc3-digital-human | yyc3-digital-human | 1.0.0 | 否 | 工作区根 | 86/35（Electron, React, TS, Vite） | 【未发布】 | ✅私有定版（P28 应用）(2026-12-05)
 
 **文件树 · packages/ui**（@yyc3/ui，已跟踪 51 个文件）
 
@@ -13870,7 +13870,7 @@ packages/shared/tsconfig.json
 
 | 包目录 | 包名 | 版本 | private | workspace | 依赖/开发 | 发布状态 |
 |---|---|---|---|---|---|---|
-| . | yyc3-club-ops | 0.1.0 | 是 | 工作区根 | 58/19（Hono, Next.js, React, TS） | 【未发布·私有】 |
+| . | yyc3-club-ops | 0.1.0 | 是 | 工作区根 | 58/19（Hono, Next.js, React, TS） | 【未发布·私有】 | ✅私有定版(2026-12-05)
 
 ### A-042 · personal/YYC3-Clube-Management-System
 
@@ -13880,8 +13880,8 @@ packages/shared/tsconfig.json
 
 | 包目录 | 包名 | 版本 | private | workspace | 依赖/开发 | 发布状态 |
 |---|---|---|---|---|---|---|
-| . | yyc3-clube-system | 0.1.0 | 是 | 工作区根 | 76/38（Express, Next.js, React, TS） | 【未发布·私有】 |
-| mobile-app | ktv-admin-mobile | 1.0.0 | 是 | 成员 | 15/2（React, TS） | 【未发布·私有】 |
+| . | yyc3-clube-system | 0.1.0 | 是 | 工作区根 | 76/38（Express, Next.js, React, TS） | 【未发布·私有】 | ✅私有定版(2026-12-05)
+| mobile-app | ktv-admin-mobile | 1.0.0 | 是 | 成员 | 15/2（React, TS） | 【未发布·私有】 | ✅私有定版(2026-12-05)
 | monitoring | yyc3-monitoring | 1.0.0 | 否 | 成员 | 0/0（—） | 【未发布】 |
 | scripts/diagnostics | problems-and-diagnostics-toolkit | 1.0.0 | 否 | 成员 | 6/0（—） | 【未发布】 |
 
@@ -13935,27 +13935,27 @@ scripts/diagnostics/setup-diagnostics.sh
 
 | 包目录 | 包名 | 版本 | private | workspace | 依赖/开发 | 发布状态 |
 |---|---|---|---|---|---|---|
-| . | yyc3-component-library | 1.0.0 | 是 | 工作区根 | 0/25（TS） | 【未发布·私有】 |
+| . | yyc3-component-library | 1.0.0 | 是 | 工作区根 | 0/25（TS） | 【未发布·私有】 | ✅私有定版(2026-12-05)
 | packages/music | @yyc3/music | 1.0.1 | 否 | 成员 | 49/4（Next.js, React, TS） | 【未发布】 |
 | packages/ui | @yyc3/ui | 2.2.0 | 否 | 成员 | 46/6（Next.js, TS） | 【已发布】（2026-12-05 S3 发布 2.2.0：11 原语+2 模板，CL PR#90-#92/#97） |
-| packages/design | @yyc3/design | 1.0.1 | 否 | 成员 | 10/4（Next.js, React, TS） | 【未发布】 |
+| packages/design | @yyc3/design | 1.0.1 | 否 | 成员 | 10/4（Next.js, React, TS） | 【未发布】 | ✅D5 定案：私有定版豁免（覆盖率铁律 85 对发布物无差别适用，XL 冲刺列批次③可选路径）(2026-12-05)
 | packages/city | @yyc3/city | 1.0.1 | 否 | 成员 | 7/5（Next.js, React, TS） | 【未发布】 |
-| packages/financial | @yyc3/financial | 1.0.1 | 否 | 成员 | 8/4（React, TS） | 【未发布】 |
+| packages/financial | @yyc3/financial | 1.0.1 | 否 | 成员 | 8/4（React, TS） | 【未发布】 | ✅D5 定案：私有定版豁免（覆盖率铁律 85 对发布物无差别适用，XL 冲刺列批次③可选路径）(2026-12-05)
 | packages/web-ui | @yyc3/web-ui | 1.1.0 | 否 | 成员 | 1/5（React, TS） | 【未发布】 |
 | packages/education | @yyc3/education | 1.0.1 | 否 | 成员 | 15/5（Next.js, openai, React, TS） | 【未发布】 |
-| packages/business | @yyc3/business | 1.0.1 | 否 | 成员 | 3/3（TS） | 【未发布】 |
+| packages/business | @yyc3/business | 1.0.1 | 否 | 成员 | 3/3（TS） | 【未发布】 | ✅D8 定案：DEPRECATED 归档（packages/business/DEPRECATED.md 随批，目录保留）(2026-12-05)
 | packages/admin | @yyc3/admin | 1.0.1 | 否 | 成员 | 10/4（Next.js, React, TS） | 【未发布】 |
 | packages/layouts | @yyc3/layouts | 1.0.1 | 否 | 成员 | 7/3（Next.js, TS） | 【未发布】 |
 | packages/theme | @yyc3/theme | 2.2.0 | 否 | 成员 | 1/8（React, TS） | 【已发布】 |
 | packages/ai | @yyc3/ai | 1.0.1 | 否 | 成员 | 53/4（Next.js, React, TS） | 【未发布】 |
 | packages/icons | @yyc3/icons | 0.2.0 | 否 | 成员 | 0/2（TS） | 【未发布】 |
-| packages/cloud | @yyc3/cloud | 1.0.1 | 否 | 成员 | 9/4（Next.js, React, TS） | 【未发布】 |
+| packages/cloud | @yyc3/cloud | 1.0.1 | 否 | 成员 | 9/4（Next.js, React, TS） | 【未发布】 | ✅D5 定案：私有定版豁免（覆盖率铁律 85 对发布物无差别适用，XL 冲刺列批次③可选路径）(2026-12-05)
 | packages/medical | @yyc3/medical | 1.0.1 | 否 | 成员 | 15/6（Next.js, React, TS） | 【未发布】 |
 | packages/lib | @yyc3/lib | 0.5.0 | 否 | 成员 | 2/5（React, TS） | 【已发布】（2026-12-05 S3 发布 0.5.0：三批 30 件 services+validations+infra，CL PR#93-#95/#97） |
 | packages/effects | @yyc3/effects | 1.0.1 | 否 | 成员 | 5/4（TS） | 【已发布】 |
-| apps/storybook | storybook | 1.0.0 | 是 | 成员 | 14/11（Next.js, React, TS, Vite） | 【未发布·私有】 |
-| apps/playground | playground | 1.0.0 | 是 | 成员 | 12/5（Next.js, React, TS, Vite） | 【未发布·私有】 |
-| apps/admin | @yyc3/app-admin | 0.0.0 | 是 | 成员 | 21/8（Next.js, React, TS） | 【未发布·私有】 |
+| apps/storybook | storybook | 1.0.0 | 是 | 成员 | 14/11（Next.js, React, TS, Vite） | 【未发布·私有】 | ✅私有定版(2026-12-05)
+| apps/playground | playground | 1.0.0 | 是 | 成员 | 12/5（Next.js, React, TS, Vite） | 【未发布·私有】 | ✅私有定版(2026-12-05)
+| apps/admin | @yyc3/app-admin | 0.0.0 | 是 | 成员 | 21/8（Next.js, React, TS） | 【未发布·私有】 | ✅私有定版(2026-12-05)
 
 **文件树 · packages/music**（@yyc3/music，已跟踪 372 个文件）
 
@@ -16905,7 +16905,7 @@ apps/admin/tsconfig.json
 
 | 包目录 | 包名 | 版本 | private | workspace | 依赖/开发 | 发布状态 |
 |---|---|---|---|---|---|---|
-| . | yyc3-app-customer-care-center | 1.0.0 | 是 | — | 32/21（Next.js, React, TS） | 【未发布·私有】 |
+| . | yyc3-app-customer-care-center | 1.0.0 | 是 | — | 32/21（Next.js, React, TS） | 【未发布·私有】 | ✅私有定版(2026-12-05)
 
 ### A-045 · personal/YYC3-Customer-Care-Center
 
@@ -16915,7 +16915,7 @@ apps/admin/tsconfig.json
 
 | 包目录 | 包名 | 版本 | private | workspace | 依赖/开发 | 发布状态 |
 |---|---|---|---|---|---|---|
-| . | yyc3-app-customer-care-center | 1.1.0 | 是 | — | 29/23（Next.js, React, TS, Vite） | 【未发布·私有】 |
+| . | yyc3-app-customer-care-center | 1.1.0 | 是 | — | 29/23（Next.js, React, TS, Vite） | 【未发布·私有】 | ✅私有定版(2026-12-05)
 
 ### A-046 · personal/YYC3-D-MusAI
 
@@ -16925,11 +16925,11 @@ apps/admin/tsconfig.json
 
 | 包目录 | 包名 | 版本 | private | workspace | 依赖/开发 | 发布状态 |
 |---|---|---|---|---|---|---|
-| . | musai | 1.0.0 | 是 | 工作区根 | 0/0（—） | 【未发布·私有】 |
-| mobile-app | musai-mobile | 1.0.0 | 是 | 成员 | 22/13（React, TS） | 【未发布·私有】 |
-| frontend | musai-frontend | 1.0.0 | 是 | 成员 | 30/26（React, TS, Vite） | 【未发布·私有】 |
-| backend | musai-backend | 1.0.0 | 否 | 成员 | 16/19（Express, TS） | 【未发布】 |
-| shared | @dmusic/shared | 1.0.0 | 是 | 成员 | 0/0（—） | 【未发布·私有】 |
+| . | musai | 1.0.0 | 是 | 工作区根 | 0/0（—） | 【未发布·私有】 | ✅私有定版(2026-12-05)
+| mobile-app | musai-mobile | 1.0.0 | 是 | 成员 | 22/13（React, TS） | 【未发布·私有】 | ✅私有定版(2026-12-05)
+| frontend | musai-frontend | 1.0.0 | 是 | 成员 | 30/26（React, TS, Vite） | 【未发布·私有】 | ✅私有定版(2026-12-05)
+| backend | musai-backend | 1.0.0 | 否 | 成员 | 16/19（Express, TS） | 【未发布】 | ✅私有定版（P35 backend）(2026-12-05)
+| shared | @dmusic/shared | 1.0.0 | 是 | 成员 | 0/0（—） | 【未发布·私有】 | ✅私有定版(2026-12-05)
 
 **文件树 · mobile-app**（musai-mobile，已跟踪 129 个文件）
 
@@ -17329,8 +17329,8 @@ shared/types/user.ts
 
 | 包目录 | 包名 | 版本 | private | workspace | 依赖/开发 | 发布状态 |
 |---|---|---|---|---|---|---|
-| . | @figma/my-make-file | 0.0.1 | 是 | 工作区根 | 55/17（TS, Vite） | 【未发布·私有】 |
-| src/app/components/ai-assistant | @yyc3/ai-assistant | 2.0.0 | 是 | 成员 | 0/0（—） | 【未发布·私有】 |
+| . | @figma/my-make-file | 0.0.1 | 是 | 工作区根 | 55/17（TS, Vite） | 【未发布·私有】 | ✅私有定版(2026-12-05)
+| src/app/components/ai-assistant | @yyc3/ai-assistant | 2.0.0 | 是 | 成员 | 0/0（—） | 【未发布·私有】 | ✅私有定版·项目内模块降级登记(2026-12-05)
 
 **文件树 · src/app/components/ai-assistant**（@yyc3/ai-assistant，已跟踪 33 个文件）
 
@@ -17378,7 +17378,7 @@ src/app/components/ai-assistant/ui/utils.ts
 
 | 包目录 | 包名 | 版本 | private | workspace | 依赖/开发 | 发布状态 |
 |---|---|---|---|---|---|---|
-| . | yyc3-admin | 0.1.0 | 是 | 工作区根 | 112/23（Express, Next.js, openai, React, TS） | 【未发布·私有】 |
+| . | yyc3-admin | 0.1.0 | 是 | 工作区根 | 112/23（Express, Next.js, openai, React, TS） | 【未发布·私有】 | ✅私有定版(2026-12-05)
 | package-ui | @yyc3/ui | 2.0.0 | 否 | 成员 | 4/6（TS） | 【已发布】 |
 | backend | yanyu-cloud-backend | 1.0.0 | 否 | 成员 | 21/20（Express, openai, TS） | 【未发布】 |
 | scripts | yanyu-cloud-scripts | 1.0.0 | 否 | 成员 | 6/16（Next.js, React, TS） | 【未发布】 |
@@ -17652,27 +17652,27 @@ design-system/tsconfig.json
 
 | 包目录 | 包名 | 版本 | private | workspace | 依赖/开发 | 发布状态 |
 |---|---|---|---|---|---|---|
-| . | @yyc3/monorepo | 1.0.0 | 是 | 工作区根 | 0/0（—） | 【未发布·私有】 |
-| packages/ide | @yyc3/ide | 0.1.0 | 是 | 成员 | 3/24（React, TS） | 【未发布·私有】 |
+| . | @yyc3/monorepo | 1.0.0 | 是 | 工作区根 | 0/0（—） | 【未发布·私有】 | ✅私有定版(2026-12-05)
+| packages/ide | @yyc3/ide | 0.1.0 | 是 | 成员 | 3/24（React, TS） | 【未发布·私有】 | ✅私有定版+DEPRECATED 注记（ide 名归 DeepStack 裁决，本地旧线按 A 线先例）(2026-12-05)
 | packages/ui | @yyc3/ui | 0.1.0 | 是 | 成员 | 40/4（TS） | 【已发布】 |
-| packages/monitor | @yyc3/monitor | 0.1.0 | 是 | 成员 | 5/12（React, TS） | 【未发布·私有】 |
+| packages/monitor | @yyc3/monitor | 0.1.0 | 是 | 成员 | 5/12（React, TS） | 【未发布·私有】 | ✅私有定版(2026-12-05)
 | packages/core | @yyc3/core | 0.1.0 | 是 | 成员 | 2/5（TS） | 【已发布】 |
 | packages/shell | @yyc3/shell | 0.1.0 | 是 | 成员 | 5/8（React, TS） | 【已发布】 |
-| packages/business | @yyc3/business | 0.1.0 | 是 | 成员 | 2/6（React, TS） | 【未发布·私有】 |
-| packages/admin | @yyc3/admin | 0.1.0 | 是 | 成员 | 4/8（React, TS） | 【未发布·私有】 |
-| packages/ai-family | @yyc3/ai-family | 0.1.0 | 是 | 成员 | 4/10（React, TS） | 【未发布·私有】 |
+| packages/business | @yyc3/business | 0.1.0 | 是 | 成员 | 2/6（React, TS） | 【未发布·私有】 | ✅私有定版(2026-12-05)
+| packages/admin | @yyc3/admin | 0.1.0 | 是 | 成员 | 4/8（React, TS） | 【未发布·私有】 | ✅私有定版(2026-12-05)
+| packages/ai-family | @yyc3/ai-family | 0.1.0 | 是 | 成员 | 4/10（React, TS） | 【未发布·私有】 | ✅私有定版(2026-12-05)
 | packages/theme | @yyc3/theme | 0.1.0 | 是 | 成员 | 0/1（TS） | 【已发布】 |
-| packages/ai | @yyc3/ai | 0.1.0 | 是 | 成员 | 3/5（React, TS） | 【未发布·私有】 |
-| packages/ops | @yyc3/ops | 0.1.0 | 是 | 成员 | 4/7（React, TS） | 【未发布·私有】 |
-| packages/leisure-core | @yyc3/leisure-core | 0.1.0 | 是 | 成员 | 0/2（TS） | 【未发布·私有】 |
+| packages/ai | @yyc3/ai | 0.1.0 | 是 | 成员 | 3/5（React, TS） | 【未发布·私有】 | ✅私有定版(2026-12-05)
+| packages/ops | @yyc3/ops | 0.1.0 | 是 | 成员 | 4/7（React, TS） | 【未发布·私有】 | ✅私有定版(2026-12-05)
+| packages/leisure-core | @yyc3/leisure-core | 0.1.0 | 是 | 成员 | 0/2（TS） | 【未发布·私有】 | ✅私有定版(2026-12-05)
 | packages/store | @yyc3/store | 0.1.0 | 是 | 成员 | 1/6（TS） | 【已发布】 |
-| apps/app-leisure-web | @yyc3/app-leisure-web | 0.1.0 | 是 | 成员 | 14/9（React, TS, Vite） | 【未发布·私有】 |
-| apps/app-sandbox-lite | @yyc3/app-sandbox-lite | 1.0.0 | 是 | 成员 | 65/16（React, TS, Vite） | 【未发布·私有】 |
+| apps/app-leisure-web | @yyc3/app-leisure-web | 0.1.0 | 是 | 成员 | 14/9（React, TS, Vite） | 【未发布·私有】 | ✅私有定版(2026-12-05)
+| apps/app-sandbox-lite | @yyc3/app-sandbox-lite | 1.0.0 | 是 | 成员 | 65/16（React, TS, Vite） | 【未发布·私有】 | ✅私有定版(2026-12-05)
 | apps/app-desktop | @yyc3/app-desktop | 3.4.1 | 否 | 成员 | 90/36（Electron, React, TS, Vite） | 【未发布】 |
 | apps/app-web-classic | @yyc3/app-web-classic | 3.4.1 | 否 | 成员 | 90/36（Electron, React, TS, Vite） | 【未发布】 |
-| apps/app-mp-artist | @yyc3/app-mp-artist | 0.1.0 | 是 | 成员 | 13/10（React, TS） | 【未发布·私有】 |
+| apps/app-mp-artist | @yyc3/app-mp-artist | 0.1.0 | 是 | 成员 | 13/10（React, TS） | 【未发布·私有】 | ✅私有定版(2026-12-05)
 | apps/app-web-full | @yyc3/app-web-full | 3.4.1 | 否 | 成员 | 90/36（Electron, React, TS, Vite） | 【未发布】 |
-| services/leisure-api | @yyc3/leisure-api | 0.1.0 | 是 | 成员 | 16/8（@nestjs/core, prisma, TS） | 【未发布·私有】 |
+| services/leisure-api | @yyc3/leisure-api | 0.1.0 | 是 | 成员 | 16/8（@nestjs/core, prisma, TS） | 【未发布·私有】 | ✅私有定版(2026-12-05)
 
 **文件树 · packages/ide**（@yyc3/ide，已跟踪 42 个文件）
 
@@ -21086,8 +21086,8 @@ services/leisure-api/vitest.config.ts
 
 | 包目录 | 包名 | 版本 | private | workspace | 依赖/开发 | 发布状态 |
 |---|---|---|---|---|---|---|
-| web_app | m98-fan-website | 2.0.0 | 是 | — | 6/7（React, Vite） | 【未发布·私有】 |
-| admin_panel | m98-admin-panel | 2.0.0 | 是 | — | 4/5（TS, Vite, Vue） | 【未发布·私有】 |
+| web_app | m98-fan-website | 2.0.0 | 是 | — | 6/7（React, Vite） | 【未发布·私有】 | ✅私有定版(2026-12-05)
+| admin_panel | m98-admin-panel | 2.0.0 | 是 | — | 4/5（TS, Vite, Vue） | 【未发布·私有】 | ✅私有定版(2026-12-05)
 | api_service | m98-api-service | 1.0.0 | 否 | — | 10/3（Express） | 【未发布】 |
 
 **文件树 · web_app**（m98-fan-website，已跟踪 37 个文件）
@@ -21201,7 +21201,7 @@ api_service/tests/pgApi.test.js
 
 | 包目录 | 包名 | 版本 | private | workspace | 依赖/开发 | 发布状态 |
 |---|---|---|---|---|---|---|
-| . | yyc3-dynasty | 1.0.0 | 是 | 工作区根 | 51/24（React, TS, Vite） | 【未发布·私有】 |
+| . | yyc3-dynasty | 1.0.0 | 是 | 工作区根 | 51/24（React, TS, Vite） | 【未发布·私有】 | ✅私有定版(2026-12-05)
 
 ### A-052 · personal/YYC3-Dynasty-Design-Delivery ✅已整理(2026-11-26)
 
@@ -21211,7 +21211,7 @@ api_service/tests/pgApi.test.js
 
 | 包目录 | 包名 | 版本 | private | workspace | 依赖/开发 | 发布状态 |
 |---|---|---|---|---|---|---|
-| . | @figma/my-make-file | 0.0.1 | 是 | 工作区根 | 48/24（TS, Vite） | 【未发布·私有】 |
+| . | @figma/my-make-file | 0.0.1 | 是 | 工作区根 | 48/24（TS, Vite） | 【未发布·私有】 | ✅私有定版(2026-12-05)
 | vendor/@yyc3/i18n-react | @yyc3/i18n-react | 0.1.0 | 否 | 成员 | 0/6（React, TS） | 【已发布】 |
 
 **文件树 · vendor/@yyc3/i18n-react**（@yyc3/i18n-react，已跟踪 13 个文件）
@@ -21240,7 +21240,7 @@ vendor/@yyc3/i18n-react/tsup.config.ts
 
 | 包目录 | 包名 | 版本 | private | workspace | 依赖/开发 | 发布状态 |
 |---|---|---|---|---|---|---|
-| edict/frontend | edict-dashboard | 2.0.0 | 是 | — | 6/5（React, TS, Vite） | 【未发布·私有】 |
+| edict/frontend | edict-dashboard | 2.0.0 | 是 | — | 6/5（React, TS, Vite） | 【未发布·私有】 | ✅私有定版(2026-12-05)
 
 **文件树 · edict/frontend**（edict-dashboard，已跟踪 33 个文件）
 
@@ -21288,10 +21288,10 @@ edict/frontend/vite.config.ts
 
 | 包目录 | 包名 | 版本 | private | workspace | 依赖/开发 | 发布状态 |
 |---|---|---|---|---|---|---|
-| . | yyc3-project | 0.1.0 | 是 | — | 69/37（Next.js, React, TS） | 【未发布·私有】 |
+| . | yyc3-project | 0.1.0 | 是 | — | 69/37（Next.js, React, TS） | 【未发布·私有】 | ✅私有定版(2026-12-05)
 | services/big-data-processor | big-data-processor | 1.0.0 | 否 | — | 14/12（Express, TS） | 【未发布】 |
 | services/ai-service | ai-service | 1.0.0 | 否 | — | 15/14（Express, openai, TS） | 【未发布】 |
-| services/conversion-service | easy-table-converter-service | 1.0.0 | 是 | — | 12/20（Express, TS） | 【未发布·私有】 |
+| services/conversion-service | easy-table-converter-service | 1.0.0 | 是 | — | 12/20（Express, TS） | 【未发布·私有】 | ✅私有定版(2026-12-05)
 | services/storage-service | storage-service | 2.0.0 | 否 | — | 12/15（Express, TS） | 【未发布】 |
 | services/conversion-engine | conversion-engine-service | 1.0.0 | 否 | — | 8/8（Express, TS） | 【未发布】 |
 
@@ -21716,13 +21716,13 @@ services/conversion-engine/tsconfig.json
 
 | 包目录 | 包名 | 版本 | private | workspace | 依赖/开发 | 发布状态 |
 |---|---|---|---|---|---|---|
-| . | yyc3-ai-project | 0.1.0 | 是 | 工作区根 | 58/31（Next.js, React, TS, Vite） | 【未发布·私有】 |
+| . | yyc3-ai-project | 0.1.0 | 是 | 工作区根 | 58/31（Next.js, React, TS, Vite） | 【未发布·私有】 | ✅私有定版(2026-12-05)
 
 #### PLG · 插件生态域
 
 | 插件 | 目录 | 形态 | 版本 | 发布状态 |
 |---|---|---|---|---|
-| sdk | plugins/sdk | plugins-dir | — | 【未上架】（本地插件目录） |
+| sdk | plugins/sdk | plugins-dir | — | 【未上架】（本地插件目录） | ✅D6 定案：无集市不适用，登记收口(2026-12-05)
 
 **文件树 · plugins/sdk**（5 文件）
 
@@ -21742,7 +21742,7 @@ plugins/sdk/plugin-sdk.js
 
 | 包目录 | 包名 | 版本 | private | workspace | 依赖/开发 | 发布状态 |
 |---|---|---|---|---|---|---|
-| . | yyc3-enterprise-management-system | 1.0.0 | 是 | 工作区根 | 68/22（ai, Next.js, prisma, React, TS） | 【未发布·私有】 |
+| . | yyc3-enterprise-management-system | 1.0.0 | 是 | 工作区根 | 68/22（ai, Next.js, prisma, React, TS） | 【未发布·私有】 | ✅私有定版(2026-12-05)
 
 ### A-057 · personal/YYC3-Family-IDE-Matrix
 
@@ -21752,7 +21752,7 @@ plugins/sdk/plugin-sdk.js
 
 | 包目录 | 包名 | 版本 | private | workspace | 依赖/开发 | 发布状态 |
 |---|---|---|---|---|---|---|
-| ide | @yyc3/ide | 1.0.0 | 是 | — | 42/20（React, TS, Vite） | 【未发布·私有】 |
+| ide | @yyc3/ide | 1.0.0 | 是 | — | 42/20（React, TS, Vite） | 【未发布·私有】 | ✅私有定版即终态（ide B 线保持私有未来换名）(2026-12-05)
 
 **文件树 · ide**（@yyc3/ide，已跟踪 249 个文件）
 
@@ -22034,10 +22034,10 @@ ide/services/mcp/index.ts
 
 | 包目录 | 包名 | 版本 | private | workspace | 依赖/开发 | 发布状态 |
 |---|---|---|---|---|---|---|
-| . | yyc3-family-pai | 1.4.0 | 是 | 工作区根 | 0/7（—） | 【未发布·私有】 |
-| docs-site | @yyc3/docs-site | 1.0.0 | 是 | 成员 | 0/2（Vue） | 【未发布·私有】 |
-| server | claude-prompts | 1.1.0 | 否 | 成员 | 7/21（@modelcontextprotocol/sdk, Express, TS） | 【未发布】 |
-| packages/ide | @yyc3/ide | 1.0.0 | 是 | 成员 | 6/11（React, TS） | 【未发布·私有】 |
+| . | yyc3-family-pai | 1.4.0 | 是 | 工作区根 | 0/7（—） | 【未发布·私有】 | ✅私有定版(2026-12-05)
+| docs-site | @yyc3/docs-site | 1.0.0 | 是 | 成员 | 0/2（Vue） | 【未发布·私有】 | ✅私有定版(2026-12-05)
+| server | claude-prompts | 1.1.0 | 否 | 成员 | 7/21（@modelcontextprotocol/sdk, Express, TS） | 【未发布】 | ✅私有定版·外部谱系登记（M2）(2026-12-05)
+| packages/ide | @yyc3/ide | 1.0.0 | 是 | 成员 | 6/11（React, TS） | 【未发布·私有】 | ✅私有定版即终态（ide B 线保持私有未来换名）(2026-12-05)
 | packages/i18n-react | @yyc3/i18n-react | 0.1.0 | 否 | 成员 | 0/16（React, TS） | 【已发布】 |
 | packages/ui | @yyc3/ui | 2.0.2 | 否 | 成员 | 15/20（React, TS） | 【已发布】 |
 | packages/core | @yyc3/core | 1.4.0 | 否 | 成员 | 2/9（TS） | 【已发布】 |
@@ -22049,8 +22049,8 @@ ide/services/mcp/index.ts
 | packages/effects | @yyc3/effects | 1.0.0 | 否 | 成员 | 0/16（React, TS） | 【已发布】 |
 | packages/emotion | @yyc3/emotion | 1.0.0 | 否 | 成员 | 1/9（TS） | 【已发布】 |
 | packages/i18n-core | @yyc3/i18n-core | 2.4.0 | 否 | 成员 | 0/13（TS, Vite） | 【已发布】 |
-| packages/i18n-core/docs | yyc3-i18n-docs | 2.1.0 | 是 | 成员 | 2/2（TS, Vue） | 【未发布·私有】 |
-| packages/i18n-core/examples/vite-react-zh-cn | yyc3-i18n-example-zh-cn | 1.0.0 | 是 | 成员 | 3/5（React, TS, Vite） | 【未发布·私有】 |
+| packages/i18n-core/docs | yyc3-i18n-docs | 2.1.0 | 是 | 成员 | 2/2（TS, Vue） | 【未发布·私有】 | ✅私有定版(2026-12-05)
+| packages/i18n-core/examples/vite-react-zh-cn | yyc3-i18n-example-zh-cn | 1.0.0 | 是 | 成员 | 3/5（React, TS, Vite） | 【未发布·私有】 | ✅私有定版(2026-12-05)
 
 **文件树 · docs-site**（@yyc3/docs-site，已跟踪 31 个文件）
 
@@ -23650,7 +23650,7 @@ packages/i18n-core/examples/vite-react-zh-cn/vite.config.ts
 
 | 条目 | 名称 | 版本 | 发布状态 |
 |---|---|---|---|
-| server | claude-prompts | 1.1.0 | 【未发布】 |
+| server | claude-prompts | 1.1.0 | 【未发布】 | ✅私有定版·外部谱系登记（M2）(2026-12-05)
 | packages/cli | @yyc3/cli | 1.1.1 | 【已发布】 |
 | packages/mcp-servers | @yyc3/mcp-servers | 3.0.0 | 【已发布】 |
 | server/src/mcp-tools | (目录) | — | 【配套目录】 |
@@ -23958,7 +23958,7 @@ packages/plugins/vitest.config.ts
 
 | 包目录 | 包名 | 版本 | private | workspace | 依赖/开发 | 发布状态 |
 |---|---|---|---|---|---|---|
-| . | yyc3-financial-dashboard | 0.1.0 | 是 | 工作区根 | 48/23（Next.js, React, TS） | 【未发布·私有】 |
+| . | yyc3-financial-dashboard | 0.1.0 | 是 | 工作区根 | 48/23（Next.js, React, TS） | 【未发布·私有】 | ✅私有定版(2026-12-05)
 
 ### A-060 · personal/YYC3-Financial-Quantitative-Trading-System
 
@@ -23968,7 +23968,7 @@ packages/plugins/vitest.config.ts
 
 | 包目录 | 包名 | 版本 | private | workspace | 依赖/开发 | 发布状态 |
 |---|---|---|---|---|---|---|
-| . | @yyc3/qats | 2.3.1 | 是 | 工作区根 | 65/22（TS, Vite） | 【未发布·私有】 |
+| . | @yyc3/qats | 2.3.1 | 是 | 工作区根 | 65/22（TS, Vite） | 【未发布·私有】 | ✅D4 定案：私有定版终态（应用不库化）(2026-12-05)
 
 ### A-061 · personal/YYC3-Futuristic-Dashboard
 
@@ -23978,7 +23978,7 @@ packages/plugins/vitest.config.ts
 
 | 包目录 | 包名 | 版本 | private | workspace | 依赖/开发 | 发布状态 |
 |---|---|---|---|---|---|---|
-| . | my-v0-project | 0.1.0 | 是 | — | 57/31（Next.js, React, TS） | 【未发布·私有】 |
+| . | my-v0-project | 0.1.0 | 是 | — | 57/31（Next.js, React, TS） | 【未发布·私有】 | ✅私有定版(2026-12-05)
 
 ### A-062 · personal/YYC3-Growth-Guardian-System
 
@@ -23988,11 +23988,11 @@ packages/plugins/vitest.config.ts
 
 | 包目录 | 包名 | 版本 | private | workspace | 依赖/开发 | 发布状态 |
 |---|---|---|---|---|---|---|
-| . | yyc3-xy-ai | 1.0.0 | 是 | — | 85/36（ai, Hono, Next.js, openai, React） | 【未发布·私有】 |
+| . | yyc3-xy-ai | 1.0.0 | 是 | — | 85/36（ai, Hono, Next.js, openai, React） | 【未发布·私有】 | ✅私有定版(2026-12-05)
 | backend | yyc3-ai-xiaoyu-backend | 1.0.0 | 否 | — | 21/16（Express, openai, TS） | 【未发布】 |
 | microservices/ai-service | yyc3-ai-service | 1.0.0 | 否 | — | 10/3（Hono, openai, TS） | 【未发布】 |
 | microservices/user-service | yyc3-user-service | 1.0.0 | 否 | — | 10/5（Hono, TS） | 【未发布】 |
-| analytics/dashboard | yyc3-analytics-dashboard | 1.0.0 | 是 | — | 27/6（Next.js, React, TS） | 【未发布·私有】 |
+| analytics/dashboard | yyc3-analytics-dashboard | 1.0.0 | 是 | — | 27/6（Next.js, React, TS） | 【未发布·私有】 | ✅私有定版(2026-12-05)
 | analytics/services/realtime-analytics | yyc3-realtime-analytics | 1.0.0 | 否 | — | 11/6（Hono, TS） | 【未发布】 |
 
 **文件树 · backend**（yyc3-ai-xiaoyu-backend，已跟踪 20 个文件）
@@ -24056,7 +24056,7 @@ analytics/services/realtime-analytics/src/services/realtime-processor.ts
 
 | 包目录 | 包名 | 版本 | private | workspace | 依赖/开发 | 发布状态 |
 |---|---|---|---|---|---|---|
-| . | hailan-pro-prototype | 0.0.1 | 是 | — | 66/12（React, TS, Vite） | 【未发布·私有】 |
+| . | hailan-pro-prototype | 0.0.1 | 是 | — | 66/12（React, TS, Vite） | 【未发布·私有】 | ✅私有定版(2026-12-05)
 
 ### A-064 · personal/YYC3-Industrial-Mechanical
 
@@ -24066,7 +24066,7 @@ analytics/services/realtime-analytics/src/services/realtime-processor.ts
 
 | 包目录 | 包名 | 版本 | private | workspace | 依赖/开发 | 发布状态 |
 |---|---|---|---|---|---|---|
-| . | yyc3-industrial-mechanical | 1.0.0 | 是 | 工作区根 | 54/8（Next.js, React, TS） | 【未发布·私有】 |
+| . | yyc3-industrial-mechanical | 1.0.0 | 是 | 工作区根 | 54/8（Next.js, React, TS） | 【未发布·私有】 | ✅私有定版(2026-12-05)
 
 ### A-065 · personal/YYC3-Infinite-Gallery
 
@@ -24086,7 +24086,7 @@ analytics/services/realtime-analytics/src/services/realtime-processor.ts
 
 | 包目录 | 包名 | 版本 | private | workspace | 依赖/开发 | 发布状态 |
 |---|---|---|---|---|---|---|
-| . | yyc3-learning-platform | 3.0.0 | 是 | — | 47/19（Express, React, TS, Vite） | 【未发布·私有】 |
+| . | yyc3-learning-platform | 3.0.0 | 是 | — | 47/19（Express, React, TS, Vite） | 【未发布·私有】 | ✅私有定版(2026-12-05)
 
 ### A-067 · personal/YYC3-Intelligent-Hub-System ✅已整理(2026-11-26)
 
@@ -24096,7 +24096,7 @@ analytics/services/realtime-analytics/src/services/realtime-processor.ts
 
 | 包目录 | 包名 | 版本 | private | workspace | 依赖/开发 | 发布状态 |
 |---|---|---|---|---|---|---|
-| . | yyc3-intelligent-hub-system | 0.1.0 | 是 | 工作区根 | 53/37（Express, Next.js, React, TS） | 【未发布·私有】 |
+| . | yyc3-intelligent-hub-system | 0.1.0 | 是 | 工作区根 | 53/37（Express, Next.js, React, TS） | 【未发布·私有】 | ✅私有定版(2026-12-05)
 
 #### MCP · MCP服务域
 
@@ -24121,7 +24121,7 @@ lib/yyc3/mcp/types.ts
 
 | 包目录 | 包名 | 版本 | private | workspace | 依赖/开发 | 发布状态 |
 |---|---|---|---|---|---|---|
-| . | yyc3-learning-platform | 1.0.0 | 是 | — | 61/43（Next.js, React, TS） | 【未发布·私有】 |
+| . | yyc3-learning-platform | 1.0.0 | 是 | — | 61/43（Next.js, React, TS） | 【未发布·私有】 | ✅私有定版(2026-12-05)
 | examples | yyc3-examples | 1.0.0 | 否 | — | 6/2（TS） | 【未发布】 |
 | packages/five-dimensional-management | @yyc3/five-dimensional-management | 1.0.0 | 否 | — | 10/17（Express, TS） | 【未发布】 |
 | packages/autonomous-engine | @yyc3/autonomous-engine | 1.0.0 | 否 | — | 4/9（TS） | 【未发布】 |
@@ -24364,7 +24364,7 @@ services/ai-engine/tsconfig.json
 
 | 包目录 | 包名 | 版本 | private | workspace | 依赖/开发 | 发布状态 |
 |---|---|---|---|---|---|---|
-| . | yyc3-mana | 3.0.0 | 是 | — | 46/24（ai, Next.js, React, TS） | 【未发布·私有】 |
+| . | yyc3-mana | 3.0.0 | 是 | — | 46/24（ai, Next.js, React, TS） | 【未发布·私有】 | ✅私有定版(2026-12-05)
 
 ### A-070 · personal/YYC3-Management-Sharing-Center
 
@@ -24374,7 +24374,7 @@ services/ai-engine/tsconfig.json
 
 | 包目录 | 包名 | 版本 | private | workspace | 依赖/开发 | 发布状态 |
 |---|---|---|---|---|---|---|
-| . | my-v0-project | 0.1.0 | 是 | — | 50/8（Next.js, React, TS） | 【未发布·私有】 |
+| . | my-v0-project | 0.1.0 | 是 | — | 50/8（Next.js, React, TS） | 【未发布·私有】 | ✅私有定版(2026-12-05)
 
 ### A-071 · personal/YYC3-Medical
 
@@ -24384,10 +24384,10 @@ services/ai-engine/tsconfig.json
 
 | 包目录 | 包名 | 版本 | private | workspace | 依赖/开发 | 发布状态 |
 |---|---|---|---|---|---|---|
-| . | yyc3-medical | 1.1.0 | 是 | — | 63/33（Next.js, React, TS） | 【未发布·私有】 |
+| . | yyc3-medical | 1.1.0 | 是 | — | 63/33（Next.js, React, TS） | 【未发布·私有】 | ✅私有定版(2026-12-05)
 | scripts/database | @yyc3-med/database-scripts | 1.0.0 | 否 | — | 2/3（TS） | 【未发布】 |
-| packages/web | web | 1.0.0 | 是 | — | 0/0（—） | 【未发布·私有】 |
-| packages/mobile | mobile | 1.0.0 | 是 | — | 0/0（—） | 【未发布·私有】 |
+| packages/web | web | 1.0.0 | 是 | — | 0/0（—） | 【未发布·私有】 | ✅私有定版(2026-12-05)
+| packages/mobile | mobile | 1.0.0 | 是 | — | 0/0（—） | 【未发布·私有】 | ✅私有定版(2026-12-05)
 
 **文件树 · scripts/database**（@yyc3-med/database-scripts，已跟踪 13 个文件）
 
@@ -24427,7 +24427,7 @@ packages/mobile/package.json
 
 | 包目录 | 包名 | 版本 | private | workspace | 依赖/开发 | 发布状态 |
 |---|---|---|---|---|---|---|
-| . | yyc3-ai-family-command-center | 1.2.1 | 是 | — | 8/22（Next.js, React, TS, Vite） | 【未发布·私有】 |
+| . | yyc3-ai-family-command-center | 1.2.1 | 是 | — | 8/22（Next.js, React, TS, Vite） | 【未发布·私有】 | ✅私有定版(2026-12-05)
 
 ### A-073 · personal/YYC3-MiniMax ✅已整理(2026-11-26)-H3
 
@@ -24437,9 +24437,9 @@ packages/mobile/package.json
 
 | 包目录 | 包名 | 版本 | private | workspace | 依赖/开发 | 发布状态 |
 |---|---|---|---|---|---|---|
-| . | yyc3-minimax-h3 | 1.1.0 | 是 | 工作区根 | 0/1（—） | 【未发布·私有】 |
-| packages/manifest-schema | @yyc3/manifest-schema | 1.0.0 | 是 | 成员 | 2/3（TS） | 【未发布·私有】 |
-| apps/console | console | 0.2.0 | 是 | 成员 | 19/9（ai, Hono, React, TS, Vite） | 【未发布·私有】 |
+| . | yyc3-minimax-h3 | 1.1.0 | 是 | 工作区根 | 0/1（—） | 【未发布·私有】 | ✅私有定版(2026-12-05)
+| packages/manifest-schema | @yyc3/manifest-schema | 1.0.0 | 是 | 成员 | 2/3（TS） | 【未发布·私有】 | ✅私有定版(2026-12-05)
+| apps/console | console | 0.2.0 | 是 | 成员 | 19/9（ai, Hono, React, TS, Vite） | 【未发布·私有】 | ✅私有定版(2026-12-05)
 | .venv/lib/python3.14/site-packages/playwright/driver/package | playwright-core | 1.63.0 | 否 | 成员 | 0/0（—） | 【未发布】 |
 
 **文件树 · packages/manifest-schema**（@yyc3/manifest-schema，已跟踪 9 个文件）
@@ -24576,8 +24576,8 @@ apps/console/vite.landing.config.ts
 
 | 技能 | 位置 | 已跟踪文件数 | 发布状态 |
 |---|---|---|---|
-| h3-prompt-writing | skills/h3-prompt-writing | 0 | 【未上架】（无 hub 集市） |
-| h3-prompt-writing | .claude/skills/h3-prompt-writing | 0 | 【未上架】（无 hub 集市） |
+| h3-prompt-writing | skills/h3-prompt-writing | 0 | 【未上架】（无 hub 集市） | ✅D6 定案：无集市不适用，登记收口(2026-12-05)
+| h3-prompt-writing | .claude/skills/h3-prompt-writing | 0 | 【未上架】（无 hub 集市） | ✅D6 定案：无集市不适用，登记收口(2026-12-05)
 
 #### HUB · 枢纽资产域
 
@@ -24604,20 +24604,20 @@ apps/console/vite.landing.config.ts
 
 | 包目录 | 包名 | 版本 | private | workspace | 依赖/开发 | 发布状态 |
 |---|---|---|---|---|---|---|
-| . | yyc3-musai | 11.2.0 | 是 | 工作区根 | 0/19（TS, Vite） | 【未发布·私有】 |
-| archive/baseline | @yyc3/musai | 11.2.0 | 是 | 成员 | 46/8（React, TS, Vite） | 【未发布·私有】 |
+| . | yyc3-musai | 11.2.0 | 是 | 工作区根 | 0/19（TS, Vite） | 【未发布·私有】 | ✅私有定版(2026-12-05)
+| archive/baseline | @yyc3/musai | 11.2.0 | 是 | 成员 | 46/8（React, TS, Vite） | 【未发布·私有】 | ✅私有定版(2026-12-05)
 | packages/music-player | @yyc3/music-player | 2.0.1 | 否 | 成员 | 10/3（TS） | 【已发布】 |
 | packages/music-utils | @yyc3/music-utils | 2.1.0 | 否 | 成员 | 3/3（TS） | 【已发布】 |
 | packages/music-live | @yyc3/music-live | 1.0.0 | 否 | 成员 | 6/3（TS） | 【未发布】 |
 | packages/music-commerce | @yyc3/music-commerce | 2.0.1 | 否 | 成员 | 6/2（TS） | 【已发布】 |
 | packages/music-emotion | @yyc3/music-emotion | 2.1.0 | 否 | 成员 | 3/2（TS） | 【已发布】 |
-| packages/m98-server | @yyc3/m98-server | 1.0.0 | 是 | 成员 | 9/3（Express） | 【未发布·私有】 |
+| packages/m98-server | @yyc3/m98-server | 1.0.0 | 是 | 成员 | 9/3（Express） | 【未发布·私有】 | ✅私有定版(2026-12-05)
 | packages/music-data | @yyc3/music-data | 2.0.1 | 否 | 成员 | 2/3（TS） | 【已发布】 |
 | packages/music-testing | @yyc3/music-testing | 1.0.1 | 否 | 成员 | 4/2（TS） | 【已发布】 |
-| packages/music-mv | @yyc3/music-mv | 0.1.0 | 是 | 成员 | 2/6（React, TS, Vite） | 【未发布·私有】 |
+| packages/music-mv | @yyc3/music-mv | 0.1.0 | 是 | 成员 | 2/6（React, TS, Vite） | 【未发布·私有】 | ✅私有定版(2026-12-05)
 | packages/music-growth | @yyc3/music-growth | 2.0.1 | 否 | 成员 | 7/2（TS） | 【已发布】 |
 | packages/music-ai | @yyc3/music-ai | 1.0.0 | 否 | 成员 | 6/2（TS） | 【已发布】 |
-| packages/music-server | @yyc3/music-server | 1.0.0 | 是 | 成员 | 6/5（Hono, prisma, TS） | 【未发布·私有】 |
+| packages/music-server | @yyc3/music-server | 1.0.0 | 是 | 成员 | 6/5（Hono, prisma, TS） | 【未发布·私有】 | ✅私有定版(2026-12-05)
 | packages/music-design-tokens | @yyc3/music-design-tokens | 2.0.0 | 否 | 成员 | 0/2（TS） | 【已发布】 |
 | packages/music-community | @yyc3/music-community | 1.0.0 | 否 | 成员 | 8/3（TS） | 【已发布】 |
 | packages/music-voice | @yyc3/music-voice | 2.1.0 | 否 | 成员 | 4/2（TS） | 【已发布】 |
@@ -24625,10 +24625,10 @@ apps/console/vite.landing.config.ts
 | packages/music-ui | @yyc3/music-ui | 1.0.0 | 否 | 成员 | 46/4（TS） | 【已发布】 |
 | packages/music-hooks | @yyc3/music-hooks | 2.0.1 | 否 | 成员 | 2/3（TS） | 【已发布】 |
 | packages/music-lyrics | @yyc3/music-lyrics | 2.1.0 | 否 | 成员 | 6/3（TS） | 【已发布】 |
-| apps/m98-admin | @yyc3/m98-admin | 1.0.0 | 是 | 成员 | 4/5（TS, Vite, Vue） | 【未发布·私有】 |
-| apps/yyc3-musai | @yyc3/yyc3-musai | 11.2.0 | 是 | 成员 | 21/7（React, TS, Vite） | 【未发布·私有】 |
-| apps/component-docs | @yyc3/component-docs | 0.1.0 | 是 | 成员 | 8/7（React, TS, Vite） | 【未发布·私有】 |
-| apps/m98-web | @yyc3/m98-web | 1.0.0 | 是 | 成员 | 8/5（React） | 【未发布·私有】 |
+| apps/m98-admin | @yyc3/m98-admin | 1.0.0 | 是 | 成员 | 4/5（TS, Vite, Vue） | 【未发布·私有】 | ✅私有定版(2026-12-05)
+| apps/yyc3-musai | @yyc3/yyc3-musai | 11.2.0 | 是 | 成员 | 21/7（React, TS, Vite） | 【未发布·私有】 | ✅私有定版(2026-12-05)
+| apps/component-docs | @yyc3/component-docs | 0.1.0 | 是 | 成员 | 8/7（React, TS, Vite） | 【未发布·私有】 | ✅私有定版(2026-12-05)
+| apps/m98-web | @yyc3/m98-web | 1.0.0 | 是 | 成员 | 8/5（React） | 【未发布·私有】 | ✅私有定版(2026-12-05)
 
 **文件树 · archive/baseline**（@yyc3/musai，已跟踪 133 个文件）
 
@@ -25844,7 +25844,7 @@ apps/m98-web/src/styles/index.css
 
 | 包目录 | 包名 | 版本 | private | workspace | 依赖/开发 | 发布状态 |
 |---|---|---|---|---|---|---|
-| . | yyc3-music-ai | 1.0.0 | 是 | — | 53/9（React, Vite） | 【未发布·私有】 |
+| . | yyc3-music-ai | 1.0.0 | 是 | — | 53/9（React, Vite） | 【未发布·私有】 | ✅私有定版(2026-12-05)
 
 ### A-077 · personal/YYC3-Music-Player
 
@@ -25864,10 +25864,10 @@ apps/m98-web/src/styles/index.css
 
 | 包目录 | 包名 | 版本 | private | workspace | 依赖/开发 | 发布状态 |
 |---|---|---|---|---|---|---|
-| . | yyc3-nas-ecs | 1.0.0 | 是 | — | 63/22（React, Vite） | 【未发布·私有】 |
+| . | yyc3-nas-ecs | 1.0.0 | 是 | — | 63/22（React, Vite） | 【未发布·私有】 | ✅私有定版(2026-12-05)
 | services/mail | 0379-email-mail | 1.0.0 | 否 | — | 5/0（Express） | 【未发布】 |
 | services/ai | yyc3-ailp-intelligent-widget | 0.1.0 | 否 | — | 7/14（openai, React, TS） | 【未发布】 |
-| services/redis/api | rediops-api | 1.0.0 | 是 | — | 6/1（Express） | 【未发布·私有】 |
+| services/redis/api | rediops-api | 1.0.0 | 是 | — | 6/1（Express） | 【未发布·私有】 | ✅私有定版(2026-12-05)
 
 **文件树 · services/mail**（0379-email-mail，已跟踪 5 个文件）
 
@@ -26237,7 +26237,7 @@ services/redis/api/validators/userValidator.js
 
 | 包目录 | 包名 | 版本 | private | workspace | 依赖/开发 | 发布状态 |
 |---|---|---|---|---|---|---|
-| . | yyc3-nebula-os | 2.0.0 | 是 | 工作区根 | 51/11（Next.js, React, TS） | 【未发布·私有】 |
+| . | yyc3-nebula-os | 2.0.0 | 是 | 工作区根 | 51/11（Next.js, React, TS） | 【未发布·私有】 | ✅私有定版(2026-12-05)
 
 ### A-080 · personal/YYC3-Nexus
 
@@ -26247,7 +26247,7 @@ services/redis/api/validators/userValidator.js
 
 | 包目录 | 包名 | 版本 | private | workspace | 依赖/开发 | 发布状态 |
 |---|---|---|---|---|---|---|
-| . | @yyc3/nexus | 1.0.2 | 是 | 工作区根 | 60/22（React, TS, Vite） | 【未发布·私有】 |
+| . | @yyc3/nexus | 1.0.2 | 是 | 工作区根 | 60/22（React, TS, Vite） | 【未发布·私有】 | ✅私有定版(2026-12-05)
 
 ### A-081 · personal/YYC3-Nexus-AI
 
@@ -26257,7 +26257,7 @@ services/redis/api/validators/userValidator.js
 
 | 包目录 | 包名 | 版本 | private | workspace | 依赖/开发 | 发布状态 |
 |---|---|---|---|---|---|---|
-| . | yyc3-nexusai | 0.1.0 | 是 | — | 54/10（Next.js, React, TS） | 【未发布·私有】 |
+| . | yyc3-nexusai | 0.1.0 | 是 | — | 54/10（Next.js, React, TS） | 【未发布·私有】 | ✅私有定版(2026-12-05)
 
 ### A-082 · personal/YYC3-Nexus-Portal
 
@@ -26267,7 +26267,7 @@ services/redis/api/validators/userValidator.js
 
 | 包目录 | 包名 | 版本 | private | workspace | 依赖/开发 | 发布状态 |
 |---|---|---|---|---|---|---|
-| . | yyc3-nexus-portal | 0.2.0 | 是 | — | 54/18（Next.js, React, TS, Vite） | 【未发布·私有】 |
+| . | yyc3-nexus-portal | 0.2.0 | 是 | — | 54/18（Next.js, React, TS, Vite） | 【未发布·私有】 | ✅私有定版(2026-12-05)
 
 ### A-083 · personal/YYC3-Novamind
 
@@ -26277,7 +26277,7 @@ services/redis/api/validators/userValidator.js
 
 | 包目录 | 包名 | 版本 | private | workspace | 依赖/开发 | 发布状态 |
 |---|---|---|---|---|---|---|
-| . | yyc3-novamind | 2.0.0 | 是 | — | 60/21（ai, drizzle-orm, Next.js, React, TS） | 【未发布·私有】 |
+| . | yyc3-novamind | 2.0.0 | 是 | — | 60/21（ai, drizzle-orm, Next.js, React, TS） | 【未发布·私有】 | ✅私有定版(2026-12-05)
 
 #### MCP · MCP服务域
 
@@ -26306,7 +26306,7 @@ lib/mcp/client.ts
 
 | 包目录 | 包名 | 版本 | private | workspace | 依赖/开发 | 发布状态 |
 |---|---|---|---|---|---|---|
-| . | @yyc3/ai-pai | 1.0.0 | 是 | 工作区根 | 81/19（React, TS, Vite） | 【未发布·私有】 |
+| . | @yyc3/ai-pai | 1.0.0 | 是 | 工作区根 | 81/19（React, TS, Vite） | 【未发布·私有】 | ✅私有定版(2026-12-05)
 
 ### A-085 · personal/YYC3-Pai ✅已整理(2026-11-26)
 
@@ -26316,7 +26316,7 @@ lib/mcp/client.ts
 
 | 包目录 | 包名 | 版本 | private | workspace | 依赖/开发 | 发布状态 |
 |---|---|---|---|---|---|---|
-| dashboard | yyc3-pai-dashboard | 0.1.0 | 是 | — | 30/26（React, TS, Vite） | 【未发布·私有】 |
+| dashboard | yyc3-pai-dashboard | 0.1.0 | 是 | — | 30/26（React, TS, Vite） | 【未发布·私有】 | ✅私有定版(2026-12-05)
 | .venv/lib/python3.13/site-packages/playwright/driver/package | playwright-core | 1.61.1-beta-1782139630000 | 否 | — | 0/0（—） | 【未发布】 |
 
 **文件树 · dashboard**（yyc3-pai-dashboard，已跟踪 1252 个文件）
@@ -27586,12 +27586,12 @@ dashboard/vitest.config.ts
 
 | 插件 | 目录 | 形态 | 版本 | 发布状态 |
 |---|---|---|---|---|
-| bilibili-anime | plugins/bilibili-anime | plugins-dir | — | 【未上架】（本地插件目录） |
-| demo-greeting-skill | plugins/demo-greeting-skill | plugins-dir | — | 【未上架】（本地插件目录） |
-| demo-toolkit | plugins/demo-toolkit | plugins-dir | — | 【未上架】（本地插件目录） |
-| demo-turn-logger | plugins/demo-turn-logger | plugins-dir | — | 【未上架】（本地插件目录） |
-| demo-ui-card | plugins/demo-ui-card | plugins-dir | — | 【未上架】（本地插件目录） |
-| server-status | plugins/server-status | plugins-dir | — | 【未上架】（本地插件目录） |
+| bilibili-anime | plugins/bilibili-anime | plugins-dir | — | 【未上架】（本地插件目录） | ✅D6 定案：无集市不适用，登记收口(2026-12-05)
+| demo-greeting-skill | plugins/demo-greeting-skill | plugins-dir | — | 【未上架】（本地插件目录） | ✅D6 定案：无集市不适用，登记收口(2026-12-05)
+| demo-toolkit | plugins/demo-toolkit | plugins-dir | — | 【未上架】（本地插件目录） | ✅D6 定案：无集市不适用，登记收口(2026-12-05)
+| demo-turn-logger | plugins/demo-turn-logger | plugins-dir | — | 【未上架】（本地插件目录） | ✅D6 定案：无集市不适用，登记收口(2026-12-05)
+| demo-ui-card | plugins/demo-ui-card | plugins-dir | — | 【未上架】（本地插件目录） | ✅D6 定案：无集市不适用，登记收口(2026-12-05)
+| server-status | plugins/server-status | plugins-dir | — | 【未上架】（本地插件目录） | ✅D6 定案：无集市不适用，登记收口(2026-12-05)
 
 **文件树 · plugins/bilibili-anime**（1 文件）
 
@@ -27654,7 +27654,7 @@ plugins/server-status/README.md
 
 | 包目录 | 包名 | 版本 | private | workspace | 依赖/开发 | 发布状态 |
 |---|---|---|---|---|---|---|
-| . | yyc3-portfolio | 0.1.0 | 是 | 工作区根 | 54/18（Next.js, React, TS） | 【未发布·私有】 |
+| . | yyc3-portfolio | 0.1.0 | 是 | 工作区根 | 54/18（Next.js, React, TS） | 【未发布·私有】 | ✅私有定版(2026-12-05)
 
 ### A-088 · personal/YYC3-Pulse
 
@@ -27664,7 +27664,7 @@ plugins/server-status/README.md
 
 | 包目录 | 包名 | 版本 | private | workspace | 依赖/开发 | 发布状态 |
 |---|---|---|---|---|---|---|
-| . | yyc3-pulse | 1.0.0 | 是 | 工作区根 | 52/19（Next.js, React, TS） | 【未发布·私有】 |
+| . | yyc3-pulse | 1.0.0 | 是 | 工作区根 | 52/19（Next.js, React, TS） | 【未发布·私有】 | ✅私有定版(2026-12-05)
 
 ### A-089 · personal/YYC3-QZ-Merchant-Management-System
 
@@ -27674,7 +27674,7 @@ plugins/server-status/README.md
 
 | 包目录 | 包名 | 版本 | private | workspace | 依赖/开发 | 发布状态 |
 |---|---|---|---|---|---|---|
-| . | yyc3-qz-merchant-management-system | 0.1.0 | 是 | 工作区根 | 61/38（Next.js, React, TS） | 【未发布·私有】 |
+| . | yyc3-qz-merchant-management-system | 0.1.0 | 是 | 工作区根 | 61/38（Next.js, React, TS） | 【未发布·私有】 | ✅私有定版(2026-12-05)
 | mobile-app | ktv-admin-mobile | 1.0.0 | 否 | 成员 | 9/0（React） | 【未发布】 |
 | monitoring | yyc3-monitoring | 1.0.0 | 否 | 成员 | 0/0（—） | 【未发布】 |
 | scripts/diagnostics | problems-and-diagnostics-toolkit | 1.0.0 | 否 | 成员 | 6/0（—） | 【未发布】 |
@@ -27725,7 +27725,7 @@ scripts/diagnostics/setup-diagnostics.sh
 
 | 包目录 | 包名 | 版本 | private | workspace | 依赖/开发 | 发布状态 |
 |---|---|---|---|---|---|---|
-| . | yyc3-saas-landing | 0.1.0 | 是 | — | 60/10（Next.js, React, TS） | 【未发布·私有】 |
+| . | yyc3-saas-landing | 0.1.0 | 是 | — | 60/10（Next.js, React, TS） | 【未发布·私有】 | ✅私有定版(2026-12-05)
 
 ### A-091 · personal/YYC3-Service-Platform
 
@@ -27735,7 +27735,7 @@ scripts/diagnostics/setup-diagnostics.sh
 
 | 包目录 | 包名 | 版本 | private | workspace | 依赖/开发 | 发布状态 |
 |---|---|---|---|---|---|---|
-| . | enterprise-management-system | 2.0.0 | 是 | 工作区根 | 46/17（Next.js, React, TS） | 【未发布·私有】 |
+| . | enterprise-management-system | 2.0.0 | 是 | 工作区根 | 46/17（Next.js, React, TS） | 【未发布·私有】 | ✅私有定版(2026-12-05)
 
 ### A-092 · personal/YYC3-Short-Drama
 
@@ -27745,7 +27745,7 @@ scripts/diagnostics/setup-diagnostics.sh
 
 | 包目录 | 包名 | 版本 | private | workspace | 依赖/开发 | 发布状态 |
 |---|---|---|---|---|---|---|
-| . | yyc3-app-xy-ai | 1.3.0 | 是 | 工作区根 | 47/21（ai, Next.js, React, TS） | 【未发布·私有】 |
+| . | yyc3-app-xy-ai | 1.3.0 | 是 | 工作区根 | 47/21（ai, Next.js, React, TS） | 【未发布·私有】 | ✅私有定版(2026-12-05)
 
 ### A-093 · personal/YYC3-Skills-standard
 
@@ -27755,42 +27755,42 @@ scripts/diagnostics/setup-diagnostics.sh
 
 | 技能 | 位置 | 已跟踪文件数 | 发布状态 |
 |---|---|---|---|
-| S-00-001 | skills/S-00-001 | 1 | 【未上架】（无 hub 集市） |
-| S-00-002 | skills/S-00-002 | 1 | 【未上架】（无 hub 集市） |
-| S-00-003 | skills/S-00-003 | 1 | 【未上架】（无 hub 集市） |
-| S-01-001 | skills/S-01-001 | 1 | 【未上架】（无 hub 集市） |
-| S-01-002 | skills/S-01-002 | 1 | 【未上架】（无 hub 集市） |
-| S-01-003 | skills/S-01-003 | 1 | 【未上架】（无 hub 集市） |
-| S-01-004 | skills/S-01-004 | 1 | 【未上架】（无 hub 集市） |
-| S-02-001 | skills/S-02-001 | 1 | 【未上架】（无 hub 集市） |
-| S-02-002 | skills/S-02-002 | 1 | 【未上架】（无 hub 集市） |
-| S-02-003 | skills/S-02-003 | 1 | 【未上架】（无 hub 集市） |
-| S-02-004 | skills/S-02-004 | 1 | 【未上架】（无 hub 集市） |
-| S-02-005 | skills/S-02-005 | 1 | 【未上架】（无 hub 集市） |
-| S-03-001 | skills/S-03-001 | 1 | 【未上架】（无 hub 集市） |
-| S-03-002 | skills/S-03-002 | 1 | 【未上架】（无 hub 集市） |
-| S-03-003 | skills/S-03-003 | 1 | 【未上架】（无 hub 集市） |
-| S-04-001 | skills/S-04-001 | 1 | 【未上架】（无 hub 集市） |
-| S-04-002 | skills/S-04-002 | 1 | 【未上架】（无 hub 集市） |
-| S-04-003 | skills/S-04-003 | 1 | 【未上架】（无 hub 集市） |
-| S-04-004 | skills/S-04-004 | 1 | 【未上架】（无 hub 集市） |
-| S-05-001 | skills/S-05-001 | 1 | 【未上架】（无 hub 集市） |
-| S-05-002 | skills/S-05-002 | 1 | 【未上架】（无 hub 集市） |
-| S-05-003 | skills/S-05-003 | 1 | 【未上架】（无 hub 集市） |
-| S-05-004 | skills/S-05-004 | 1 | 【未上架】（无 hub 集市） |
-| S-06-001 | skills/S-06-001 | 1 | 【未上架】（无 hub 集市） |
-| S-06-002 | skills/S-06-002 | 1 | 【未上架】（无 hub 集市） |
-| S-06-003 | skills/S-06-003 | 1 | 【未上架】（无 hub 集市） |
-| S-06-004 | skills/S-06-004 | 1 | 【未上架】（无 hub 集市） |
-| S-06-005 | skills/S-06-005 | 1 | 【未上架】（无 hub 集市） |
-| S-07-001 | skills/S-07-001 | 1 | 【未上架】（无 hub 集市） |
-| S-07-002 | skills/S-07-002 | 1 | 【未上架】（无 hub 集市） |
-| S-07-003 | skills/S-07-003 | 1 | 【未上架】（无 hub 集市） |
-| S-07-004 | skills/S-07-004 | 1 | 【未上架】（无 hub 集市） |
-| S-07-005 | skills/S-07-005 | 1 | 【未上架】（无 hub 集市） |
-| S-08-001 | skills/S-08-001 | 1 | 【未上架】（无 hub 集市） |
-| S-08-002 | skills/S-08-002 | 1 | 【未上架】（无 hub 集市） |
-| S-08-003 | skills/S-08-003 | 1 | 【未上架】（无 hub 集市） |
+| S-00-001 | skills/S-00-001 | 1 | 【未上架】（无 hub 集市） | ✅D6 定案：无集市不适用，登记收口(2026-12-05)
+| S-00-002 | skills/S-00-002 | 1 | 【未上架】（无 hub 集市） | ✅D6 定案：无集市不适用，登记收口(2026-12-05)
+| S-00-003 | skills/S-00-003 | 1 | 【未上架】（无 hub 集市） | ✅D6 定案：无集市不适用，登记收口(2026-12-05)
+| S-01-001 | skills/S-01-001 | 1 | 【未上架】（无 hub 集市） | ✅D6 定案：无集市不适用，登记收口(2026-12-05)
+| S-01-002 | skills/S-01-002 | 1 | 【未上架】（无 hub 集市） | ✅D6 定案：无集市不适用，登记收口(2026-12-05)
+| S-01-003 | skills/S-01-003 | 1 | 【未上架】（无 hub 集市） | ✅D6 定案：无集市不适用，登记收口(2026-12-05)
+| S-01-004 | skills/S-01-004 | 1 | 【未上架】（无 hub 集市） | ✅D6 定案：无集市不适用，登记收口(2026-12-05)
+| S-02-001 | skills/S-02-001 | 1 | 【未上架】（无 hub 集市） | ✅D6 定案：无集市不适用，登记收口(2026-12-05)
+| S-02-002 | skills/S-02-002 | 1 | 【未上架】（无 hub 集市） | ✅D6 定案：无集市不适用，登记收口(2026-12-05)
+| S-02-003 | skills/S-02-003 | 1 | 【未上架】（无 hub 集市） | ✅D6 定案：无集市不适用，登记收口(2026-12-05)
+| S-02-004 | skills/S-02-004 | 1 | 【未上架】（无 hub 集市） | ✅D6 定案：无集市不适用，登记收口(2026-12-05)
+| S-02-005 | skills/S-02-005 | 1 | 【未上架】（无 hub 集市） | ✅D6 定案：无集市不适用，登记收口(2026-12-05)
+| S-03-001 | skills/S-03-001 | 1 | 【未上架】（无 hub 集市） | ✅D6 定案：无集市不适用，登记收口(2026-12-05)
+| S-03-002 | skills/S-03-002 | 1 | 【未上架】（无 hub 集市） | ✅D6 定案：无集市不适用，登记收口(2026-12-05)
+| S-03-003 | skills/S-03-003 | 1 | 【未上架】（无 hub 集市） | ✅D6 定案：无集市不适用，登记收口(2026-12-05)
+| S-04-001 | skills/S-04-001 | 1 | 【未上架】（无 hub 集市） | ✅D6 定案：无集市不适用，登记收口(2026-12-05)
+| S-04-002 | skills/S-04-002 | 1 | 【未上架】（无 hub 集市） | ✅D6 定案：无集市不适用，登记收口(2026-12-05)
+| S-04-003 | skills/S-04-003 | 1 | 【未上架】（无 hub 集市） | ✅D6 定案：无集市不适用，登记收口(2026-12-05)
+| S-04-004 | skills/S-04-004 | 1 | 【未上架】（无 hub 集市） | ✅D6 定案：无集市不适用，登记收口(2026-12-05)
+| S-05-001 | skills/S-05-001 | 1 | 【未上架】（无 hub 集市） | ✅D6 定案：无集市不适用，登记收口(2026-12-05)
+| S-05-002 | skills/S-05-002 | 1 | 【未上架】（无 hub 集市） | ✅D6 定案：无集市不适用，登记收口(2026-12-05)
+| S-05-003 | skills/S-05-003 | 1 | 【未上架】（无 hub 集市） | ✅D6 定案：无集市不适用，登记收口(2026-12-05)
+| S-05-004 | skills/S-05-004 | 1 | 【未上架】（无 hub 集市） | ✅D6 定案：无集市不适用，登记收口(2026-12-05)
+| S-06-001 | skills/S-06-001 | 1 | 【未上架】（无 hub 集市） | ✅D6 定案：无集市不适用，登记收口(2026-12-05)
+| S-06-002 | skills/S-06-002 | 1 | 【未上架】（无 hub 集市） | ✅D6 定案：无集市不适用，登记收口(2026-12-05)
+| S-06-003 | skills/S-06-003 | 1 | 【未上架】（无 hub 集市） | ✅D6 定案：无集市不适用，登记收口(2026-12-05)
+| S-06-004 | skills/S-06-004 | 1 | 【未上架】（无 hub 集市） | ✅D6 定案：无集市不适用，登记收口(2026-12-05)
+| S-06-005 | skills/S-06-005 | 1 | 【未上架】（无 hub 集市） | ✅D6 定案：无集市不适用，登记收口(2026-12-05)
+| S-07-001 | skills/S-07-001 | 1 | 【未上架】（无 hub 集市） | ✅D6 定案：无集市不适用，登记收口(2026-12-05)
+| S-07-002 | skills/S-07-002 | 1 | 【未上架】（无 hub 集市） | ✅D6 定案：无集市不适用，登记收口(2026-12-05)
+| S-07-003 | skills/S-07-003 | 1 | 【未上架】（无 hub 集市） | ✅D6 定案：无集市不适用，登记收口(2026-12-05)
+| S-07-004 | skills/S-07-004 | 1 | 【未上架】（无 hub 集市） | ✅D6 定案：无集市不适用，登记收口(2026-12-05)
+| S-07-005 | skills/S-07-005 | 1 | 【未上架】（无 hub 集市） | ✅D6 定案：无集市不适用，登记收口(2026-12-05)
+| S-08-001 | skills/S-08-001 | 1 | 【未上架】（无 hub 集市） | ✅D6 定案：无集市不适用，登记收口(2026-12-05)
+| S-08-002 | skills/S-08-002 | 1 | 【未上架】（无 hub 集市） | ✅D6 定案：无集市不适用，登记收口(2026-12-05)
+| S-08-003 | skills/S-08-003 | 1 | 【未上架】（无 hub 集市） | ✅D6 定案：无集市不适用，登记收口(2026-12-05)
 
 #### MCP · MCP服务域
 
@@ -27817,7 +27817,7 @@ mcp/yyc3_skill_hub.py
 
 | 包目录 | 包名 | 版本 | private | workspace | 依赖/开发 | 发布状态 |
 |---|---|---|---|---|---|---|
-| . | yanyu-smart-city | 0.1.0 | 是 | — | 15/9（Next.js, React, TS） | 【未发布·私有】 |
+| . | yanyu-smart-city | 0.1.0 | 是 | — | 15/9（Next.js, React, TS） | 【未发布·私有】 | ✅私有定版(2026-12-05)
 
 ### A-095 · personal/YYC3-Smart-City-Platform
 
@@ -27827,7 +27827,7 @@ mcp/yyc3_skill_hub.py
 
 | 包目录 | 包名 | 版本 | private | workspace | 依赖/开发 | 发布状态 |
 |---|---|---|---|---|---|---|
-| . | yyc3-smart-city | 0.1.0 | 是 | — | 22/12（Next.js, React, TS） | 【未发布·私有】 |
+| . | yyc3-smart-city | 0.1.0 | 是 | — | 22/12（Next.js, React, TS） | 【未发布·私有】 | ✅私有定版(2026-12-05)
 
 ### A-096 · personal/YYC3-Smart-Office
 
@@ -27837,7 +27837,7 @@ mcp/yyc3_skill_hub.py
 
 | 包目录 | 包名 | 版本 | private | workspace | 依赖/开发 | 发布状态 |
 |---|---|---|---|---|---|---|
-| . | yyc3-smart-office | 1.0.0 | 是 | — | 58/18（drizzle-orm, Next.js, React, TS） | 【未发布·私有】 |
+| . | yyc3-smart-office | 1.0.0 | 是 | — | 58/18（drizzle-orm, Next.js, React, TS） | 【未发布·私有】 | ✅私有定版(2026-12-05)
 
 ### A-097 · personal/YYC3-Smart-Service-Engine
 
@@ -27847,7 +27847,7 @@ mcp/yyc3_skill_hub.py
 
 | 包目录 | 包名 | 版本 | private | workspace | 依赖/开发 | 发布状态 |
 |---|---|---|---|---|---|---|
-| . | yyc3-smart-service-engine | 3.0.0 | 是 | — | 50/28（Next.js, React, TS） | 【未发布·私有】 |
+| . | yyc3-smart-service-engine | 3.0.0 | 是 | — | 50/28（Next.js, React, TS） | 【未发布·私有】 | ✅私有定版(2026-12-05)
 
 ### A-098 · personal/YYC3-UI-Design-System
 
@@ -27857,7 +27857,7 @@ mcp/yyc3_skill_hub.py
 
 | 包目录 | 包名 | 版本 | private | workspace | 依赖/开发 | 发布状态 |
 |---|---|---|---|---|---|---|
-| . | yyc3-design-system | 2.1.0 | 是 | — | 58/52（React, TS, Vite） | 【未发布·私有】 |
+| . | yyc3-design-system | 2.1.0 | 是 | — | 58/52（React, TS, Vite） | 【未发布·私有】 | ✅私有定版(2026-12-05)
 
 ### A-099 · personal/YYC3-Yunshu Multidimensional Intelligent Document
 
@@ -27878,9 +27878,9 @@ mcp/yyc3_skill_hub.py
 | 包目录 | 包名 | 版本 | private | workspace | 依赖/开发 | 发布状态 |
 |---|---|---|---|---|---|---|
 | . | @yyc3/i18n-core | 3.6.0 | 否 | 工作区根 | 0/15（TS, Vite） | 【已发布】 |
-| examples/vite-react-zh-cn | yyc3-i18n-example-zh-cn | 1.0.0 | 是 | 工作区根 | 3/5（React, TS, Vite） | 【未发布·私有】 |
+| examples/vite-react-zh-cn | yyc3-i18n-example-zh-cn | 1.0.0 | 是 | 工作区根 | 3/5（React, TS, Vite） | 【未发布·私有】 | ✅私有定版(2026-12-05)
 | packages/i18n-react | @yyc3/i18n-react | 0.2.0 | 否 | 成员 | 0/8（React, TS） | 【已发布】 |
-| packages/cli-integration | @yyc3/cli-integration | 1.1.0 | 是 | 成员 | 1/0（—） | 【未发布·私有】 |
+| packages/cli-integration | @yyc3/cli-integration | 1.1.0 | 是 | 成员 | 1/0（—） | 【未发布·私有】 | ✅私有定版(2026-12-05)
 | packages/i18n-dashboard | @yyc3/i18n-dashboard | 0.2.0 | 否 | 成员 | 0/8（React, TS） | 【已发布】 |
 
 **文件树 · packages/i18n-react**（@yyc3/i18n-react，已跟踪 19 个文件）
@@ -27936,12 +27936,12 @@ packages/i18n-dashboard/vitest.config.ts
 
 | 技能 | 位置 | 已跟踪文件数 | 发布状态 |
 |---|---|---|---|
-| i18n-audit | skills/i18n-audit | 2 | 【未上架】（无 hub 集市） |
-| i18n-extract | skills/i18n-extract | 2 | 【未上架】（无 hub 集市） |
-| i18n-icu | skills/i18n-icu | 2 | 【未上架】（无 hub 集市） |
-| i18n-quality | skills/i18n-quality | 2 | 【未上架】（无 hub 集市） |
-| i18n-setup | skills/i18n-setup | 2 | 【未上架】（无 hub 集市） |
-| i18n-translate | skills/i18n-translate | 2 | 【未上架】（无 hub 集市） |
+| i18n-audit | skills/i18n-audit | 2 | 【未上架】（无 hub 集市） | ✅D6 定案：无集市不适用，登记收口(2026-12-05)
+| i18n-extract | skills/i18n-extract | 2 | 【未上架】（无 hub 集市） | ✅D6 定案：无集市不适用，登记收口(2026-12-05)
+| i18n-icu | skills/i18n-icu | 2 | 【未上架】（无 hub 集市） | ✅D6 定案：无集市不适用，登记收口(2026-12-05)
+| i18n-quality | skills/i18n-quality | 2 | 【未上架】（无 hub 集市） | ✅D6 定案：无集市不适用，登记收口(2026-12-05)
+| i18n-setup | skills/i18n-setup | 2 | 【未上架】（无 hub 集市） | ✅D6 定案：无集市不适用，登记收口(2026-12-05)
+| i18n-translate | skills/i18n-translate | 2 | 【未上架】（无 hub 集市） | ✅D6 定案：无集市不适用，登记收口(2026-12-05)
 
 #### MCP · MCP服务域
 
@@ -27999,19 +27999,19 @@ src/lib/mcp/workflow-tools.ts
 
 | 包目录 | 包名 | 版本 | private | workspace | 依赖/开发 | 发布状态 |
 |---|---|---|---|---|---|---|
-| yyc3-Edge/cube | @yyc3/yyc3-edge-cube | 0.1.0 | 否 | — | 0/0（—） | 【未发布】 |
-| yyc3-Edge/yu | @yyc3/yyc3-edge-yu | 0.1.0 | 否 | — | 0/0（—） | 【未发布】 |
-| yyc3-Edge/cloud | @yyc3/yyc3-edge-cloud | 0.1.0 | 否 | — | 0/0（—） | 【未发布】 |
-| yyc3-Edge/yan | @yyc3/yyc3-edge-yan | 0.1.0 | 否 | — | 0/0（—） | 【未发布】 |
-| yyc3-fn/cube | @yyc3/yyc3-fn-cube | 0.1.0 | 否 | — | 0/0（—） | 【未发布】 |
-| yyc3-fn/yu | @yyc3/yyc3-fn-yu | 0.1.0 | 否 | — | 0/0（—） | 【未发布】 |
-| yyc3-fn/cloud | @yyc3/yyc3-fn-cloud | 0.1.0 | 否 | — | 0/0（—） | 【未发布】 |
-| yyc3-fn/yan | @yyc3/yyc3-fn-yan | 0.1.0 | 否 | — | 0/0（—） | 【未发布】 |
-| yyc3-finance/cube | @yyc3/yyc3-finance-cube | 0.1.0 | 否 | — | 0/0（—） | 【未发布】 |
-| yyc3-finance/yu | @yyc3/yyc3-finance-yu | 0.1.0 | 否 | — | 0/0（—） | 【未发布】 |
-| yyc3-finance/cloud | @yyc3/yyc3-finance-cloud | 0.1.0 | 否 | — | 0/0（—） | 【未发布】 |
-| yyc3-finance/yan | @yyc3/yyc3-finance-yan | 0.1.0 | 否 | — | 0/0（—） | 【未发布】 |
-| Rdeis/api | rediops-api | 1.0.0 | 是 | — | 6/1（Express） | 【未发布·私有】 |
+| yyc3-Edge/cube | @yyc3/yyc3-edge-cube | 0.1.0 | 否 | — | 0/0（—） | 【未发布】 | ✅D9 定案：留矿（ledger 登记，不排期）(2026-12-05)
+| yyc3-Edge/yu | @yyc3/yyc3-edge-yu | 0.1.0 | 否 | — | 0/0（—） | 【未发布】 | ✅D9 定案：留矿（ledger 登记，不排期）(2026-12-05)
+| yyc3-Edge/cloud | @yyc3/yyc3-edge-cloud | 0.1.0 | 否 | — | 0/0（—） | 【未发布】 | ✅D9 定案：留矿（ledger 登记，不排期）(2026-12-05)
+| yyc3-Edge/yan | @yyc3/yyc3-edge-yan | 0.1.0 | 否 | — | 0/0（—） | 【未发布】 | ✅D9 定案：留矿（ledger 登记，不排期）(2026-12-05)
+| yyc3-fn/cube | @yyc3/yyc3-fn-cube | 0.1.0 | 否 | — | 0/0（—） | 【未发布】 | ✅D9 定案：留矿（ledger 登记，不排期）(2026-12-05)
+| yyc3-fn/yu | @yyc3/yyc3-fn-yu | 0.1.0 | 否 | — | 0/0（—） | 【未发布】 | ✅D9 定案：留矿（ledger 登记，不排期）(2026-12-05)
+| yyc3-fn/cloud | @yyc3/yyc3-fn-cloud | 0.1.0 | 否 | — | 0/0（—） | 【未发布】 | ✅D9 定案：留矿（ledger 登记，不排期）(2026-12-05)
+| yyc3-fn/yan | @yyc3/yyc3-fn-yan | 0.1.0 | 否 | — | 0/0（—） | 【未发布】 | ✅D9 定案：留矿（ledger 登记，不排期）(2026-12-05)
+| yyc3-finance/cube | @yyc3/yyc3-finance-cube | 0.1.0 | 否 | — | 0/0（—） | 【未发布】 | ✅D9 定案：留矿（ledger 登记，不排期）(2026-12-05)
+| yyc3-finance/yu | @yyc3/yyc3-finance-yu | 0.1.0 | 否 | — | 0/0（—） | 【未发布】 | ✅D9 定案：留矿（ledger 登记，不排期）(2026-12-05)
+| yyc3-finance/cloud | @yyc3/yyc3-finance-cloud | 0.1.0 | 否 | — | 0/0（—） | 【未发布】 | ✅D9 定案：留矿（ledger 登记，不排期）(2026-12-05)
+| yyc3-finance/yan | @yyc3/yyc3-finance-yan | 0.1.0 | 否 | — | 0/0（—） | 【未发布】 | ✅D9 定案：留矿（ledger 登记，不排期）(2026-12-05)
+| Rdeis/api | rediops-api | 1.0.0 | 是 | — | 6/1（Express） | 【未发布·私有】 | ✅私有定版(2026-12-05)
 
 **文件树 · yyc3-Edge/cube**（@yyc3/yyc3-edge-cube，已跟踪 3 个文件）
 
@@ -28164,7 +28164,7 @@ Rdeis/api/validators/userValidator.js
 
 | 包目录 | 包名 | 版本 | private | workspace | 依赖/开发 | 发布状态 |
 |---|---|---|---|---|---|---|
-| scripts | @yyc3/docs-gate | 1.0.0 | 是 | — | 0/1（TS） | 【未发布·私有】 |
+| scripts | @yyc3/docs-gate | 1.0.0 | 是 | — | 0/1（TS） | 【未发布·私有】 | ✅私有定版(2026-12-05)
 
 ### A-103 · YYC3-Template-Electron
 
@@ -28174,7 +28174,7 @@ Rdeis/api/validators/userValidator.js
 
 | 包目录 | 包名 | 版本 | private | workspace | 依赖/开发 | 发布状态 |
 |---|---|---|---|---|---|---|
-| . | yyc3-template-electron | 0.1.0 | 是 | — | 8/13（Electron, React, TS, Vite） | 【未发布·私有】 |
+| . | yyc3-template-electron | 0.1.0 | 是 | — | 8/13（Electron, React, TS, Vite） | 【未发布·私有】 | ✅私有定版(2026-12-05)
 
 ### A-104 · YYC3-Template-Package
 
@@ -28184,7 +28184,7 @@ Rdeis/api/validators/userValidator.js
 
 | 包目录 | 包名 | 版本 | private | workspace | 依赖/开发 | 发布状态 |
 |---|---|---|---|---|---|---|
-| . | yyc3-template-package | 0.1.0 | 是 | — | 0/2（—） | 【未发布·私有】 |
+| . | yyc3-template-package | 0.1.0 | 是 | — | 0/2（—） | 【未发布·私有】 | ✅私有定版(2026-12-05)
 
 ### A-105 · projects/YYC3-Cube-AI-Family-API-Console/YYC3-AI-Family-API-Console
 
@@ -28194,7 +28194,7 @@ Rdeis/api/validators/userValidator.js
 
 | 包目录 | 包名 | 版本 | private | workspace | 依赖/开发 | 发布状态 |
 |---|---|---|---|---|---|---|
-| . | yyc3-ai-family-api-console | 1.0.0 | 是 | — | 3/12（React, TS, Vite） | 【未发布·私有】 |
+| . | yyc3-ai-family-api-console | 1.0.0 | 是 | — | 3/12（React, TS, Vite） | 【未发布·私有】 | ✅私有定版(2026-12-05)
 
 ### A-106 · projects/YYC3-Mobile-Intelligent-AI-System ✅已整理(2026-11-26)
 
@@ -28204,14 +28204,14 @@ Rdeis/api/validators/userValidator.js
 
 | 包目录 | 包名 | 版本 | private | workspace | 依赖/开发 | 发布状态 |
 |---|---|---|---|---|---|---|
-| . | yyc3-movplug-ai | 0.1.0 | 是 | 工作区根 | 0/9（—） | 【未发布·私有】 |
-| packages/a2a-adapter | @yyc3/a2a-adapter | 0.1.0 | 是 | 成员 | 1/2（TS） | 【未发布·私有】 |
+| . | yyc3-movplug-ai | 0.1.0 | 是 | 工作区根 | 0/9（—） | 【未发布·私有】 | ✅私有定版(2026-12-05)
+| packages/a2a-adapter | @yyc3/a2a-adapter | 0.1.0 | 是 | 成员 | 1/2（TS） | 【未发布·私有】 | ✅私有定版(2026-12-05)
 | packages/family-skills | @yyc3/family-skills | 0.1.0 | 否 | 成员 | 3/4（TS） | 【未发布】 |
 | packages/family-core | @yyc3/family-core | 0.1.0 | 否 | 成员 | 2/3（TS） | 【未发布】 |
 | packages/dynasty-core | @yyc3/dynasty-core | 0.1.0 | 否 | 成员 | 1/3（TS） | 【未发布】 |
 | packages/family-agents | @yyc3/family-agents | 0.1.0 | 否 | 成员 | 1/4（TS） | 【未发布】 |
 | packages/dynasty-bridge | @yyc3/dynasty-bridge | 0.1.0 | 否 | 成员 | 3/3（TS） | 【未发布】 |
-| packages/family-ui | @yyc3/family-ui | 0.1.0 | 是 | 成员 | 17/11（React, TS, Vite） | 【未发布·私有】 |
+| packages/family-ui | @yyc3/family-ui | 0.1.0 | 是 | 成员 | 17/11（React, TS, Vite） | 【未发布·私有】 | ✅私有定版(2026-12-05)
 
 **文件树 · packages/a2a-adapter**（@yyc3/a2a-adapter，已跟踪 9 个文件）
 
