@@ -328,7 +328,7 @@ complexity: intermediate
 | 版本 | 日期 | 变更 |
 |---|---|---|
 | v1.0.0 | 2026-12-05 | 初版：全量未闭合项盘点（70 工作项 = 55 资产项 + 15 叙事项）、四批编排、废止线 Z1-Z7、裁决项 D1-D10 |
-| v1.1.0 | 2026-12-05 | 批次①执行：新增 §六 D1-D10 裁决定案（全按推荐）·原 §六 闭环判定口径顺延 §七；主源明细 v1.3.2 批量标注 350 行（D1-D10 对应行 + 私有定版/废弃归档终态，映射清单入 ledger）；D9 留矿登记入 ledger/yyc3-pkg-mining-registry-20261205.md；D2（CL config ignore 补 admin）/D8（CL packages/business DEPRECATED.md）经 CL 独立 PR 执行 |
+| v1.1.0 | 2026-12-05 | 批次①执行：新增 §六 D1-D10 裁决定案（全按推荐）·原 §六 闭环判定口径顺延 §七；主源明细 v1.3.2 批量标注 382 行（350 首轮+32 段头 bug 补标，含 D1-D10 对应行 + 私有定版/废弃归档终态，映射清单与补标记录入 ledger）；D9 留矿登记入 ledger/yyc3-pkg-mining-registry-20261205.md；D2（CL config ignore 补 admin，PR#106）/D8（CL packages/business DEPRECATED.md+private:true，PR#107）经 CL 独立 PR 执行；P1 web-ui 发布终态回填（1.2.0 上线） |
 
 ---
 
