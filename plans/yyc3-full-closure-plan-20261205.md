@@ -3,9 +3,9 @@ file: yyc3-full-closure-plan-20261205.md
 title: YYC3-六域资产-全量闭环工作清单（2026-12-05）
 description: 以《YYC3-六域资产-实况明细.md》为唯一工作清单的全量未闭合项盘点——逐域逐项（含私人包与未发布）登记闭环动作/工作量/批次，附废止线登记与用户裁决项；会话核心唯一方向「统一完全闭环」的起点台账
 author: YYC³ Team <admin@0379.email>
-version: v1.1.0
+version: v1.1.1
 created: 2026-12-05
-updated: 2026-12-05
+updated: 2026-12-09
 status: active
 tags: [package-ops, full-closure, six-domain, ledger, unpublished, triage]
 category: ledger
@@ -87,11 +87,11 @@ complexity: intermediate
 | P5 | @yyc3/financial | 8.96S/7.61B/8.37F 冒烟级（L104）；1.0.1 未发布（L13943） | **裁决**：全量测试工程冲发布（XL）或私有定版豁免 | XL/裁决 | 批次③（裁决项 D5） |
 | P6 | @yyc3/design | 2.33S/1.15B/1.18F（L104）；1.0.1（L13941） | 同 P5 | XL/裁决 | 批次③（D5） |
 | P7 | @yyc3/cloud | 2.61S/0.26B/0.91F（L104）；1.0.1（L13952） | 同 P5 | XL/裁决 | 批次③（D5） |
-| P8 | @yyc3/music | 1.0.1 未发布零测试实锤（L13939；9 包盘点同谱系） | 定版三选一（默认私有定版登记；补测另档） | S | 批次①登记收口 |
-| P9 | @yyc3/city | 1.0.1 未发布（L13942） | 同 P8 | S | 批次① |
+| P8 | @yyc3/music | 1.0.1 未发布零测试实锤（L13939；9 包盘点同谱系） ✅**私有定版终态（2026-12-09 批次④）**：npm E404 复测未发布属实；真值源 A-043 personal/YYC3-Component-Library packages/music package.json 现版 1.0.3（明细快照 1.0.1 漂移注记，锚定数值未动）；仓内零测试/零覆盖率配置实锤——三选一收口=私有定版登记，覆盖率冲刺另档 | 定版三选一（默认私有定版登记；补测另档） | S | 批次①登记收口 |
+| P9 | @yyc3/city | 1.0.1 未发布（L13942） ✅**私有定版终态（2026-12-09 批次④）**：npm E404 复测；真值源 A-043 packages/city 现版 1.0.3（快照漂移注记）；零测试/零覆盖率配置实锤——同 P8 收口=私有定版登记，覆盖率冲刺另档 | 同 P8 | S | 批次① |
 | P10 | @yyc3/business | 空壳 5 src 占位，注释自认「Phase 7 裁决去留」（9 包盘点 L13：永不发布建议放弃） | **裁决**后废弃归档（DEPRECATED 登记） | S | 批次③（D8） |
-| P11 | @yyc3/layouts | 1.0.1 未发布（L13948） | 定版三选一 | S | 批次① |
-| P12 | @yyc3/icons | 0.2.0 未发布（L13951） | 定版三选一（小包可速赢补测转发布） | S | 批次① |
+| P11 | @yyc3/layouts | 1.0.1 未发布（L13948） ✅**私有定版终态（2026-12-09 批次④）**：npm E404 复测；真值源 A-043 packages/layouts 现版 1.0.2（快照漂移注记）；零测试/零覆盖率配置实锤——三选一收口=私有定版登记，覆盖率冲刺另档 | 定版三选一 | S | 批次① |
+| P12 | @yyc3/icons | 0.2.0 未发布（L13951） ✅**私有定版终态（2026-12-09 批次④）**：npm E404 复测；真值源 A-043 packages/icons 现版 0.2.0 与快照一致；零测试/零覆盖率配置实锤——三选一收口=私有定版登记（小包速赢补测转发布未启用，覆盖率冲刺另档） | 定版三选一（小包可速赢补测转发布） | S | 批次① |
 | P13 | @yyc3/medical 追溯 | 1.1.0 已首发 ✅；追溯条款=下次发版前补 batch6+（V1，L119/141） | 修复（低位持续） | S/次 | 批次④（仅绑下次发版） |
 
 #### B. CloudPivot-Intelli-Matrix-Dev（A-038，L12963；25 行未发布）
@@ -329,6 +329,7 @@ complexity: intermediate
 |---|---|---|
 | v1.0.0 | 2026-12-05 | 初版：全量未闭合项盘点（70 工作项 = 55 资产项 + 15 叙事项）、四批编排、废止线 Z1-Z7、裁决项 D1-D10 |
 | v1.1.0 | 2026-12-05 | 批次①执行：新增 §六 D1-D10 裁决定案（全按推荐）·原 §六 闭环判定口径顺延 §七；主源明细 v1.3.2 批量标注 382 行（350 首轮+32 段头 bug 补标，含 D1-D10 对应行 + 私有定版/废弃归档终态，映射清单与补标记录入 ledger）；D9 留矿登记入 ledger/yyc3-pkg-mining-registry-20261205.md；D2（CL config ignore 补 admin，PR#106）/D8（CL packages/business DEPRECATED.md+private:true，PR#107）经 CL 独立 PR 执行；P1 web-ui 发布终态回填（1.2.0 上线） |
+| v1.1.1 | 2026-12-09 | 批次④域仓登记线：§六 P8/P9/P11/P12 四包（@yyc3/music｜city｜layouts｜icons）定版三选一收口=**私有定版终态登记**——npm 四包 E404 复测（registry.npmjs.org 未发布属实）；真值源 A-043 personal/YYC3-Component-Library 四包 package.json 实测 music 1.0.3/city 1.0.3/layouts 1.0.2/icons 0.2.0（明细快照 1.0.1×3 漂移注记，锚定数值区未动）；四包仓内零测试/零覆盖率配置实锤（覆盖率冲刺另档，D5 口径同谱）；主源明细 v1.3.3 四行追加「✅私有定版(2026-12-09)·覆盖率冲刺另档」（不删原文）；VERSION_ANCHOR.yaml 判定：四包未入 stable 锚亦未入未发布清单区（2026-11-27 九包盘点谱系外），不适用不动 |
 
 ---
 
