@@ -6,8 +6,8 @@ author: YYC³ Team <admin@0379.email>
 scope: /Users/yanyu/YYC-Cube 本地 131 仓（排除 YYC3-AI-Family-Agents-HUB 工作区）
 domains: PKG npm组件包域 / APP 应用域 / SKL 技能包域 / HUB 枢纽资产域 / MCP MCP服务域 / PLG 插件生态域
 date: 2026-11-26
-updated: 2026-12-05
-version: v1.3.2
+updated: 2026-12-09
+version: v1.3.3
 status: stable
 tags: [package, ledger, six-domain, inventory, npm]
 category: general
@@ -13936,19 +13936,19 @@ scripts/diagnostics/setup-diagnostics.sh
 | 包目录 | 包名 | 版本 | private | workspace | 依赖/开发 | 发布状态 |
 |---|---|---|---|---|---|---|
 | . | yyc3-component-library | 1.0.0 | 是 | 工作区根 | 0/25（TS） | 【未发布·私有】 | ✅私有定版(2026-12-05)
-| packages/music | @yyc3/music | 1.0.1 | 否 | 成员 | 49/4（Next.js, React, TS） | 【未发布】 |
+| packages/music | @yyc3/music | 1.0.1 | 否 | 成员 | 49/4（Next.js, React, TS） | 【未发布】 | ✅私有定版(2026-12-09)·覆盖率冲刺另档
 | packages/ui | @yyc3/ui | 2.2.0 | 否 | 成员 | 46/6（Next.js, TS） | 【已发布】（2026-12-05 S3 发布 2.2.0：11 原语+2 模板，CL PR#90-#92/#97） |
 | packages/design | @yyc3/design | 1.0.1 | 否 | 成员 | 10/4（Next.js, React, TS） | 【未发布】 | ✅D5 定案：私有定版豁免（覆盖率铁律 85 对发布物无差别适用，XL 冲刺列批次③可选路径）(2026-12-05)
-| packages/city | @yyc3/city | 1.0.1 | 否 | 成员 | 7/5（Next.js, React, TS） | 【未发布】 |
+| packages/city | @yyc3/city | 1.0.1 | 否 | 成员 | 7/5（Next.js, React, TS） | 【未发布】 | ✅私有定版(2026-12-09)·覆盖率冲刺另档
 | packages/financial | @yyc3/financial | 1.0.1 | 否 | 成员 | 8/4（React, TS） | 【未发布】 | ✅D5 定案：私有定版豁免（覆盖率铁律 85 对发布物无差别适用，XL 冲刺列批次③可选路径）(2026-12-05)
 | packages/web-ui | @yyc3/web-ui | 1.1.0 | 否 | 成员 | 1/5（React, TS） | 【未发布】 |
 | packages/education | @yyc3/education | 1.0.1 | 否 | 成员 | 15/5（Next.js, openai, React, TS） | 【未发布】 |
 | packages/business | @yyc3/business | 1.0.1 | 否 | 成员 | 3/3（TS） | 【未发布】 | ✅D8 定案：DEPRECATED 归档（packages/business/DEPRECATED.md 随批，目录保留）(2026-12-05)
 | packages/admin | @yyc3/admin | 1.0.1 | 否 | 成员 | 10/4（Next.js, React, TS） | 【未发布】 |
-| packages/layouts | @yyc3/layouts | 1.0.1 | 否 | 成员 | 7/3（Next.js, TS） | 【未发布】 |
+| packages/layouts | @yyc3/layouts | 1.0.1 | 否 | 成员 | 7/3（Next.js, TS） | 【未发布】 | ✅私有定版(2026-12-09)·覆盖率冲刺另档
 | packages/theme | @yyc3/theme | 2.2.0 | 否 | 成员 | 1/8（React, TS） | 【已发布】 |
 | packages/ai | @yyc3/ai | 1.0.1 | 否 | 成员 | 53/4（Next.js, React, TS） | 【未发布】 |
-| packages/icons | @yyc3/icons | 0.2.0 | 否 | 成员 | 0/2（TS） | 【未发布】 |
+| packages/icons | @yyc3/icons | 0.2.0 | 否 | 成员 | 0/2（TS） | 【未发布】 | ✅私有定版(2026-12-09)·覆盖率冲刺另档
 | packages/cloud | @yyc3/cloud | 1.0.1 | 否 | 成员 | 9/4（Next.js, React, TS） | 【未发布】 | ✅D5 定案：私有定版豁免（覆盖率铁律 85 对发布物无差别适用，XL 冲刺列批次③可选路径）(2026-12-05)
 | packages/medical | @yyc3/medical | 1.0.1 | 否 | 成员 | 15/6（Next.js, React, TS） | 【未发布】 |
 | packages/lib | @yyc3/lib | 0.5.0 | 否 | 成员 | 2/5（React, TS） | 【已发布】（2026-12-05 S3 发布 0.5.0：三批 30 件 services+validations+infra，CL PR#93-#95/#97） |
