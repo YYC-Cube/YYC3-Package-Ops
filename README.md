@@ -18,7 +18,7 @@
 
 **双 scope 家族谱系** ｜ [![Family](https://img.shields.io/badge/%40yyc3-*--Family%E8%A1%80%E7%BB%9F-8b5cf6?style=flat-square)](https://www.npmjs.com/org/yyc3) [![DeepStack](https://img.shields.io/badge/%40yyc3--deepstack-*--DeepStack%E8%A1%80%E7%BB%9F-06b6d4?style=flat-square)](https://www.npmjs.com/org/yyc3-deepstack)
 
-**[📖 治理台账展示页（Pages）](https://package.yyc3.vip/)** · [📊 治理现状 STATUS](docs/STATUS-20261126.md) · [⚓ 版本锚定](VERSION_ANCHOR.yaml)
+**[📖 治理台账展示页（ECS 站点）](https://package.yanyucloudcube.cn/)** · [📊 治理现状 STATUS](docs/STATUS-20261126.md) · [⚓ 版本锚定](VERSION_ANCHOR.yaml)
 
 </div>
 
@@ -45,7 +45,7 @@
 YYC3-Package-Ops/
 ├── README.md                 # 本章程（顶图+徽章+图标矩阵+架构）
 ├── VERSION_ANCHOR.yaml       # 版本锚定（唯一真值；YYC-Cube 根目录有符号链接保持兼容）
-├── index.html                # Pages 治理台账展示页（package.yyc3.vip）
+├── index.html                # 治理台账展示页（ECS 站点 package.yanyucloudcube.cn）
 ├── public/                   # Pages 静态资产
 │   ├── yyc3-family.png       #   家族顶图
 │   ├── yyc3-icons/           #   平台图标矩阵（android/ios/macos/tvos/watchos/windows）
@@ -90,14 +90,15 @@ node scripts/ledger-snapshot.mjs --no-npm   # 仅重扫本地（npm 数据复用
 | 📺 tvOS | [`public/yyc3-icons/tvos/`](public/yyc3-icons/tvos/) | ✅ |
 | ⌚ watchOS | [`public/yyc3-icons/watchos/`](public/yyc3-icons/watchos/) | ✅ |
 
-交互可视化版本见 Pages：**[package.yyc3.vip](https://package.yyc3.vip/)**（图标矩阵卡片 + 悬浮交互）。
+交互可视化版本见 ECS 站点：**[package.yanyucloudcube.cn](https://package.yanyucloudcube.cn/)**（图标矩阵卡片 + 悬浮交互）。
 
 ## 六、远程与镜像
 
 | 远程 | 用途 | 地址 |
 | --- | --- | --- |
-| `origin` | 主仓（GitHub，Pages 部署源） | github.com/YYC-Cube/YYC3-Package-Ops |
+| `origin` | 主仓（GitHub） | github.com/YYC-Cube/YYC3-Package-Ops |
 | `nas` | NAS GitBucket 同步（家庭内网备份） | 192.168.3.45:8080/git/root/YYC3-Package-Ops |
+| — | 站点部署（ECS yyc3-82，docs/ 同步源即本仓） | package.yanyucloudcube.cn |
 
 ## 七、关联文档
 
