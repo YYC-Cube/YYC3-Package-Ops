@@ -4,7 +4,7 @@ title: org 6 仓单向同步盘点（2026-12-09）
 description: github.com/YanYuCloudCube 6 仓 × personal 真身映射核对与 ff 同步执行登记——0 仓可同步，6 仓跳过/直维登记
 author: YYC³ Team <admin@0379.email>
 date: 2026-12-09
-version: v1.0.0
+version: v1.1.0
 status: final
 tags: [org-sync, mirror-audit, YanYuCloudCube, ff-only]
 category: plan
@@ -48,10 +48,17 @@ complexity: basic
 - 内容指纹：package.json `name`/`description` 全等比对 + personal 侧全量扫描（约 100 仓）确认候选唯一性。
 - org 仓工作区：五仓干净；YYC3-FAmily-Pai 有 2 个未追踪运行时产物（`server/package-lock.json`、`server/runtime-state/`），属运行残留，未动。
 
+## NAS push 登记（本档落库后补记）
+
+- 本档经 PR#69 squash 合并后（`main = e20ee85`）执行 `git push nas main` 与 `git push nas-ts main`（同一 GitBucket 双地址），**双双被拒：non-fast-forward**。
+- 分叉实况：`nas/main = acd6d9b`，NAS 独有 11 提交（全部为「NAS 桥对齐第 1-10 次」空内容镜像桥提交，`内容已含于 origin`），origin 独有 1 提交（本档 e20ee85），merge-base `5ea143f`。
+- 定性：**既有 NAS 桥机制的分叉常态，非本次变更造成**。按会话指令登记**待桥**——不擅自造桥合并（涉 main 直推红线，须走既定桥流程）。
+
 ## 待办移交
 
 | # | 事项 | 优先级 |
 |---|---|---|
+| 0 | NAS 待桥：e20ee85（本档）未入 NAS 镜像线，待既定「NAS 桥对齐」流程纳入（第 11 次） | 高 |
 | 1 | QATS 最小收敛：personal 真身 cherry-pick org `11c930f`（MIT License）→ 下轮 ff 同步 | 高 |
 | 2 | FAmily-Pai 方向裁决：org 自称正仓 vs 全局「org=镜像」裁决冲突，需 Owner 定方向 | 高 |
 | 3 | YYC3-Family-AI 孤儿仓裁决（直维正名 / 寻真身 / 归档） | 中 |
