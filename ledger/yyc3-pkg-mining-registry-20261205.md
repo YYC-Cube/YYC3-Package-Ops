@@ -3,7 +3,7 @@ file: yyc3-pkg-mining-registry-20261205.md
 title: YYC3-包资产留矿登记（D9 骨架 12 件 + N10/N12/N13/N14 四批 · 2026-12-05/12-10）
 description: 全量闭环批次①留矿登记——D9 A-101 骨架 12 件 + 批次①收尾四批平移（N10 Hermes/NemoClaw 合并仓抢救项、N12 S3 管理域剩余资产六件、N13 S3 平台运维件十件+蓝图切换/S4/S5 废止登记、N14 16 件 AI 平台件+agent-core 撞名废止），指明矿源位置与件数，不排期
 author: YYC³ Team <admin@0379.email>
-version: v1.1.0
+version: v1.1.1
 created: 2026-12-05
 updated: 2026-12-10
 status: active
@@ -128,12 +128,21 @@ complexity: beginner
 
 ---
 
+## NAS 镜像同步注记（2026-12-10 · 待桥登记）
+
+- 本矿册 v1.1.0 四批登记随 PR#71 squash 合并分发（origin main = `902edee`）。
+- NAS push 实况：`git push nas main`（http://192.168.3.45:8080）与 `git push nas-ts main`（http://100.65.172.88:8080，同一 GitBucket 双地址）**双双 non-fast-forward 拒推**——NAS 侧 main = `9212f07`（NAS 桥对齐第 11 次，内容已含于 origin PR#69/70），origin 独有 1 提交（#71），merge-base = `32d84ff`。
+- 处置：按 plans/org-sync-audit-20261209.md §NAS push 实况先例登记**待桥**（待既定「NAS 桥对齐」流程第 12 次纳入），**不擅自造桥合并（涉 main 直推红线）、不强推**；待桥期间本矿册以 origin（github.com/YYC-Cube/YYC3-Package-Ops）为分发真值。
+
+---
+
 ## 变更历史
 
 | 版本 | 日期 | 变更 |
 |---|---|---|
 | v1.0.0 | 2026-12-05 | 初版：D9 定案 A-101 骨架 12 包留矿登记（矿源 org/YanYuCloudCube，主源明细 L28002-28013 实测清单） |
 | v1.1.0 | 2026-12-10 | 批次①收尾四批平移：N10 Hermes/NemoClaw 合并仓抢救项（两仓来源+219/564 独有类别概览，B 部注记 L28600 平移）· N12 S3 管理域剩余资产六件（encryption/redis/auth-store/monitoring/BI/IoT，master-record §五#2 转留矿）· N13 S3 平台运维件十件逐案池 + Z4 蓝图消费切换/Z5 S4·S5 废止登记（master-record §五#3/#6/#7）· N14 16 件 AI 平台件类目清单 + agent-core 立项废止/agent-runtime 撞名注记（master-record §五#3，清单 Z2）；对应清单 N10-N14 四行 ✅终态，清单版本 v1.1.1→v1.2.0 |
+| v1.1.1 | 2026-12-10 | NAS 待桥登记：v1.1.0 分发（PR#71，origin main=902edee）NAS/nas-ts 双地址 non-fast-forward 拒推（NAS main=9212f07 桥对齐第 11 次，origin 独有 #71，merge-base=32d84ff）；按 org-sync-audit-20261209 先例登记待桥（第 12 次桥流程纳入），禁 force；新增「NAS 镜像同步注记」节 |
 
 ---
 
