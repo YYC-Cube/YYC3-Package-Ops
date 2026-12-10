@@ -3,9 +3,9 @@ file: yyc3-full-closure-plan-20261205.md
 title: YYC3-六域资产-全量闭环工作清单（2026-12-05）
 description: 以《YYC3-六域资产-实况明细.md》为唯一工作清单的全量未闭合项盘点——逐域逐项（含私人包与未发布）登记闭环动作/工作量/批次，附废止线登记与用户裁决项；会话核心唯一方向「统一完全闭环」的起点台账
 author: YYC³ Team <admin@0379.email>
-version: v1.1.1
+version: v1.2.0
 created: 2026-12-05
-updated: 2026-12-09
+updated: 2026-12-10
 status: active
 tags: [package-ops, full-closure, six-domain, ledger, unpublished, triage]
 category: ledger
@@ -215,11 +215,11 @@ complexity: intermediate
 | N7 | V1 medical batch6+ | WebGL 残余评审+对话框树深链，85 边际递减段（L141）；追溯条款绑定下次发版（STATUS L119） | 修复（低位持续） | S/次 | 批次④ |
 | N8 | ui-family FP 线处置 | CL#49 拍板：PR#49 已关闭、分支 refactor/ui-enterprise-rename **保留**；@yyc3/ui-family 分化名锚定 canary 3.0.0-alpha.4（L129）；npm E404=从未实发 | 废止登记（基座线）+ **裁决**分支删除与否（D7） | S | 批次①登记/③裁决 |
 | N9 | Mobile dev 侧 39 条漏洞 | 构建链路可选专项（STATUS L250） | 修复（低位可选） | M | 批次④ |
-| N10 | Hermes/NemoClaw 合并仓抢救项 | 家族增量 219/564 文件独有部分列入合并仓建议抢救项（B 部注记 L28600） | 留矿登记 | S | 批次① |
+| N10 | Hermes/NemoClaw 合并仓抢救项 | 家族增量 219/564 文件独有部分列入合并仓建议抢救项（B 部注记 L28600） ✅**留矿登记终态（2026-12-10 批次①收尾）**：两仓来源+独有文件类别概览平移入 ledger/yyc3-pkg-mining-registry-20261205.md §N10（Hermes=NousResearch 派生 219 文件/NemoClaw=NVIDIA 快照 564 文件，运维脚本/家族智能体/补测/会话文档类别概览）；抢救执行不排期 | 留矿登记 | S | 批次① |
 | N11 | personal→org 单向同步待排期 | C 部治理注记「待排期」（L28617）；org=镜像禁止反向开发（铁律 2） | 文档收口（排期裁决） | M | 批次③ |
-| N12 | S3 管理域剩余资产池 | encryption/redis/auth-store/monitoring/BI/IoT 六件「逐案评估池，未排期」（master-record §五#2） | 留矿登记（基座线废止转留矿） | S | 批次① |
-| N13 | S3 平台运维件池 + 蓝图消费切换/S4/S5 | 运维件 10 件逐案池（master-record §五#3）；蓝图切换前提证伪改判挂起（§五#7 三选项）；S4 组件级 RAG/S5 CLI 滚动（§五#6） | 废止登记（见四节）+ 留矿登记 | S | 批次① |
-| N14 | 16 件 AI 平台件 / @yyc3/agent-core | 治理裁决 C 曾立项 @yyc3/agent-core 0.1.0（master-record §五#3；npm E404 实测未注册） | 废止登记 + **留矿登记**（16 件清单入域仓 ledger） | S | 批次① |
+| N12 | S3 管理域剩余资产池 | encryption/redis/auth-store/monitoring/BI/IoT 六件「逐案评估池，未排期」（master-record §五#2） ✅**留矿登记终态（2026-12-10 批次①收尾）**：六件平移入矿册 §N12（矿源=79 舰队 Clube-Management-System lib 六层：security/cache/store/monitoring/bigdata/iot，冻结矿区）；基座线废止转留矿成立 | 留矿登记（基座线废止转留矿） | S | 批次① |
+| N13 | S3 平台运维件池 + 蓝图消费切换/S4/S5 | 运维件 10 件逐案池（master-record §五#3）；蓝图切换前提证伪改判挂起（§五#7 三选项）；S4 组件级 RAG/S5 CLI 滚动（§五#6） ✅**废止+留矿登记终态（2026-12-10 批次①收尾）**：运维件 10 件（alerting-manager/api-config/api-docs-generator/bridge-client/deployment-manager/disaster-recovery/docs-generator/family-db-bridge/penetration-tester/performance-benchmark）平移入矿册 §N13 逐案池（矿源=89 舰队 YYC3-AI-Family-Matrix lib，冻结矿区）；Z4 蓝图切换/Z5 S4·S5 废止登记同步入矿册 N13 节废止条目 | 废止登记（见四节）+ 留矿登记 | S | 批次① |
+| N14 | 16 件 AI 平台件 / @yyc3/agent-core | 治理裁决 C 曾立项 @yyc3/agent-core 0.1.0（master-record §五#3；npm E404 实测未注册） ✅**废止+留矿登记终态（2026-12-10 批次①收尾）**：16 件 AI 平台件类目清单（agent-system/mcp-server/model-router/llm-bridge/yyc3-core-* 五类目，合计 16 件）平移入矿册 §N14（矿源=89 舰队 YYC3-AI-Family-Matrix lib AI 域，冻结矿区）；agent-core 立项废止（Z2）+ @yyc3/agent-runtime 撞名（Archive 仓占用 npm 1.2.1）双名位废止注记入矿册 | 废止登记 + **留矿登记**（16 件清单入域仓 ledger） | S | 批次① |
 | N15 | medical 1.1.0 元数据补齐后核验 | license/repository/author 已随首发补齐（L104）；锚定三件套已回写（域仓 f5ccfe3/83bee23） | 锚定收口（复核登记，无动作即闭合确认） | S | 批次① |
 
 ---
@@ -330,6 +330,7 @@ complexity: intermediate
 | v1.0.0 | 2026-12-05 | 初版：全量未闭合项盘点（70 工作项 = 55 资产项 + 15 叙事项）、四批编排、废止线 Z1-Z7、裁决项 D1-D10 |
 | v1.1.0 | 2026-12-05 | 批次①执行：新增 §六 D1-D10 裁决定案（全按推荐）·原 §六 闭环判定口径顺延 §七；主源明细 v1.3.2 批量标注 382 行（350 首轮+32 段头 bug 补标，含 D1-D10 对应行 + 私有定版/废弃归档终态，映射清单与补标记录入 ledger）；D9 留矿登记入 ledger/yyc3-pkg-mining-registry-20261205.md；D2（CL config ignore 补 admin，PR#106）/D8（CL packages/business DEPRECATED.md+private:true，PR#107）经 CL 独立 PR 执行；P1 web-ui 发布终态回填（1.2.0 上线） |
 | v1.1.1 | 2026-12-09 | 批次④域仓登记线：§六 P8/P9/P11/P12 四包（@yyc3/music｜city｜layouts｜icons）定版三选一收口=**私有定版终态登记**——npm 四包 E404 复测（registry.npmjs.org 未发布属实）；真值源 A-043 personal/YYC3-Component-Library 四包 package.json 实测 music 1.0.3/city 1.0.3/layouts 1.0.2/icons 0.2.0（明细快照 1.0.1×3 漂移注记，锚定数值区未动）；四包仓内零测试/零覆盖率配置实锤（覆盖率冲刺另档，D5 口径同谱）；主源明细 v1.3.3 四行追加「✅私有定版(2026-12-09)·覆盖率冲刺另档」（不删原文）；VERSION_ANCHOR.yaml 判定：四包未入 stable 锚亦未入未发布清单区（2026-11-27 九包盘点谱系外），不适用不动 |
+| v1.2.0 | 2026-12-10 | N10/N12/N13/N14 四项登记收尾（批次①顺延项统一落账）：§2.7 四行追加 ✅终态注记；四组清单平移入 ledger/yyc3-pkg-mining-registry-20261205.md v1.1.0（新增 §N10 Hermes/NemoClaw 两仓来源+219/564 独有类别概览 · §N12 S3 管理域剩余资产六件（encryption/redis/auth-store/monitoring/BI/IoT，基座线废止转留矿）· §N13 S3 平台运维件 10 件逐案池 + Z4 蓝图消费切换/Z5 S4·S5 废止登记 · §N14 16 件 AI 平台件类目清单 + agent-core 立项废止/agent-runtime 撞名注记）；Z2 废止登记随 N14 落地（E404=无需 npm 侧处置）；矿源定位证据=master-record §五#2/#3/#6/#7 + 六域明细 B 部 L28591-28600 + S3 双交付文档 |
 
 ---
 
