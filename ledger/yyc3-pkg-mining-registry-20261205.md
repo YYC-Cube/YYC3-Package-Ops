@@ -1,13 +1,13 @@
 ---
 file: yyc3-pkg-mining-registry-20261205.md
-title: YYC3-包资产留矿登记（D9 骨架 12 件 · 2026-12-05）
-description: 全量闭环批次①留矿登记——A-101 YanYuCloudCube org 仓 yyc3-Edge×4/yyc3-fn×4/yyc3-finance×4 十二骨架包留矿终态（D9 用户裁决定案），指明矿源位置与件数，不排期
+title: YYC3-包资产留矿登记（D9 骨架 12 件 + N10/N12/N13/N14 四批 · 2026-12-05/12-10）
+description: 全量闭环批次①留矿登记——D9 A-101 骨架 12 件 + 批次①收尾四批平移（N10 Hermes/NemoClaw 合并仓抢救项、N12 S3 管理域剩余资产六件、N13 S3 平台运维件十件+蓝图切换/S4/S5 废止登记、N14 16 件 AI 平台件+agent-core 撞名废止），指明矿源位置与件数，不排期
 author: YYC³ Team <admin@0379.email>
-version: v1.0.0
+version: v1.1.0
 created: 2026-12-05
-updated: 2026-12-05
+updated: 2026-12-10
 status: active
-tags: [package-ops, mining-registry, D9, skeleton, six-domain]
+tags: [package-ops, mining-registry, D9, skeleton, six-domain, N-series, s3-pool, deprecation]
 category: ledger
 language: zh-CN
 audience: developers,managers
@@ -19,7 +19,7 @@ complexity: beginner
 > *Words Initiate Quadrants, Language Serves as Core for Future*
 > *万象归元于云枢 | 深栈智启新纪元*
 
-# YYC3-包资产留矿登记（2026-12-05 批次①）
+# YYC3-包资产留矿登记（2026-12-05 批次① + 2026-12-10 批次①收尾）
 
 ## D9 定案：A-101 骨架 12 包留矿
 
@@ -44,6 +44,96 @@ complexity: beginner
 
 - **留矿语义**（清单 §七·闭环判定口径 5）：清单入域仓 ledger（本文件），指明矿源位置与件数，不排期；如未来六域 fn/finance 域包扩容需要 Edge/Yu/Cloud/Yan 四线骨架，从此处起矿。
 - **联动标注**：主源明细对应 12 行已追加「✅D9 定案：留矿（ledger 登记，不排期）(2026-12-05)」。
+
+---
+
+## N10 登记：Hermes/NemoClaw 合并仓抢救项（2026-12-10 批次①收尾）
+
+- **裁决**：N10（清单 §2.7）留矿登记终态——主源《六域资产-实况明细》B 部注记（L28600）「Hermes-Agent（家族增量 219 文件）与 NemoClaw（564 文件）的独有部分已列入合并仓建议抢救项」平移入矿册；抢救执行不排期。
+- **矿源位置**：`personal/YYC3-Hermes-Agent` + `personal/YYC3-NemoClaw`（主源 B 部「外来快照 / 上游派生仓」12 仓之二，域资产不计入家族）。
+- **两仓来源与独有文件类别概览**：
+
+| 矿源仓 | 上游派生 | 家族增量（独有） | 包条目 | 独有文件类别概览 |
+|---|---|---|---|---|
+| personal/YYC3-Hermes-Agent | NousResearch/hermes-agent 派生 | 219 文件 | 12 | 家族运维脚本（scripts/yyc3-hermes-app.sh · yyc3-maintenance.sh · com.yyc3.hermes-maintenance.plist）· 家族展示/HUB 资产（pubilc/YYC3-HERMES-HUB-OFFLINE.html · yyc3-icons/ · yyc3-family.png）· 实施专家会话文档（docs/hermes-agent-实施专家-20261023/-20261024）· 团队规范副本（docs/YYC3-团队通用-标规文档 / -开发规范）· 展示站点提示词（docs/YYC3-项目展示站点-生成提示词.md）· 桌面/引导应用（apps/bootstrap-installer · desktop · shared） |
+| personal/YYC3-NemoClaw | NVIDIA/NemoClaw 快照 | 564 文件 | 5 | agents/yyc3 家族智能体（config · manifest.yaml · policies · skills）· 家族补测批（actions/adapters/credentials/inference 模块测试补充）· CI 统一化（package-lock 同步 · pnpm 统一） |
+
+- **留矿语义**（清单 §七·闭环判定口径 5）：如未来合并仓（AI-Family-Agent-HUB 谱系）需要 Hermes/NemoClaw 家族独有件，从此处起矿；上游快照卷维持只读，家族增量不删除、不排期。
+- **证据**：主源明细 L28591/L28594（B 部表两行）+ L28600（B 部注记）；L61-62 终态对照（Hermes 依赖对齐合并 ✅ · NemoClaw PR 关闭 NVIDIA 参考栈定性 ✅）。
+
+---
+
+## N12 登记：S3 管理域剩余资产池（六件留矿，2026-12-10 批次①收尾）
+
+- **裁决**：master-record §五#2（deep-analysis/yyc3-master-record-20261205.md）「管理域剩余通过资产已登记为逐案评估池，未排期」→ 2026-12-05 用户裁决基座建设线全线废止 → **基座线废止转留矿**终态（清单 N12 行 ✅）。
+- **矿源位置**：79 舰队 Clube-Management-System `lib/`（KB-UI 冻结矿区，S1 分级 A 级；实测经 `/tmp/s3-rolling` 副本 install 基线——lib 层 19 套件全绿白名单，deep-analysis/yyc3-s3-rolling-admin-baseline-20261205.md）。
+- **六件清单**：
+
+| # | 件 | 矿源层 |
+|---|---|---|
+| 1 | encryption | lib/security |
+| 2 | redis | lib/cache |
+| 3 | auth-store | lib/store |
+| 4 | monitoring | lib/monitoring（logger · metrics 双件合并计一池位） |
+| 5 | business-intelligence（BI） | lib/bigdata |
+| 6 | smart-energy-management（IoT） | lib/iot |
+
+- **留矿语义**：如未来 `@yyc3/lib` services 续批重启（逐案评估口径 D 沿用——零 SDK 通用服务扩 lib、依赖 LLM SDK 的 AI 件逐案域仓评估），从此处起矿；本登记不排期。
+
+---
+
+## N13 登记：S3 平台运维件池（10 件逐案）+ 蓝图消费切换/S4/S5 废止登记（2026-12-10 批次①收尾）
+
+- **裁决**：master-record §五#3 续批池「平台运维件 10 件逐案（口径 D 已确认沿用）」留矿 + §五#7 蓝图消费切换「前提证伪改判挂起」废止（清单 Z4 撤单）+ §五#6 S4 组件级 RAG/S5 CLI 滚动废止（清单 Z5 撤单）——三线合并登记（清单 N13 行 ✅废止+留矿终态）。
+- **矿源位置**：89 舰队 YYC3-AI-Family-Matrix `lib/`（工作源；对照源 YYC3-Cloud AI FAmily 近镜像——deep-analysis/yyc3-s3-lib-services-delivery-20261205.md 双矿基线）。冻结矿区。
+- **运维件 10 件清单（逐案池）**：
+
+| # | 件 |
+|---|---|
+| 1 | alerting-manager |
+| 2 | api-config |
+| 3 | api-docs-generator |
+| 4 | bridge-client |
+| 5 | deployment-manager |
+| 6 | disaster-recovery |
+| 7 | docs-generator |
+| 8 | family-db-bridge |
+| 9 | penetration-tester |
+| 10 | performance-benchmark |
+
+- **留矿语义**：逐案评估制——未来若逐件立项过门（SDK 面逐案），从此处起矿；本登记不排期。
+- **废止登记（并入本矿册废止节）**：
+  - **蓝图消费切换（Z4）**：master-record §五#7 已核实「ui 2.2.0 与蓝图件同源不同形（非双形），强切=功能损失，违不做损失性决定」→ 前提证伪改判挂起；清单 Z4 正式撤单（三选项 a/b/c 不再呈报）；T09 蓝图件维持独立登记。裁决 a 反向增强批（CL PR#104 草稿，DataTable 超集化+StatCard 补齐）独立推进，不入留矿范围。
+  - **S4 组件级 RAG / S5 CLI / 视觉回归（Z5）**：master-record §五#6 滚动线撤单登记（清单 Z5）。六域明细 S 级语料入库（§五#5）独立保留，不随本撤单波及。
+
+---
+
+## N14 登记：16 件 AI 平台件 + @yyc3/agent-core 撞名废止（2026-12-10 批次①收尾）
+
+- **裁决**：治理裁决 C（master-record §一 CI 确认门）曾立项 `@yyc3/agent-core` 0.1.0（改名因 `@yyc3/agent-runtime` 被 Archive 仓占用——npm 1.2.1 实锤）→ 2026-12-05 用户裁决 @yyc3/agent-core 立项废止（清单 Z2；npm E404 未注册实发=无需 npm 侧处置）→ **16 件 AI 平台件留矿登记**（清单 N14 行 ✅废止+留矿终态；归属治理空位=packages/ai 实为业务域包、Agent 平台能力归 web-ui 口径，不做损失性决定）。
+- **矿源位置**：89 舰队 YYC3-AI-Family-Matrix `lib/` AI 域（冻结矿区；S3 滚动批 AI 域预分类三池之一——通用基础件 10 件已入 `@yyc3/lib` 0.5.0、平台运维件 10 件见 N13、AI 平台件 16 件本节留矿）。
+- **16 件清单（类目口径，master-record §五#3 续批池清单平移）**：
+
+| # | 类目 | 说明 |
+|---|---|---|
+| 1 | agent-system | 智能体系统件 |
+| 2 | mcp-server | MCP 服务件 |
+| 3 | model-router | 模型路由件 |
+| 4 | llm-bridge | LLM 桥接件 |
+| 5 | yyc3-core-* | 家族核心族件（通配族） |
+
+  合计 **16 件**（命名类目 4 + yyc3-core-* 族；源登记口径=16 件整，逐件展开清单以矿源冻结卷实测可复现为准，本矿册按类目平移不拆件）。
+- **留矿语义**：如未来 AI 平台能力包（web-ui Agent 能力面或独立 scope）重启立项，从此处起矿；本登记不排期。
+- **撞名废止注记**：`@yyc3/agent-runtime`（Archive 仓占用，npm 1.2.1 在线）与 `@yyc3/agent-core`（未注册 E404，立项撤单）两个名位均废止，不再立项复用。
+
+---
+
+## 变更历史
+
+| 版本 | 日期 | 变更 |
+|---|---|---|
+| v1.0.0 | 2026-12-05 | 初版：D9 定案 A-101 骨架 12 包留矿登记（矿源 org/YanYuCloudCube，主源明细 L28002-28013 实测清单） |
+| v1.1.0 | 2026-12-10 | 批次①收尾四批平移：N10 Hermes/NemoClaw 合并仓抢救项（两仓来源+219/564 独有类别概览，B 部注记 L28600 平移）· N12 S3 管理域剩余资产六件（encryption/redis/auth-store/monitoring/BI/IoT，master-record §五#2 转留矿）· N13 S3 平台运维件十件逐案池 + Z4 蓝图消费切换/Z5 S4·S5 废止登记（master-record §五#3/#6/#7）· N14 16 件 AI 平台件类目清单 + agent-core 立项废止/agent-runtime 撞名注记（master-record §五#3，清单 Z2）；对应清单 N10-N14 四行 ✅终态，清单版本 v1.1.1→v1.2.0 |
 
 ---
 
