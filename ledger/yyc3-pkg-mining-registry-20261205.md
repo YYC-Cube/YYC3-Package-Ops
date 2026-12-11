@@ -3,7 +3,7 @@ file: yyc3-pkg-mining-registry-20261205.md
 title: YYC3-包资产留矿登记（D9 骨架 12 件 + N10/N12/N13/N14 四批 · 2026-12-05/12-10）
 description: 全量闭环批次①留矿登记——D9 A-101 骨架 12 件 + 批次①收尾四批平移（N10 Hermes/NemoClaw 合并仓抢救项、N12 S3 管理域剩余资产六件、N13 S3 平台运维件十件+蓝图切换/S4/S5 废止登记、N14 16 件 AI 平台件+agent-core 撞名废止），指明矿源位置与件数，不排期
 author: YYC³ Team <admin@0379.email>
-version: v1.1.2
+version: v1.1.3
 created: 2026-12-05
 updated: 2026-12-12
 status: active
@@ -139,6 +139,12 @@ complexity: beginner
 - 收官落档分发（PR#73，origin main = `f113c64`：清单 v1.3.0 §八 终态统计 + STATUS ai W10 + 六域全量闭环战报节）`git push nas main` / `git push nas-ts main` **双双 non-fast-forward 拒推**——NAS 侧 main = `98701fe`（**NAS 桥对齐第 12 次产物**：merge 纳入 PR#71/72 期镜像分支，内容=origin #72 已同步），origin 独有 1 提交（#73），merge-base = `34c9768`。
 - 处置：同先例登记**待桥**（第 13 次桥流程纳入），**不擅自造桥、不强推**；分发真值维持 origin。
 
+### 2026-12-12 续记（第 14 次待桥 · N9 清偿分发）
+
+- N9 清偿终态分发（PR#75，origin main = `e00a97a`：清单 v1.3.1 §二 N9 行 ✅ 清偿终态 71→2 + §8.1 N 系收官 12/15 + 低位另档桶标注）`git push nas main` / `git push nas-ts main` **双双 non-fast-forward 拒推**——NAS 侧 main = `8cf3081`（**NAS 桥对齐第 13 次产物**：merge 纳入 PR#73/74 期镜像分支），origin 独有 1 提交（#75），merge-base = `125fbab`。
+- 处置：同先例登记**待桥**（第 14 次桥流程纳入），**不擅自造桥、不强推**；分发真值维持 origin。
+- 关联背景：N9 主体清偿载体=projects/YYC3-Mobile-Intelligent-AI-System PR#3（squash 69440ed，pnpm audit 71→2，critical/high 清零），已随 origin 完成；本仓登记行仅文档回写。
+
 ---
 
 ## 变更历史
@@ -149,6 +155,7 @@ complexity: beginner
 | v1.1.0 | 2026-12-10 | 批次①收尾四批平移：N10 Hermes/NemoClaw 合并仓抢救项（两仓来源+219/564 独有类别概览，B 部注记 L28600 平移）· N12 S3 管理域剩余资产六件（encryption/redis/auth-store/monitoring/BI/IoT，master-record §五#2 转留矿）· N13 S3 平台运维件十件逐案池 + Z4 蓝图消费切换/Z5 S4·S5 废止登记（master-record §五#3/#6/#7）· N14 16 件 AI 平台件类目清单 + agent-core 立项废止/agent-runtime 撞名注记（master-record §五#3，清单 Z2）；对应清单 N10-N14 四行 ✅终态，清单版本 v1.1.1→v1.2.0 |
 | v1.1.1 | 2026-12-10 | NAS 待桥登记：v1.1.0 分发（PR#71，origin main=902edee）NAS/nas-ts 双地址 non-fast-forward 拒推（NAS main=9212f07 桥对齐第 11 次，origin 独有 #71，merge-base=32d84ff）；按 org-sync-audit-20261209 先例登记待桥（第 12 次桥流程纳入），禁 force；新增「NAS 镜像同步注记」节 |
 | v1.1.2 | 2026-12-12 | NAS 待桥续记（第 13 次）：收官落档分发（PR#73，origin main=f113c64——清单 v1.3.0 §八 终态统计+STATUS ai W10+六域战报节）NAS/nas-ts 双地址 non-fast-forward 拒推（NAS main=98701fe=桥对齐第 12 次产物，内容=origin #72；origin 独有 #73，merge-base=34c9768）；同先例登记待桥，禁 force 不强推 |
+| v1.1.3 | 2026-12-12 | NAS 待桥续记（第 14 次）：N9 清偿终态分发（PR#75，origin main=e00a97a——清单 v1.3.1 N9 行 ✅71→2+N 系收官 12/15+低位另档标注）NAS/nas-ts 双地址 non-fast-forward 拒推（NAS main=8cf3081=桥对齐第 13 次产物；origin 独有 #75，merge-base=125fbab）；同先例登记待桥，禁 force 不强推；关联 N9 主体=Mobile 仓 PR#3（69440ed）audit 71→2 critical/high 清零 |
 
 ---
 
