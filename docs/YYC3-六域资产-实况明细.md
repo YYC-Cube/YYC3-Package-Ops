@@ -106,6 +106,16 @@ status: 已交付
 - **CL lockfile 脱同步修复 #98 已合并**：#97 changeset version 升 8 包 specifier 未刷 lockfile → frozen install 秒败（pnpm 10.17 静默不重写，手动补丁 15 条 importers）；storybook devDep 同名联动误伤回写
 - **CL actions major bumps 推进**：protection contexts 修复+main 绿+lockfile 修后 #79（fetch-metadata 2→3）已合并；#78/#80/#81/#82 等 Dependabot 二轮 rebase（秒败根因已全部消除，rebase 后即可真实验证）
 
+### ✅ 全量闭环战报（2026-12-10～12 · 冲刺循环 W9-W10 + 批次④ + 登记收尾）
+
+> 本节为收官追加（不删原文）；闭环统计口径见清单 `plans/yyc3-full-closure-plan-20261205.md` v1.3.0 §八 终态统计。html 卡片不重复标注（待下轮同步注记已在，本节仅 md 侧落档）。
+
+- **85 铁律十六包终局记分板**：**四项全过门 13 包**（model-adapter/theme/plugin 族/ui/lib/shell/medical/web-ui/admin/education/financial 等已发布+过门待发线合计）· **design S/F/L 三项过门**（W9 死函数群删除治理 CL PR#138——85.80S/80.31B/86.98F/86.73L；B 深死臂区另档=源码级治理已尽）· **ai 长线 16.22S**（W1-W10 冲刺循环推进至 16.22S/12.94B/15.67F/15.61L——W10 双巨头纵深清剿：AIChatPanel 88B→7B/CodeEditorPanel 84B→12B 每副本+流式打字机全链+文件选择器+跨窗口恢复+模型选择器，60 文件 995 用例全绿；载体=CL 分支 feat/ai-sprint-w10-20261209 提交 fec0853——核场差异注记 2026-12-12：PR 未开未合并，main=898ebd0/#139 W9，任务源记「CL PR#136」实为 setup-node bump）
+- **npm 新增包次**：@yyc3/ui **2.2.1**（tarball 类型面根修，CL PR#103）· @yyc3/lib **0.5.0**（S3 三批合流，PR#97）· @yyc3/medical **1.1.0 首发→1.1.1**（flake 根修四关复实证，CL PR#102/#137）· @yyc3/web-ui **1.2.0 首发**（批次①速赢，CL PR#105）
+- **S3 六批 + 冲刺循环 W1-W10**：S3 素材管线 ui 三批 12 novel primitives + lib 三批 30 件（#90-#95 合流发布 PR#97）；ai 包十个冲刺波（W1 生长区 stores/services→W2 壳层+lib 面→W3 ui/modules 批量→W4 页面级→W5 api 路由层首采→W7/W8 深分支与深表单→W9 四大板双副本 0% 面清零→W10 双巨头残臂纵深）+ admin W3-b-final2 / design W3-W9 同谱批量（真 bug 修复 T-bug-1~11 全谱登记）
+- **批次④ 全线**：README 徽章 3 仓 · ECS docs 同步（/docs/ 全 200 实测）· medical 接管模式确立（1.1.1 flake 根修复实证）· org 单向同步审计五发现落档（plans/org-sync-audit-20261209.md——0 仓可同步定性，N11 收官）· FAFamily-Pai 收敛
+- **登记收尾**：矿册 v1.1.1 四组（§N10 Hermes/NemoClaw + §N12 管理域六件 + §N13 运维件 10 件 + §N14 AI 平台件 16 件留矿登记终态，附 NAS 待桥注记）+ 清单 **v1.3.0**（§八 终态统计落档——70 项终态分布 32/38 P 项闭合+N 系 11 项收官+源码级另档+Mobile 71 条另档低位（1C/33H/31M/6L pnpm audit 全量口径，历史 39 系旧口径差异注记）+ **全量闭环使命完成度宣告：主体 ≈90% + 另档登记制补全=收官（2026-12-12）**）
+
 ---
 
 ### 🎯 后续任务规划（2026-11-29 拟定 · 全量未执行项收纳 · 移动端可视）
