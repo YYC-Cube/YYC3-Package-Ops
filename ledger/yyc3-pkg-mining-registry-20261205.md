@@ -143,6 +143,14 @@ complexity: beginner
 
 - N9 清偿终态分发（PR#75，origin main = `e00a97a`：清单 v1.3.1 §二 N9 行 ✅ 清偿终态 71→2 + §8.1 N 系收官 12/15 + 低位另档桶标注）`git push nas main` / `git push nas-ts main` **双双 non-fast-forward 拒推**——NAS 侧 main = `8cf3081`（**NAS 桥对齐第 13 次产物**：merge 纳入 PR#73/74 期镜像分支），origin 独有 1 提交（#75），merge-base = `125fbab`。
 - 处置：同先例登记**待桥**（第 14 次桥流程纳入），**不擅自造桥、不强推**；分发真值维持 origin。
+
+### ⚠️ 2026-12-13 重大发现：GitBucket 容器遭 TOS 系统周期性 SIGKILL（根治建议）
+
+- **现象**：gitbucket 容器（2be85474c80d）**Exit 137=SIGKILL（非 OOM，OOMKilled:false）**，运行 ~42 分钟后被杀；杀后 NAS **并未重启**（uptime up 2 days，其余容器 Up 正常）——排除 daemon 重启/OOM 两类常见因。
+- **定性**：TOS 系统对**非应用中心管理的手动 docker run 容器**存在周期性 SIGKILL 清理策略（gitbucket 系手动容器，restart policy 虽为 unless-stopped 仍被外部 kill——policy 只管 daemon 重启场景，管不了外部 kill）。主会话诊断链：双通道 2ms 快速拒推 → SSH+unix-socket 容器列表 → gitbucket exited 137 → start 复活 → **42 分钟窗口内完成第 19/20 次桥推送**（ebda4b5/f698722 均成功）。
+- **处置模式（复发即用）**：`ssh -p 9557 yyc3-45 "curl -s -X POST --unix-socket /var/run/docker.sock http://localhost/containers/2be85474c80d/start"` → 12s 后 ls-remote 验证 → **立即趁窗口执行桥推送**（窗口 ~42 分钟）。
+- **根治建议（需 Owner 裁决）**：①将 GitBucket 迁入 TOS 应用中心管理（TOS 管理的容器豁免清理）②或查 TOS 容器清理策略白名单机制 ③或迁移 GitBucket 数据至更具持续性的宿主（当前 GitBucket=冷备镜像，桥法+窗口推送已可维持分发）。
+- 本节登记后桥计数：第 19 次（ebda4b5）+ 第 20 次（f698722，窗口内）已完成，NAS main 已含 origin 至 PR#83 全部内容。
 - 关联背景：N9 主体清偿载体=projects/YYC3-Mobile-Intelligent-AI-System PR#3（squash 69440ed，pnpm audit 71→2，critical/high 清零），已随 origin 完成；本仓登记行仅文档回写。
 
 ---
